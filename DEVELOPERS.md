@@ -80,6 +80,18 @@ The `csharp_alignator_align_collection_initializer_key_values` setting uses `Ali
 | `True`       | `true`          |
 | `False`      | `false`         |
 
+## Alignator examples (docs/Examples.md)
+
+- Single source of truth: one pair `src/dotnet/Alignator/Examples/<KEY>.cs` (before) / `<KEY>.cs.gold` (after) per setting — `<KEY>` is the `AlignatorSettingsKey` field name, plus `INT_ALIGN_INVOCATIONS` for the built-in switch. The pairs are embedded as resources `TBN.Alignator.Examples.<KEY>.cs[.gold]` in the Alignator assembly (see the `EmbeddedResource` ItemGroup in `Alignator.csproj` / `Alignator.Rider.csproj`; the same folder is excluded from compilation, so no code may live there).
+- The same files are shared by the settings-page previews (`AlignatorSettingsSchema` loads them via [AlignatorExamples.cs](src/dotnet/Alignator/Helpers/AlignatorExamples.cs) `GetBefore`), the tests (`ExampleResourcesTest`, `ExampleFormattingTest`, `SettingsSchemaExamplesTest`) and the generated [docs/Examples.md](docs/Examples.md).
+- Regenerate `docs/Examples.md` from the embedded resources:
+
+  ```bash
+  ALIGNATOR_REGENERATE_EXAMPLES_MD=1 dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter "FullyQualifiedName~ExamplesMdTest"
+  ```
+
+- Keep Jurassic Park dinosaur names in the examples (see [AGENTS.md](AGENTS.md)).
+
 ## Where to find what
 
 | Topic                                         | Where                                                                                                                                            |

@@ -18,4 +18,13 @@
     <Content Include="bin\$(AssemblyName)\$(Configuration)\$(AssemblyName).pdb" PackagePath="dotFiles" Pack="true" Visible="false" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Example .cs files are embedded resources, not compiled code -
+         they reference test stubs (Caller, Tyrannosaurus, ...) that only exist in the test project. -->
+    <Compile Remove="Examples\**\*.cs" />
+    <EmbeddedResource Include="Examples\**\*.cs" />
+    <!-- A '*.cs.gold' name looks like culture 'cs' to the build - pin logical name and keep it in the main assembly. -->
+    <EmbeddedResource Include="Examples\**\*.cs.gold" LogicalName="TBN.Alignator.Examples.%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+
 </Project>
