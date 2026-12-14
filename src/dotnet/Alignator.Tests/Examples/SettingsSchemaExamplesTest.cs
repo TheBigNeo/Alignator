@@ -5,14 +5,14 @@ using TBN.Alignator.Helpers;
 namespace TBN.Alignator.Tests.Examples;
 
 /// <summary>
-///     Consistency test: the settings-page previews must read the
-///     shared example resources through <see cref="AlignatorExamples"/> instead of carrying
-///     inline snippet copies that can silently drift from the example files.
+///     Consistency test:
+///     the settings-page previews must read the shared example resources through
+///     <see cref="AlignatorExamples"/> instead of carrying inline snippet copies that can silently drift from the example files.<br/>
 ///     (a) For every public field of <see cref="AlignatorSettingsKey"/> plus the built-in
-///         <c>INT_ALIGN_INVOCATIONS</c> switch, <see cref="AlignatorExamples.GetBefore"/> /
-///         <see cref="AlignatorExamples.GetAfter"/> return exactly the embedded resource contents.
+///     <c>INT_ALIGN_INVOCATIONS</c> switch, <see cref="AlignatorExamples.GetBefore"/> /
+///     <see cref="AlignatorExamples.GetAfter"/> return exactly the embedded resource contents.<br/>
 ///     (b) <c>AlignatorSettingsSchema.cs</c> contains no inline example code anymore and loads
-///         its previews via <see cref="AlignatorExamples"/>.
+///     its previews via <see cref="AlignatorExamples"/>.
 /// </summary>
 [TestFixture]
 public class SettingsSchemaExamplesTest
