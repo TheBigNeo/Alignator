@@ -22,10 +22,10 @@ public class ExampleResourcesTest
     public static IEnumerable<string> SettingKeys()
     {
         return typeof(AlignatorSettingsKey)
-          .GetFields(BindingFlags.Public | BindingFlags.Instance)
-          .Select(field => field.Name)
-          .Concat(new[] { "INT_ALIGN_INVOCATIONS" })
-          .OrderBy(name => name);
+            .GetFields(BindingFlags.Public | BindingFlags.Instance)
+            .Select(field => field.Name)
+            .Concat(new[] { "INT_ALIGN_INVOCATIONS" })
+            .OrderBy(name => name);
     }
 
     [TestCaseSource(nameof(SettingKeys))]
@@ -38,13 +38,12 @@ public class ExampleResourcesTest
             var resourceName = ResourcePrefix + key + suffix;
 
             using var stream = assembly.GetManifestResourceStream(resourceName);
-            Assert.That(stream, Is.Not.Null,
-                $"Missing embedded resource '{resourceName}' in {assembly.GetName().Name}.dll");
+            Assert.That(stream, Is.Not.Null, $"Missing embedded resource '{resourceName}' in {assembly.GetName().Name}.dll");
 
-            using var reader = new StreamReader(stream);
-            var content = reader.ReadToEnd();
-            Assert.That(content, Is.Not.Empty,
-                $"Embedded resource '{resourceName}' is empty");
+            using var reader  = new StreamReader(stream);
+            var       content = reader.ReadToEnd();
+
+            Assert.That(content, Is.Not.Empty, $"Embedded resource '{resourceName}' is empty");
         }
     }
 }

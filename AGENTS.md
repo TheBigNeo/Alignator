@@ -86,14 +86,14 @@ parts line up in columns, improving readability of dense code.
 
 ### Architecture
 
-The plugin hooks into the ReSharper C# code formatter via eight provider classes, one per context
+The plugin hooks into the ReSharper C# code formatter via provider classes, one per context
 (`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`,
 `NamedArgumentsProvider`, `CollectionInitializerArgumentsProvider`, `ObjectInitializerArgumentsProvider`,
 `WithExpressionAssignmentsProvider`, `PropertyAttributesProvider`), all deriving from
 `AlignArgumentsProviderBase`, which extends `CSharpFormatterInfoProviderPart`.
 The platform aggregates all parts (`IImmutableEnumerable<CSharpFormatterInfoProviderPart>`); together
-they register twenty-nine alignment rules with alignment priority `100_000` (high, runs after standard formatting),
-plus one indent rule (`PropertyAttributesProvider` - see "Properties with attributes" below).
+they register alignment rules with alignment priority `100_000` (high, runs after standard formatting),
+plus an indent rule (`PropertyAttributesProvider` - see "Properties with attributes" below).
 
 ### Alignment Rules
 
@@ -197,7 +197,6 @@ Expression-bodied properties (no accessor brace) are left to the built-in rules.
 
 ### Configuration
 
-Sixteen settings.
 `AlignPosition` values (arguments after the first): `DoNotChange`, `SpaceBeforeComma`, `SpaceAfterComma`.
 `FirstArgumentPosition` values (the first argument): `DoNotChange`, `SpaceBeforeParenthese`, `SpaceAfterParenthese` —
 these are independent of the `AlignPosition` settings and combine freely with them.
@@ -348,7 +347,7 @@ The test `.editorconfig` (`src/dotnet/Alignator.Tests/.editorconfig`) sets `inde
 | `src/dotnet/Alignator/Helpers/NodeHelpers.cs`                                       | `GetContainingBlockOffset` — scopes alignment to a block                                                        |
 | `src/dotnet/Alignator/Alignator.csproj`, `Alignator.Rider.csproj`               | Same sources, compiled with the `RESHARPER` and `RIDER` defines respectively |
 | `protocol/`                                                                     | rd-gen protocol definitions (Kotlin/C# codegen), included as the `:protocol` subproject |
-| `src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/*FormattingTest.cs` | The 68 formatter tests + 1 settings-coverage guard — one test class per context + `MixedContextsFormattingTest` |
+| `src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/*FormattingTest.cs` | The formatter tests — one test class per context + `MixedContextsFormattingTest` |
 | `build.gradle.kts`                                                                  | Gradle build: compiles .NET, runs tests, packages plugin                                                        |
 | `gradle.properties`                                                                 | Version numbers, SDK version, plugin IDs                                                                        |
 | `src/dotnet/Plugin.props`                                                           | `SdkVersion=2025.3.0.1` — keep in sync with `ProductVersion` in `gradle.properties`                             |

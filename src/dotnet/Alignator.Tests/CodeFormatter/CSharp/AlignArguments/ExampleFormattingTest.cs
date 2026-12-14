@@ -1,21 +1,12 @@
 using System;
-
 using System.IO;
-
 using System.Text;
-
 using JetBrains.ReSharper.FeaturesTestFramework.Formatter;
-
 using JetBrains.ReSharper.Psi.CSharp;
-
 using JetBrains.ReSharper.Psi.CSharp.CodeStyle.FormatSettings;
-
 using JetBrains.ReSharper.TestFramework;
-
 using JetBrains.TestFramework.Utils;
-
 using NUnit.Framework;
-
 using TBN.Alignator.Tests.Examples;
 
 namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;

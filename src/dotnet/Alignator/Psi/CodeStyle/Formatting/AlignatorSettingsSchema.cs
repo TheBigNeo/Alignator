@@ -1,21 +1,13 @@
 #nullable enable
 
 using JetBrains.Application.Components;
-
 using JetBrains.Application.Settings;
-
 using JetBrains.Application.Settings.Calculated.Interface;
-
 using JetBrains.Lifetimes;
-
 using JetBrains.ReSharper.Feature.Services.OptionPages;
-
 using JetBrains.ReSharper.Feature.Services.OptionPages.CodeStyle;
-
 using JetBrains.ReSharper.Features.Altering.CodeFormatter.CSharp;
-
 using JetBrains.ReSharper.Psi.CSharp.CodeStyle.FormatSettings;
-
 using TBN.Alignator.Helpers;
 
 namespace TBN.Alignator.Psi.CodeStyle.Formatting;

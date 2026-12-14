@@ -1,11 +1,7 @@
 using System;
-
 using System.Reflection;
-
 using System.Text;
-
 using JetBrains.Application.Settings;
-
 using JetBrains.ReSharper.Psi.EditorConfig;
 
 namespace TBN.Alignator.Tests.Examples;
