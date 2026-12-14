@@ -86,11 +86,14 @@ parts line up in columns, improving readability of dense code.
 
 ### Architecture
 
-The plugin hooks into the ReSharper C# code formatter via six provider classes, one per context (`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`,
+The plugin hooks into the ReSharper C# code formatter via eight provider classes, one per context
+(`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`,
 `NamedArgumentsProvider`, `CollectionInitializerArgumentsProvider`, `ObjectInitializerArgumentsProvider`,
-`WithExpressionAssignmentsProvider`), all deriving from `AlignArgumentsProviderBase`, which extends `CSharpFormatterInfoProviderPart`.
+`WithExpressionAssignmentsProvider`, `PropertyAttributesProvider`), all deriving from
+`AlignArgumentsProviderBase`, which extends `CSharpFormatterInfoProviderPart`.
 The platform aggregates all parts (`IImmutableEnumerable<CSharpFormatterInfoProviderPart>`); together
-they register twenty-eight alignment rules with alignment priority `100_000` (high, runs after standard formatting).
+they register twenty-nine alignment rules with alignment priority `100_000` (high, runs after standard formatting),
+plus one indent rule (`PropertyAttributesProvider` - see "Properties with attributes" below).
 
 ### Alignment Rules
 
@@ -124,6 +127,7 @@ they register twenty-eight alignment rules with alignment priority `100_000` (hi
 | Object initializer assignments + AfterComma                  | `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`        | `IObjectInitializer`            | Per collection expression / initializer                   |
 | Object initializer closing braces                             | `ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES`     | `IObjectInitializer`            | Per collection expression / initializer                   |
 | With-expression assignments                                   | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`           | `IWithInitializerAssignment`    | Per with expression                                       |
+| Property declaration starts in a run with attributed properties | `ALIGN_PROPERTIES_WITH_ATTRIBUTES`          | `IPropertyDeclaration`          | Per run of consecutive member lines (one IntAlignRule + one indent rule) |
 
 Dictionary-style entries are `ICollectionElementInitializer` nodes with at least two
 `ICSharpArgument` children inside an `ICollectionInitializer` of an `IObjectCreationExpression`;
@@ -170,9 +174,31 @@ Named-argument alignment takes precedence: the comma and first-argument rules st
 and attribute lists that use named arguments (including attribute Name = property assignments),
 so no line is padded twice.
 
+### Properties with attributes
+
+`ALIGN_PROPERTIES_WITH_ATTRIBUTES` makes the declaration starts (`public`, type, name)
+of all properties of a run of consecutive member lines share one column at the width of the widest
+attribute section list (+ the space behind it) of the attributed properties of the run.
+Two rules combine for that: an `IntAlignRule` pads the gap after the attribute section list of attributed properties,
+and an `IndentingRule` (`IndentType.External`, multiplier 0, `AdditionalIndent` = attribute width)
+pads the line-leading indent of properties without attributes - the int-align engine only pads whitespace gaps
+that contain no line break, so it can never pad the line-leading whitespace,
+that part has to come from the indent stage.
+A blank line ends the run, so members separated by a blank line stay untouched; like every int-align rule,
+the after-attribute gap only groups on consecutive lines.
+A property with several attribute sections (`[A][B]`) counts the whole list,
+measured section by section plus the space the formatter inserts between sections.
+When the built-in `int_align_properties` is on too, the after-attribute gap on the attribute lines makes the
+built-in engine split the run's inner columns (name, brace) into per-attribute subsections;
+two more `IntAlignRule`s (`_InnerBeforeName`, `_InnerBeforeBrace`, gated on `INT_ALIGN_PROPERTIES`)
+match every accessor-bodied property line of the run with one shared key per block,
+so the inner columns align run-wide again.
+Expression-bodied properties (no accessor brace) are left to the built-in rules.
+
 ### Configuration
 
-Fifteen settings. `AlignPosition` values (arguments after the first): `DoNotChange`, `SpaceBeforeComma`, `SpaceAfterComma`.
+Sixteen settings.
+`AlignPosition` values (arguments after the first): `DoNotChange`, `SpaceBeforeComma`, `SpaceAfterComma`.
 `FirstArgumentPosition` values (the first argument): `DoNotChange`, `SpaceBeforeParenthese`, `SpaceAfterParenthese` —
 these are independent of the `AlignPosition` settings and combine freely with them.
 `OpeningBracePosition` values (object initializer opening braces): `DoNotChange`, `SpaceBeforeBrace`, `SpaceAfterBrace`.
@@ -198,6 +224,7 @@ group; it is the same value as in ReSharper's own formatting settings.
 | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES`    | `OpeningBracePosition`  | Aligns opening braces in object initializer entries            |
 | `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`       | `bool`                  | Aligns assignments in object initializer entries               |
 | `ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES`    | `bool`                  | Aligns closing braces in object initializer entries            |
+| `ALIGN_PROPERTIES_WITH_ATTRIBUTES`           | `bool`                  | Aligns property declaration starts with attributed members    |
 | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`           | `bool`                  | Aligns assignments in `with` expression initializers           |
 
 **.editorconfig** configuration:
@@ -220,6 +247,7 @@ csharp_alignator_align_collection_initializer_closing_braces = true
 csharp_alignator_align_object_initializer_opening_braces = space_before_brace
 csharp_alignator_align_object_initializer_assignments = true
 csharp_alignator_align_object_initializer_closing_braces = true
+csharp_alignator_align_properties_with_attributes = true
 csharp_alignator_align_with_expression_assignments = true
 ```
 
@@ -270,7 +298,12 @@ Tests use the ReSharper test framework (`CodeFormatterWithExplicitSettingsTestBa
 
 Each test:
 
-1. Has a `.cs` input file and a `.cs.gold` expected-output file under `test/data/CodeFormatter/CSharp/AlignArguments/<Context>/` (context folders: `Constructor`, `Function`, `Attributes`, `Named`, `CollectionInitializer`, `ObjectInitializer`, `WithExpression`; `Mixed` for cross-context combinations). The attribute context folder is named `Attributes` (plural) because a folder named `Attribute` would clash with `System.Attribute`
+1. Has a `.cs` input file and a `.cs.gold` expected-output file under
+   `test/data/CodeFormatter/CSharp/AlignArguments/<Context>/` (context folders: `Constructor`,
+   `Function`, `Attributes`, `Named`, `CollectionInitializer`, `ObjectInitializer`, `Properties`,
+   `WithExpression`; `Mixed` for cross-context combinations).
+   The attribute context folder is named `Attributes` (plural) because a folder named `Attribute`
+   would clash with `System.Attribute`
 2. Uses `[TestSetting]` attributes to configure `AlignatorSettingsKey` values
 3. Carries `<seealso>` doc comments linking test method and test data class in both directions - clickable in the IDE
 4. Calls `DoNamedTest2()` which formats the input and compares against the gold file
@@ -309,12 +342,13 @@ The test `.editorconfig` (`src/dotnet/Alignator.Tests/.editorconfig`) sets `inde
 |-------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
 | `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignArgumentsProviderBase.cs`       | Shared rule builders, tree helpers, variant record, priority                                                    |
 | `src/dotnet/Alignator/Psi/CodeStyle/Formatting/*ArgumentsProvider.cs`               | One provider class per context — registers that context's alignment rules                                       |
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/PropertyAttributesProvider.cs`       | The properties-with-attributes context — registers its indent rule                                            |
 | `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsKey.cs`             | Settings definitions with .editorconfig aliases                                                                 |
 | `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsSchema.cs`          | Settings UI page with live preview                                                                              |
 | `src/dotnet/Alignator/Helpers/NodeHelpers.cs`                                       | `GetContainingBlockOffset` — scopes alignment to a block                                                        |
 | `src/dotnet/Alignator/Alignator.csproj`, `Alignator.Rider.csproj`               | Same sources, compiled with the `RESHARPER` and `RIDER` defines respectively |
 | `protocol/`                                                                     | rd-gen protocol definitions (Kotlin/C# codegen), included as the `:protocol` subproject |
-| `src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/*FormattingTest.cs` | The 60 formatter tests + 1 settings-coverage guard — one test class per context + `MixedContextsFormattingTest` |
+| `src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/*FormattingTest.cs` | The 68 formatter tests + 1 settings-coverage guard — one test class per context + `MixedContextsFormattingTest` |
 | `build.gradle.kts`                                                                  | Gradle build: compiles .NET, runs tests, packages plugin                                                        |
 | `gradle.properties`                                                                 | Version numbers, SDK version, plugin IDs                                                                        |
 | `src/dotnet/Plugin.props`                                                           | `SdkVersion=2025.3.0.1` — keep in sync with `ProductVersion` in `gradle.properties`                             |

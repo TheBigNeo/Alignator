@@ -9,7 +9,7 @@ import org.gradle.process.ExecOperations
 plugins {
     id("java")
     alias(libs.plugins.kotlinJvm)
-    id("org.jetbrains.intellij.platform") version "2.10.4"     // See https://github.com/JetBrains/intellij-platform-gradle-plugin/releases
+    id("org.jetbrains.intellij.platform") version "2.11.0"     // See https://github.com/JetBrains/intellij-platform-gradle-plugin/releases
     id("me.filippov.gradle.jvm.wrapper") version "0.14.0"
 }
 
@@ -50,6 +50,12 @@ tasks.wrapper {
 }
 
 version = extra["PluginVersion"] as String
+
+intellijPlatform {
+    // All settings live in the .NET backend,
+    // so the frontend searchable-options scan always produces an empty jar; skip it to speed up the build.
+    buildSearchableOptions = false
+}
 
 sourceSets {
     main {

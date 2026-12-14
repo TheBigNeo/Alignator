@@ -129,6 +129,12 @@ internal sealed class DinoAttribute : Attribute
 }
 
 [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
+internal sealed class DinoIgnoreAttribute : Attribute
+{
+    public DinoIgnoreAttribute() { }
+}
+
+[AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
 internal sealed class TyrannosaurusTestCaseAttribute : Attribute
 {
     public TyrannosaurusTestCaseAttribute(params object[] args) { }
