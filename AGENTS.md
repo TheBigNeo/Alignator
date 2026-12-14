@@ -86,48 +86,45 @@ parts line up in columns, improving readability of dense code.
 
 ### Architecture
 
-The plugin hooks into the ReSharper C# code formatter via provider classes, one per context
-(`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`,
-`NamedArgumentsProvider`, `CollectionInitializerArgumentsProvider`, `ObjectInitializerArgumentsProvider`,
-`WithExpressionAssignmentsProvider`, `PropertyAttributesProvider`), all deriving from
-`AlignArgumentsProviderBase`, which extends `CSharpFormatterInfoProviderPart`.
-The platform aggregates all parts (`IImmutableEnumerable<CSharpFormatterInfoProviderPart>`); together
-they register alignment rules with alignment priority `100_000` (high, runs after standard formatting),
+The plugin hooks into the ReSharper C# code formatter via provider classes, one per context (`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`,`NamedArgumentsProvider`, `CollectionInitializerArgumentsProvider`, `ObjectInitializerArgumentsProvider`,`WithExpressionAssignmentsProvider`, `PropertyAttributesProvider`),
+all deriving from`AlignArgumentsProviderBase`, which extends `CSharpFormatterInfoProviderPart`.  
+The platform aggregates all parts (`IImmutableEnumerable<CSharpFormatterInfoProviderPart>`);
+together they register alignment rules with alignment priority `100_000` (high, runs after standard formatting),
 plus an indent rule (`PropertyAttributesProvider` - see "Properties with attributes" below).
 
 ### Alignment Rules
 
-| Rule                                                          | Setting                                       | Parent Node                     | Statement Type / Group                                    |
-|---------------------------------------------------------------|-----------------------------------------------|---------------------------------|-----------------------------------------------------------|
-| Constructor + SpaceBeforeComma                                | `ALIGN_CONSTRUCTOR_ARGUMENTS`                 | `IObjectCreationExpression`     | `IDeclarationStatement`                                   |
-| Constructor + SpaceAfterComma                                 | `ALIGN_CONSTRUCTOR_ARGUMENTS`                 | `IObjectCreationExpression`     | `IDeclarationStatement`                                   |
-| Constructor first argument + SpaceBeforeParenthese            | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`           | `IObjectCreationExpression`     | `IDeclarationStatement`                                   |
-| Constructor first argument + SpaceAfterParenthese             | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`           | `IObjectCreationExpression`     | `IDeclarationStatement`                                   |
-| Constructor assignment + SpaceBeforeComma                     | `ALIGN_CONSTRUCTOR_ARGUMENTS`                 | `IObjectCreationExpression`     | Assignment or field/property initializer                  |
-| Constructor assignment + SpaceAfterComma                      | `ALIGN_CONSTRUCTOR_ARGUMENTS`                 | `IObjectCreationExpression`     | Assignment or field/property initializer                  |
-| Constructor assignment first argument + SpaceBeforeParenthese | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`           | `IObjectCreationExpression`     | Assignment or field/property initializer                  |
-| Constructor assignment first argument + SpaceAfterParenthese  | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`           | `IObjectCreationExpression`     | Assignment or field/property initializer                  |
-| Function + SpaceBeforeComma                                   | `ALIGN_FUNCTION_ARGUMENTS`                    | `IInvocationExpression`         | `IExpressionStatement`                                    |
-| Function + SpaceAfterComma                                    | `ALIGN_FUNCTION_ARGUMENTS`                    | `IInvocationExpression`         | `IExpressionStatement`                                    |
-| Function first argument + SpaceBeforeParenthese               | `ALIGN_FUNCTION_ARGUMENTS_FIRST`              | `IInvocationExpression`         | `IExpressionStatement`                                    |
-| Function first argument + SpaceAfterParenthese                | `ALIGN_FUNCTION_ARGUMENTS_FIRST`              | `IInvocationExpression`         | `IExpressionStatement`                                    |
-| Function closing parentheses                                  | `ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN`      | `IInvocationExpression`         | `IExpressionStatement`                                    |
-| Attribute + SpaceBeforeComma                                  | `ALIGN_ATTRIBUTE_ARGUMENTS`                   | `IAttribute`                    | `IAttributeSectionList`                                   |
-| Attribute + SpaceAfterComma                                   | `ALIGN_ATTRIBUTE_ARGUMENTS`                   | `IAttribute`                    | `IAttributeSectionList`                                   |
-| Attribute first argument + SpaceBeforeParenthese              | `ALIGN_ATTRIBUTE_ARGUMENTS_FIRST`             | `IAttribute`                    | `IAttributeSectionList`                                   |
-| Attribute first argument + SpaceAfterParenthese               | `ALIGN_ATTRIBUTE_ARGUMENTS_FIRST`             | `IAttribute`                    | `IAttributeSectionList`                                   |
-| Attribute closing parentheses                                 | `ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN`     | `IAttribute`                    | `IAttributeSectionList`                                   |
-| Named argument values (after `name:`)                         | `ALIGN_ARGUMENTS_NAMED`                       | `IArgumentList` / `IAttribute`  | Per call/attribute (list start offset)                    |
-| Dictionary entries + SpaceBeforeComma                         | `ALIGN_COLLECTION_INITIALIZER_KEY_VALUES`     | `ICollectionElementInitializer` | Per collection initializer of `IObjectCreationExpression` |
-| Dictionary entries + SpaceAfterComma                          | `ALIGN_COLLECTION_INITIALIZER_KEY_VALUES`     | `ICollectionElementInitializer` | Per collection initializer of `IObjectCreationExpression` |
-| Dictionary entry closing braces                               | `ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES` | `ICollectionElementInitializer` | Per collection initializer of `IObjectCreationExpression` |
-| Object initializer opening braces + SpaceBeforeBrace          | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES`     | `IObjectCreationExpression`     | Per collection expression / initializer                   |
-| Object initializer opening braces + SpaceAfterBrace           | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES`     | `IObjectInitializer`            | Per collection expression / initializer                   |
-| Object initializer assignments + BeforeEq                    | `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`        | `IMemberInitializer`             | Per collection expression / initializer                   |
-| Object initializer assignments + AfterComma                  | `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`        | `IObjectInitializer`            | Per collection expression / initializer                   |
-| Object initializer closing braces                             | `ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES`     | `IObjectInitializer`            | Per collection expression / initializer                   |
-| With-expression assignments                                   | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`           | `IWithInitializerAssignment`    | Per with expression                                       |
-| Property declaration starts in a run with attributed properties | `ALIGN_PROPERTIES_WITH_ATTRIBUTES`          | `IPropertyDeclaration`          | Per run of consecutive member lines (one IntAlignRule + one indent rule) |
+| Rule                                                            | Setting                                       | Parent Node                     | Statement Type / Group                                                   |
+|-----------------------------------------------------------------|-----------------------------------------------|---------------------------------|--------------------------------------------------------------------------|
+| Constructor + SpaceBeforeComma                                  | `ALIGN_CONSTRUCTOR_ARGUMENTS`                 | `IObjectCreationExpression`     | `IDeclarationStatement`                                                  |
+| Constructor + SpaceAfterComma                                   | `ALIGN_CONSTRUCTOR_ARGUMENTS`                 | `IObjectCreationExpression`     | `IDeclarationStatement`                                                  |
+| Constructor first argument + SpaceBeforeParenthese              | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`           | `IObjectCreationExpression`     | `IDeclarationStatement`                                                  |
+| Constructor first argument + SpaceAfterParenthese               | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`           | `IObjectCreationExpression`     | `IDeclarationStatement`                                                  |
+| Constructor assignment + SpaceBeforeComma                       | `ALIGN_CONSTRUCTOR_ARGUMENTS`                 | `IObjectCreationExpression`     | Assignment or field/property initializer                                 |
+| Constructor assignment + SpaceAfterComma                        | `ALIGN_CONSTRUCTOR_ARGUMENTS`                 | `IObjectCreationExpression`     | Assignment or field/property initializer                                 |
+| Constructor assignment first argument + SpaceBeforeParenthese   | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`           | `IObjectCreationExpression`     | Assignment or field/property initializer                                 |
+| Constructor assignment first argument + SpaceAfterParenthese    | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`           | `IObjectCreationExpression`     | Assignment or field/property initializer                                 |
+| Function + SpaceBeforeComma                                     | `ALIGN_FUNCTION_ARGUMENTS`                    | `IInvocationExpression`         | `IExpressionStatement`                                                   |
+| Function + SpaceAfterComma                                      | `ALIGN_FUNCTION_ARGUMENTS`                    | `IInvocationExpression`         | `IExpressionStatement`                                                   |
+| Function first argument + SpaceBeforeParenthese                 | `ALIGN_FUNCTION_ARGUMENTS_FIRST`              | `IInvocationExpression`         | `IExpressionStatement`                                                   |
+| Function first argument + SpaceAfterParenthese                  | `ALIGN_FUNCTION_ARGUMENTS_FIRST`              | `IInvocationExpression`         | `IExpressionStatement`                                                   |
+| Function closing parentheses                                    | `ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN`      | `IInvocationExpression`         | `IExpressionStatement`                                                   |
+| Attribute + SpaceBeforeComma                                    | `ALIGN_ATTRIBUTE_ARGUMENTS`                   | `IAttribute`                    | `IAttributeSectionList`                                                  |
+| Attribute + SpaceAfterComma                                     | `ALIGN_ATTRIBUTE_ARGUMENTS`                   | `IAttribute`                    | `IAttributeSectionList`                                                  |
+| Attribute first argument + SpaceBeforeParenthese                | `ALIGN_ATTRIBUTE_ARGUMENTS_FIRST`             | `IAttribute`                    | `IAttributeSectionList`                                                  |
+| Attribute first argument + SpaceAfterParenthese                 | `ALIGN_ATTRIBUTE_ARGUMENTS_FIRST`             | `IAttribute`                    | `IAttributeSectionList`                                                  |
+| Attribute closing parentheses                                   | `ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN`     | `IAttribute`                    | `IAttributeSectionList`                                                  |
+| Named argument values (after `name:`)                           | `ALIGN_ARGUMENTS_NAMED`                       | `IArgumentList` / `IAttribute`  | Per call/attribute (list start offset)                                   |
+| Dictionary entries + SpaceBeforeComma                           | `ALIGN_COLLECTION_INITIALIZER_KEY_VALUES`     | `ICollectionElementInitializer` | Per collection initializer of `IObjectCreationExpression`                |
+| Dictionary entries + SpaceAfterComma                            | `ALIGN_COLLECTION_INITIALIZER_KEY_VALUES`     | `ICollectionElementInitializer` | Per collection initializer of `IObjectCreationExpression`                |
+| Dictionary entry closing braces                                 | `ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES` | `ICollectionElementInitializer` | Per collection initializer of `IObjectCreationExpression`                |
+| Object initializer opening braces + SpaceBeforeBrace            | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES`     | `IObjectCreationExpression`     | Per collection expression / initializer                                  |
+| Object initializer opening braces + SpaceAfterBrace             | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES`     | `IObjectInitializer`            | Per collection expression / initializer                                  |
+| Object initializer assignments + BeforeEq                       | `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`        | `IMemberInitializer`            | Per collection expression / initializer                                  |
+| Object initializer assignments + AfterComma                     | `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`        | `IObjectInitializer`            | Per collection expression / initializer                                  |
+| Object initializer closing braces                               | `ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES`     | `IObjectInitializer`            | Per collection expression / initializer                                  |
+| With-expression assignments                                     | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`           | `IWithInitializerAssignment`    | Per with expression                                                      |
+| Property declaration starts in a run with attributed properties | `ALIGN_PROPERTIES_WITH_ATTRIBUTES`            | `IPropertyDeclaration`          | Per run of consecutive member lines (one IntAlignRule + one indent rule) |
 
 Dictionary-style entries are `ICollectionElementInitializer` nodes with at least two
 `ICSharpArgument` children inside an `ICollectionInitializer` of an `IObjectCreationExpression`;
@@ -202,8 +199,7 @@ Expression-bodied properties (no accessor brace) are left to the built-in rules.
 these are independent of the `AlignPosition` settings and combine freely with them.
 `OpeningBracePosition` values (object initializer opening braces): `DoNotChange`, `SpaceBeforeBrace`, `SpaceAfterBrace`.
 
-All Alignator rules additionally require the built-in `int_align_invocations` switch
-(`CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS`, default off) - no Alignator alignment
+All Alignator rules additionally require the built-in `int_align_invocations` switch (`CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS`, default off) - no Alignator alignment
 takes effect without it. The settings page shows this switch at the top of the Alignator
 group; it is the same value as in ReSharper's own formatting settings.
 
@@ -220,10 +216,10 @@ group; it is the same value as in ReSharper's own formatting settings.
 | `ALIGN_ARGUMENTS_NAMED`                       | `bool`                  | Aligns values of named arguments                               |
 | `ALIGN_COLLECTION_INITIALIZER_KEY_VALUES`     | `AlignPosition`         | Aligns key-values of `{"Key", Value}` dictionary-style entries |
 | `ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES` | `bool`                  | Aligns closing braces of dictionary-style entries              |
-| `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES`    | `OpeningBracePosition`  | Aligns opening braces in object initializer entries            |
-| `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`       | `bool`                  | Aligns assignments in object initializer entries               |
-| `ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES`    | `bool`                  | Aligns closing braces in object initializer entries            |
-| `ALIGN_PROPERTIES_WITH_ATTRIBUTES`           | `bool`                  | Aligns property declaration starts with attributed members    |
+| `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES`     | `OpeningBracePosition`  | Aligns opening braces in object initializer entries            |
+| `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`        | `bool`                  | Aligns assignments in object initializer entries               |
+| `ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES`     | `bool`                  | Aligns closing braces in object initializer entries            |
+| `ALIGN_PROPERTIES_WITH_ATTRIBUTES`            | `bool`                  | Aligns property declaration starts with attributed members     |
 | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`           | `bool`                  | Aligns assignments in `with` expression initializers           |
 
 **.editorconfig** configuration:
@@ -337,20 +333,20 @@ The test `.editorconfig` (`src/dotnet/Alignator.Tests/.editorconfig`) sets `inde
 
 ## Key Files
 
-| File                                                                                | Purpose                                                                                                         |
-|-------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignArgumentsProviderBase.cs`       | Shared rule builders, tree helpers, variant record, priority                                                    |
-| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/*ArgumentsProvider.cs`               | One provider class per context — registers that context's alignment rules                                       |
-| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/PropertyAttributesProvider.cs`       | The properties-with-attributes context — registers its indent rule                                            |
-| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsKey.cs`             | Settings definitions with .editorconfig aliases                                                                 |
-| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsSchema.cs`          | Settings UI page with live preview                                                                              |
-| `src/dotnet/Alignator/Helpers/NodeHelpers.cs`                                       | `GetContainingBlockOffset` — scopes alignment to a block                                                        |
-| `src/dotnet/Alignator/Alignator.csproj`, `Alignator.Rider.csproj`               | Same sources, compiled with the `RESHARPER` and `RIDER` defines respectively |
-| `protocol/`                                                                     | rd-gen protocol definitions (Kotlin/C# codegen), included as the `:protocol` subproject |
-| `src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/*FormattingTest.cs` | The formatter tests — one test class per context + `MixedContextsFormattingTest` |
-| `build.gradle.kts`                                                                  | Gradle build: compiles .NET, runs tests, packages plugin                                                        |
-| `gradle.properties`                                                                 | Version numbers, SDK version, plugin IDs                                                                        |
-| `src/dotnet/Plugin.props`                                                           | `SdkVersion=2025.3.0.1` — keep in sync with `ProductVersion` in `gradle.properties`                             |
+| File                                                                                | Purpose                                                                                 |
+|-------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignArgumentsProviderBase.cs`       | Shared rule builders, tree helpers, variant record, priority                            |
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/*ArgumentsProvider.cs`               | One provider class per context — registers that context's alignment rules               |
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/PropertyAttributesProvider.cs`       | The properties-with-attributes context — registers its indent rule                      |
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsKey.cs`             | Settings definitions with .editorconfig aliases                                         |
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsSchema.cs`          | Settings UI page with live preview                                                      |
+| `src/dotnet/Alignator/Helpers/NodeHelpers.cs`                                       | `GetContainingBlockOffset` — scopes alignment to a block                                |
+| `src/dotnet/Alignator/Alignator.csproj`, `Alignator.Rider.csproj`                   | Same sources, compiled with the `RESHARPER` and `RIDER` defines respectively            |
+| `protocol/`                                                                         | rd-gen protocol definitions (Kotlin/C# codegen), included as the `:protocol` subproject |
+| `src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/*FormattingTest.cs` | The formatter tests — one test class per context + `MixedContextsFormattingTest`        |
+| `build.gradle.kts`                                                                  | Gradle build: compiles .NET, runs tests, packages plugin                                |
+| `gradle.properties`                                                                 | Version numbers, SDK version, plugin IDs                                                |
+| `src/dotnet/Plugin.props`                                                           | `SdkVersion=2025.3.0.1` — keep in sync with `ProductVersion` in `gradle.properties`     |
 
 ## Extending the Plugin
 

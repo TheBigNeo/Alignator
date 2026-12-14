@@ -60,7 +60,7 @@ public static class ExamplesMdGenerator
         if (key == ExampleSources.BuiltInSwitchKey) return "int_align_invocations";
 
         return Field(key).GetCustomAttribute<EditorConfigEntryAliasAttribute>()?.Alias
-            ?? throw new InvalidOperationException($"Field '{key}' has no EditorConfigEntryAlias attribute.");
+               ?? throw new InvalidOperationException($"Field '{key}' has no EditorConfigEntryAlias attribute.");
     }
 
     /// <summary>
@@ -76,13 +76,13 @@ public static class ExamplesMdGenerator
         }
 
         return Field(key).GetCustomAttribute<SettingsEntryAttribute>()?.Description
-            ?? throw new InvalidOperationException($"Field '{key}' has no SettingsEntry attribute.");
+               ?? throw new InvalidOperationException($"Field '{key}' has no SettingsEntry attribute.");
     }
 
     private static FieldInfo Field(string key)
     {
         return typeof(AlignatorSettingsKey).GetField(key, BindingFlags.Public | BindingFlags.Instance)
-            ?? throw new InvalidOperationException($"No public field '{key}' on {nameof(AlignatorSettingsKey)}.");
+               ?? throw new InvalidOperationException($"No public field '{key}' on {nameof(AlignatorSettingsKey)}.");
     }
 
     private static void Section(StringBuilder sb, string key)

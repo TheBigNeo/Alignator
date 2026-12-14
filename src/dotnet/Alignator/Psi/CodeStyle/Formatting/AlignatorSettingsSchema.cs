@@ -22,7 +22,6 @@ namespace TBN.Alignator.Psi.CodeStyle.Formatting;
 [FormattingSettingsPresentationComponent]
 public class AlignatorSettingsSchema : OthersPageSchemaPart
 {
-
     public AlignatorSettingsSchema(Lifetime lifetime,
         IContextBoundSettingsStoreLive smartContext,
         IValueEditorViewModelFactory itemViewModelFactory,
@@ -32,7 +31,6 @@ public class AlignatorSettingsSchema : OthersPageSchemaPart
     )
         : base(lifetime, smartContext, itemViewModelFactory, container, settingsToHide, calculatedSettingsSchema)
     {
-
     }
 
 
@@ -41,7 +39,6 @@ public class AlignatorSettingsSchema : OthersPageSchemaPart
 
     protected override void DescribePart(SchemaBuilder builder)
     {
-
         // The formatter runs over the code that is given to the setting inside ItemFor.
         // That code is not inline here: every ItemFor loads the shared example resource
         // Examples/<KEY>.cs of its setting via AlignatorExamples.GetBefore -
@@ -141,7 +138,6 @@ public class AlignatorSettingsSchema : OthersPageSchemaPart
     /// </summary>
     private static void IntAlignFixup(IContextBoundSettingsStore boundSettingsStore)
     {
-
         boundSettingsStore.SetValue<CSharpFormatSettingsKey, bool>(key => key.KEEP_USER_LINEBREAKS, true);
         boundSettingsStore.SetValue<CSharpFormatSettingsKey, bool>(key => key.WRAP_LINES,           false);
     }

@@ -25,10 +25,10 @@ public static class ExampleSources
     public static IEnumerable<string> SettingKeys()
     {
         return typeof(AlignatorSettingsKey)
-          .GetFields(BindingFlags.Public | BindingFlags.Instance)
-          .Select(field => field.Name)
-          .Concat(new[] { BuiltInSwitchKey })
-          .OrderBy(name => name);
+            .GetFields(BindingFlags.Public | BindingFlags.Instance)
+            .Select(field => field.Name)
+            .Concat(new[] { BuiltInSwitchKey })
+            .OrderBy(name => name);
     }
 
     /// <summary>
@@ -37,13 +37,13 @@ public static class ExampleSources
     public static IEnumerable<string> SettingKeysInDocumentationOrder()
     {
         return new[] { BuiltInSwitchKey }
-          .Concat(SettingKeys().Where(key => key != BuiltInSwitchKey));
+            .Concat(SettingKeys().Where(key => key != BuiltInSwitchKey));
     }
 
     public static Stream OpenExample(string key, string suffix)
     {
         var resourceName = ResourcePrefix + key + suffix;
-        var stream = typeof(AlignatorSettingsKey).Assembly.GetManifestResourceStream(resourceName);
+        var stream       = typeof(AlignatorSettingsKey).Assembly.GetManifestResourceStream(resourceName);
 
         if (stream == null)
         {

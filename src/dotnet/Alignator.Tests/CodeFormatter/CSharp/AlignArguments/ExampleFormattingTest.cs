@@ -144,7 +144,6 @@ public class ExampleFormattingTest : CodeFormatterWithExplicitSettingsTestBase<C
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_PROPERTIES_WITH_ATTRIBUTES), true)]
     public void TestALIGN_PROPERTIES_WITH_ATTRIBUTES()
     {
-
         DoNamedTest2();
     }
 
@@ -179,10 +178,10 @@ public class ExampleFormattingTest : CodeFormatterWithExplicitSettingsTestBase<C
     private static string MaterializeExamples()
     {
         var testDataBase = TestUtil.GetTestDataPathBase(typeof(ExampleFormattingTest).Assembly).FullPath;
-        var repoRoot = ExampleSources.FindRepoRoot(testDataBase).Replace('\\', '/');
+        var repoRoot     = ExampleSources.FindRepoRoot(testDataBase).Replace('\\', '/');
 
-        var root = Path.Combine(Path.GetTempPath(), "Alignator.Tests.Examples");
-        var examplesDir = Path.Combine(root, "Examples");
+        var root        = Path.Combine(Path.GetTempPath(), "Alignator.Tests.Examples");
+        var examplesDir = Path.Combine(root,               "Examples");
         Directory.CreateDirectory(examplesDir);
 
         // nuget.config next to the materialized data, so the framework's NuGet restore
@@ -200,7 +199,7 @@ public class ExampleFormattingTest : CodeFormatterWithExplicitSettingsTestBase<C
             foreach (var suffix in new[] { ".cs", ".cs.gold" })
             {
                 using var resource = ExampleSources.OpenExample(key, suffix);
-                using var file = File.Create(Path.Combine(examplesDir, key + suffix));
+                using var file     = File.Create(Path.Combine(examplesDir, key + suffix));
                 resource.CopyTo(file);
             }
         }
@@ -211,11 +210,10 @@ public class ExampleFormattingTest : CodeFormatterWithExplicitSettingsTestBase<C
     private static string MakeRelativePath(string fromDir, string toDir)
     {
         var fromParts = fromDir.Replace('\\', '/').Split('/');
-        var toParts = toDir.Replace('\\', '/').Split('/');
+        var toParts   = toDir.Replace('\\', '/').Split('/');
 
         var common = 0;
-        while (common < fromParts.Length && common < toParts.Length &&
-               string.Equals(fromParts[common], toParts[common], StringComparison.OrdinalIgnoreCase))
+        while (common < fromParts.Length && common < toParts.Length && string.Equals(fromParts[common], toParts[common], StringComparison.OrdinalIgnoreCase))
         {
             common++;
         }

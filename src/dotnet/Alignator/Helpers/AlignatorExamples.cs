@@ -15,7 +15,6 @@ namespace TBN.Alignator.Helpers;
 /// </summary>
 public static class AlignatorExamples
 {
-
     public const string ResourcePrefix = "TBN.Alignator.Examples.";
 
     /// <summary>
@@ -43,11 +42,14 @@ public static class AlignatorExamples
     private static string Read(string key, string suffix)
     {
         var resourceName = ResourcePrefix + key + suffix;
-        var assembly = typeof(AlignatorExamples).Assembly;
+        var assembly     = typeof(AlignatorExamples).Assembly;
 
-        using var stream = assembly.GetManifestResourceStream(resourceName)
-            ?? throw new FileNotFoundException(
-                $"Missing embedded resource '{resourceName}' in {assembly.GetName().Name}.dll");
+        using var stream = assembly.GetManifestResourceStream(resourceName);
+
+        if (stream == null)
+        {
+            throw new FileNotFoundException($"Missing embedded resource '{resourceName}' in {assembly.GetName().Name}.dll");
+        }
 
         using var reader = new StreamReader(stream);
         return reader.ReadToEnd();
