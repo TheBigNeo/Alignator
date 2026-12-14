@@ -12,7 +12,7 @@ namespace TBN.Alignator.Psi.CodeStyle.Formatting;
 ///     one provider class per context.
 /// </summary>
 /// <remarks>
-///     <para>
+///     <br/>
 ///         Key naming scheme: <c>ALIGN_&lt;CONTEXT&gt;_&lt;FAMILY&gt;[_&lt;VARIANT&gt;]</c>.
 ///         The context (ATTRIBUTE, COLLECTION_INITIALIZER, CONSTRUCTOR, FUNCTION, OBJECT_INITIALIZER, WITH_EXPRESSION, ...) comes first,
 ///         so all keys of one context sort into one alphabetical block.
@@ -26,8 +26,7 @@ namespace TBN.Alignator.Psi.CodeStyle.Formatting;
 ///         A context-independent key uses the bare family stem and sorts ahead of the contexts
 ///         (<c>ALIGN_ARGUMENTS_NAMED</c> heads the ARGUMENTS family);
 ///         if it is later split per context, the context moves to the front without breaking the scheme.
-///     </para>
-///     <para>
+///     <br/>
 ///         To add a new key:
 ///         <list type="number">
 ///             <item>
@@ -50,7 +49,6 @@ namespace TBN.Alignator.Psi.CodeStyle.Formatting;
 ///                 e.g. <see cref="ConstructorArgumentsProvider"/> for a CONSTRUCTOR key.
 ///             </item>
 ///         </list>
-///     </para>
 /// </remarks>
 [EditorConfigKey("csharp")]
 [SettingsKey(typeof(CodeFormattingSettingsKey), "Settings for Alignator plugin.")]
@@ -137,6 +135,14 @@ public class AlignatorSettingsKey
     [EditorConfigEntryAlias("alignator_align_object_initializer_opening_braces_declared", EditorConfigAliasType.LanguageSpecificStandard)]
     [SettingsEntry(false, "Align opening braces in declared object initializers")]
     public bool ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED;
+
+    #endregion
+
+    #region Property
+
+    [EditorConfigEntryAlias("alignator_align_properties_with_attributes", EditorConfigAliasType.LanguageSpecificStandard)]
+    [SettingsEntry(false, "Align properties with attributes")]
+    public bool ALIGN_PROPERTIES_WITH_ATTRIBUTES;
 
     #endregion
 

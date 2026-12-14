@@ -91,11 +91,12 @@ Caller.FeedDinosaurs(                "Veloci"    , "Baryo" , "Moso" , "Dilophosa
 Open **[File | Settings | Editor | Code Style | C#](jetbrains://Rider/settings?name=Editor--Code+Style--C%23)**, tab **Others**, section **Alignator align arguments**.
 In Visual Studio with ReSharper: **ReSharper | Options | Code Editing | C# | Code Style | Others**.
 
-> **Important:** All Alignator alignments are driven by ReSharper's built-in column-alignment engine.
-> They only take effect when the built-in `int_align_invocations` switch is enabled (`true`) —
-> `int_align_variables` alone does not enable them. For convenience, the switch is also shown at
-> the top of the Alignator settings group — it is the same value as in ReSharper's own formatting
-> settings, so changing it in either place updates the single stored value.
+> **Important:** All Alignator alignments are driven by ReSharper's built-in column-alignment engine.  
+> They only take effect when the built-in `int_align_invocations` switch is enabled (`true`) —  
+> `int_align_variables` alone does not enable them.  
+> For convenience, the switch is also shown at the top of the Alignator settings group —  
+> it is the same value as in ReSharper's own formatting settings,  
+> so changing it in either place updates the single stored value.  
 
 | Setting (UI)                                                 | Values                                                         |
 |--------------------------------------------------------------|----------------------------------------------------------------|

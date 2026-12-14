@@ -3,3 +3,7 @@
 
 # Preserve line endings in gradle scripts
 gradlew* -text diff
+
+# Windows batch files: cmd.exe can misread LF batch files, so they are CRLF in the working tree.
+*.cmd text eol=crlf
+*.bat text eol=crlf
