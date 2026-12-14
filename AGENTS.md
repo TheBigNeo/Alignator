@@ -203,7 +203,7 @@ All Alignator rules additionally require the built-in `int_align_invocations` sw
 takes effect without it. The settings page shows this switch at the top of the Alignator
 group; it is the same value as in ReSharper's own formatting settings.
 
-The table and the `.editorconfig` block below are generated from the code (hidden `alignator:` tags)
+The table below is generated from the code (hidden `alignator:` tags)
 and verified byte-identical by `DocsFreshnessTest` — regenerate with `ALIGNATOR_REGENERATE_DOCS=1`.
 
 <!-- alignator:settings-table -->
@@ -229,34 +229,9 @@ and verified byte-identical by `DocsFreshnessTest` — regenerate with `ALIGNATO
 | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`                | `csharp_alignator_align_with_expression_assignments`                | `bool`                  | `false`       | Align assignments in with expression                                                   |
 <!-- /alignator:settings-table -->
 
-**.editorconfig** configuration:
-
-<!-- alignator:editorconfig-block -->
-```ini
-[*.cs]
-# Built-in switch: required for every Alignator alignment
-int_align_invocations = false
-
-csharp_alignator_align_arguments_named = false
-csharp_alignator_align_attribute_arguments = do_not_change
-csharp_alignator_align_attribute_arguments_closing_paren = false
-csharp_alignator_align_attribute_arguments_first = do_not_change
-csharp_alignator_align_collection_initializer_closing_braces = false
-csharp_alignator_align_collection_initializer_key_values = do_not_change
-csharp_alignator_align_constructor_arguments = do_not_change
-csharp_alignator_align_constructor_arguments_first = do_not_change
-csharp_alignator_align_function_arguments = do_not_change
-csharp_alignator_align_function_arguments_closing_paren = false
-csharp_alignator_align_function_arguments_first = do_not_change
-csharp_alignator_align_object_initializer_assignments = false
-csharp_alignator_align_object_initializer_closing_braces = false
-csharp_alignator_align_object_initializer_opening_braces = do_not_change
-csharp_alignator_align_object_initializer_opening_braces_declared = false
-csharp_alignator_align_properties_with_attributes = false
-csharp_alignator_align_with_expression_assignments = false
-```
-
-<!-- /alignator:editorconfig-block -->
+**.editorconfig** configuration: see the generated example block in
+[README.md](README.md#configuration-via-editorconfig) (hidden `alignator:` tags,
+verified byte-identical by `DocsFreshnessTest`).
 
 **UI Location:** Settings → Code Editing → C# → Code Style → Others → Alignator align arguments
 

@@ -102,12 +102,61 @@ Every setting — settings-store key, `.editorconfig` alias, valid values and a 
 example — is listed in [docs/Examples.md](docs/Examples.md).
 That file is generated from the code and verified by a unit test, so it can never go stale.
 
+<!-- alignator:settings-table -->
+| Setting                                            | .editorconfig key                                                   | Type                    | Default       | Settings UI text                                                                       |
+|----------------------------------------------------|---------------------------------------------------------------------|-------------------------|---------------|----------------------------------------------------------------------------------------|
+| `INT_ALIGN_INVOCATIONS`                            | `int_align_invocations`                                             | `bool`                  | `false`       | Align invocations (built-in ReSharper switch - required for every Alignator alignment) |
+| `ALIGN_ARGUMENTS_NAMED`                            | `csharp_alignator_align_arguments_named`                            | `bool`                  | `false`       | Align argument names                                                                   |
+| `ALIGN_ATTRIBUTE_ARGUMENTS`                        | `csharp_alignator_align_attribute_arguments`                        | `AlignPosition`         | `DoNotChange` | Align arguments in attribute                                                           |
+| `ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN`          | `csharp_alignator_align_attribute_arguments_closing_paren`          | `bool`                  | `false`       | Align closing parenthesis in attribute                                                 |
+| `ALIGN_ATTRIBUTE_ARGUMENTS_FIRST`                  | `csharp_alignator_align_attribute_arguments_first`                  | `FirstArgumentPosition` | `DoNotChange` | Align first argument in attribute                                                      |
+| `ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES`      | `csharp_alignator_align_collection_initializer_closing_braces`      | `bool`                  | `false`       | Align closing braces in collection initializer                                         |
+| `ALIGN_COLLECTION_INITIALIZER_KEY_VALUES`          | `csharp_alignator_align_collection_initializer_key_values`          | `AlignPosition`         | `DoNotChange` | Align key-values in collection initializer                                             |
+| `ALIGN_CONSTRUCTOR_ARGUMENTS`                      | `csharp_alignator_align_constructor_arguments`                      | `AlignPosition`         | `DoNotChange` | Align arguments in constructor                                                         |
+| `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`                | `csharp_alignator_align_constructor_arguments_first`                | `FirstArgumentPosition` | `DoNotChange` | Align first argument in constructor                                                    |
+| `ALIGN_FUNCTION_ARGUMENTS`                         | `csharp_alignator_align_function_arguments`                         | `AlignPosition`         | `DoNotChange` | Align argument in function                                                             |
+| `ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN`           | `csharp_alignator_align_function_arguments_closing_paren`           | `bool`                  | `false`       | Align closing parenthesis in function                                                  |
+| `ALIGN_FUNCTION_ARGUMENTS_FIRST`                   | `csharp_alignator_align_function_arguments_first`                   | `FirstArgumentPosition` | `DoNotChange` | Align first argument in function                                                       |
+| `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`             | `csharp_alignator_align_object_initializer_assignments`             | `bool`                  | `false`       | Align assignments in object initializer                                                |
+| `ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES`          | `csharp_alignator_align_object_initializer_closing_braces`          | `bool`                  | `false`       | Align closing braces in object initializer                                             |
+| `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES`          | `csharp_alignator_align_object_initializer_opening_braces`          | `OpeningBracePosition`  | `DoNotChange` | Align opening braces in object initializer                                             |
+| `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED` | `csharp_alignator_align_object_initializer_opening_braces_declared` | `bool`                  | `false`       | Align opening braces in declared object initializers                                   |
+| `ALIGN_PROPERTIES_WITH_ATTRIBUTES`                 | `csharp_alignator_align_properties_with_attributes`                 | `bool`                  | `false`       | Align properties with attributes                                                       |
+| `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`                | `csharp_alignator_align_with_expression_assignments`                | `bool`                  | `false`       | Align assignments in with expression                                                   |
+<!-- /alignator:settings-table -->
+
 ## Configuration via .editorconfig
 
 The same settings can be configured in `.editorconfig` (the `csharp_alignator_*` keys plus the
 built-in `int_align_invocations`); machines without the plugin simply ignore them.
-The full key list with default values is generated into [AGENTS.md](AGENTS.md#configuration),
-and [docs/Examples.md](docs/Examples.md) shows each key next to its before/after example.
+[docs/Examples.md](docs/Examples.md) shows each key next to its before/after example.
+
+<!-- alignator:editorconfig-block -->
+```ini
+[*.cs]
+# Built-in switch: required for every Alignator alignment
+int_align_invocations = false
+
+csharp_alignator_align_arguments_named = false
+csharp_alignator_align_attribute_arguments = do_not_change
+csharp_alignator_align_attribute_arguments_closing_paren = false
+csharp_alignator_align_attribute_arguments_first = do_not_change
+csharp_alignator_align_collection_initializer_closing_braces = false
+csharp_alignator_align_collection_initializer_key_values = do_not_change
+csharp_alignator_align_constructor_arguments = do_not_change
+csharp_alignator_align_constructor_arguments_first = do_not_change
+csharp_alignator_align_function_arguments = do_not_change
+csharp_alignator_align_function_arguments_closing_paren = false
+csharp_alignator_align_function_arguments_first = do_not_change
+csharp_alignator_align_object_initializer_assignments = false
+csharp_alignator_align_object_initializer_closing_braces = false
+csharp_alignator_align_object_initializer_opening_braces = do_not_change
+csharp_alignator_align_object_initializer_opening_braces_declared = false
+csharp_alignator_align_properties_with_attributes = false
+csharp_alignator_align_with_expression_assignments = false
+```
+
+<!-- /alignator:editorconfig-block -->
 
 Valid values for the `AlignPosition` settings: `do_not_change`, `space_before_comma`, `space_after_comma`.
 Bool settings take `true` / `false`.
