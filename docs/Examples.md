@@ -584,6 +584,35 @@ class Paddock
 }
 ```
 
+## ALIGN_PROPERTIES_WITH_ATTRIBUTES
+
+- .editorconfig key: `alignator_align_properties_with_attributes`
+- Settings UI text: Align properties with attributes
+
+### Before
+
+```csharp
+internal class Paddock
+{
+  public string Name { get; set; }
+  [DinoIgnore] public int Number { get; set; }
+  public int Capacity { get; set; }
+  [DinoIgnore] public string Diet { get; set; }
+}
+```
+
+### After
+
+```csharp
+internal class Paddock
+{
+               public string Name { get; set; }
+  [DinoIgnore] public int Number { get; set; }
+               public int Capacity { get; set; }
+  [DinoIgnore] public string Diet { get; set; }
+}
+```
+
 ## ALIGN_WITH_EXPRESSION_ASSIGNMENTS
 
 - .editorconfig key: `alignator_align_with_expression_assignments`

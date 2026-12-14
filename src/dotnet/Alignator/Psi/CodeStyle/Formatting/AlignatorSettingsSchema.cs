@@ -126,6 +126,10 @@ public class AlignatorSettingsSchema : OthersPageSchemaPart
                 AlignatorExamples.GetBefore(nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED)),
                 parseType: PreviewParseType.Member,
                 previewFixup: IntAlignFixup)
+            .ItemFor((AlignatorSettingsKey x) => x.ALIGN_PROPERTIES_WITH_ATTRIBUTES,
+                AlignatorExamples.GetBefore(nameof(AlignatorSettingsKey.ALIGN_PROPERTIES_WITH_ATTRIBUTES)),
+                parseType: PreviewParseType.Member,
+                previewFixup: IntAlignFixup)
             .ItemFor((AlignatorSettingsKey x) => x.ALIGN_WITH_EXPRESSION_ASSIGNMENTS,
                 AlignatorExamples.GetBefore(nameof(AlignatorSettingsKey.ALIGN_WITH_EXPRESSION_ASSIGNMENTS)),
                 parseType: PreviewParseType.Member,

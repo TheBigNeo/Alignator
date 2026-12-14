@@ -150,6 +150,14 @@ public class ExampleFormattingTest : CodeFormatterWithExplicitSettingsTestBase<C
     }
 
     [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_PROPERTIES_WITH_ATTRIBUTES), true)]
+    public void TestALIGN_PROPERTIES_WITH_ATTRIBUTES()
+    {
+
+        DoNamedTest2();
+    }
+
+    [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_WITH_EXPRESSION_ASSIGNMENTS), true)]
     public void TestALIGN_WITH_EXPRESSION_ASSIGNMENTS()
     {
