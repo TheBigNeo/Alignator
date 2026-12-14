@@ -18,6 +18,11 @@ internal class AllSettingsAtOnce
   static Triceratops Trike = null!;
   static Moros Moros = null!;
 
+  [DinoIgnore] public string PaddockName { get; set; } = "";
+               public int PaddockNumber { get; set; }
+  [DinoIgnore] public string Warden { get; set; } = "";
+               public bool IsOpen { get; set; }
+
 
   [TyrannosaurusTestCase     ("Tyrannosaurus",      "Rex"   )]
   [RaptorTest                ("Velociraptor",       "Raptor")]
