@@ -29,27 +29,9 @@ For developers and AI agents working **on** Alignator. User-facing docs: [README
 - [AlignatorSettingsKey.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsKey.cs) — 16 entries with `[EditorConfigEntryAlias]` → `csharp_alignator_*` keys.
 - UI: [AlignatorSettingsSchema.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsSchema.cs) ("Alignator align arguments" page part, live previews).
 
-| Name (Setting UI)                                            | Type                    | `.editorconfig` key                                                 | Enum Value                                         |
-|--------------------------------------------------------------|-------------------------|---------------------------------------------------------------------|----------------------------------------------------|
-| Align invocation arguments in columns *(built-in, required)* | `bool`                  | `int_align_invocations`                                             | `CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS`    |
-| Align arguments in constructor                               | `AlignPosition`         | `csharp_alignator_align_constructor_arguments`                      | `ALIGN_CONSTRUCTOR_ARGUMENTS`                      |
-| Align argument in function                                   | `AlignPosition`         | `csharp_alignator_align_function_arguments`                         | `ALIGN_FUNCTION_ARGUMENTS`                         |
-| Align arguments in attribute                                 | `AlignPosition`         | `csharp_alignator_align_attribute_arguments`                        | `ALIGN_ATTRIBUTE_ARGUMENTS`                        |
-| Align first argument in constructor                          | `FirstArgumentPosition` | `csharp_alignator_align_constructor_arguments_first`                | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`                |
-| Align first argument in function                             | `FirstArgumentPosition` | `csharp_alignator_align_function_arguments_first`                   | `ALIGN_FUNCTION_ARGUMENTS_FIRST`                   |
-| Align first argument in attribute                            | `FirstArgumentPosition` | `csharp_alignator_align_attribute_arguments_first`                  | `ALIGN_ATTRIBUTE_ARGUMENTS_FIRST`                  |
-| Align closing parenthesis in attribute                       | `bool`                  | `csharp_alignator_align_attribute_arguments_closing_paren`          | `ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN`          |
-| Align closing parenthesis in function                        | `bool`                  | `csharp_alignator_align_function_arguments_closing_paren`           | `ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN`           |
-| Align argument names                                         | `bool`                  | `csharp_alignator_align_arguments_named`                            | `ALIGN_ARGUMENTS_NAMED`                            |
-| Align key-values in collection initializer                   | `AlignPosition`         | `csharp_alignator_align_collection_initializer_key_values`          | `ALIGN_COLLECTION_INITIALIZER_KEY_VALUES`          |
-| Align closing braces in collection initializer               | `bool`                  | `csharp_alignator_align_collection_initializer_closing_braces`      | `ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES`      |
-| Align opening braces in object initializer                   | `OpeningBracePosition`  | `csharp_alignator_align_object_initializer_opening_braces`          | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES`          |
-| Align opening braces in declared object initializers         | `bool`                  | `csharp_alignator_align_object_initializer_opening_braces_declared` | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED` |
-| Align assignments in object initializer                      | `bool`                  | `csharp_alignator_align_object_initializer_assignments`             | `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`             |
-| Align closing braces in object initializer                   | `bool`                  | `csharp_alignator_align_object_initializer_closing_braces`          | `ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES`          |
-| Align assignments in with expression                         | `bool`                  | `csharp_alignator_align_with_expression_assignments`                | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`                |
-
-- **Enum Value** is the settings key used in code — `INT_*` fields on `AlignatorSettingsKey`, the built-in switch on `CSharpFormatSettingsKey`.
+The full settings table — UI text, type, `.editorconfig` key, settings-store key, default — lives in
+[AGENTS.md](AGENTS.md#configuration) as a generated, test-verified section (`DocsFreshnessTest`),
+and [docs/Examples.md](docs/Examples.md) lists every key next to its before/after example.
 
 ##### `AlignPosition` (arguments after the first)
 
@@ -86,6 +68,14 @@ The `csharp_alignator_align_collection_initializer_key_values` setting uses `Ali
 
   ```bash
   ALIGNATOR_REGENERATE_EXAMPLES_MD=1 dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter "FullyQualifiedName~ExamplesMdTest"
+  ```
+- The generated sections in the other Markdown files (the README.md `examples` section, the AGENTS.md
+  `settings-table` and `editorconfig-block`) are marked with hidden `<!-- alignator:... -->` tags and
+  verified byte-identical by `DocsFreshnessTest` (`DocsGenerator` renders them from the same sources).
+  Regenerate them with:
+
+  ```bash
+  ALIGNATOR_REGENERATE_DOCS=1 dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter "FullyQualifiedName~DocsFreshnessTest"
   ```
 
 - Keep Jurassic Park dinosaur names in the examples (see [AGENTS.md](AGENTS.md)).
