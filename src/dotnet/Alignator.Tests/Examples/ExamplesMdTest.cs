@@ -62,7 +62,7 @@ public class ExamplesMdTest
     [Test]
     public void TestExamplesMdIsByteIdenticalToGeneratorOutput()
     {
-        var path = ExamplesMdPath();
+        var path     = ExamplesMdPath();
         var expected = ExamplesMdGenerator.Generate();
 
         Assert.That(File.Exists(path), Is.True,
