@@ -7,7 +7,7 @@ using NUnit.Framework;
 namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 
 /// <summary>
-///     Guards the shared example sources of Alignator#16 (phase 1):
+///     Guards the shared example sources:
 ///     every public field of <see cref="AlignatorSettingsKey"/> - plus the built-in
 ///     <c>INT_ALIGN_INVOCATIONS</c> switch - must have a loadable, non-empty
 ///     <c>Examples/&lt;KEY&gt;.cs</c> (before) and <c>Examples/&lt;KEY&gt;.cs.gold</c> (after)

@@ -6,7 +6,7 @@ using NUnit.Framework;
 namespace TBN.Alignator.Tests.Examples;
 
 /// <summary>
-///     Freshness test for <c>docs/Examples.md</c> (Alignator#16, phase 2):
+///     Freshness test for <c>docs/Examples.md</c>:
 ///     the generated document must exist, must contain a section with every example key
 ///     and every before/after code block, and must be byte-identical to the output of
 ///     <see cref="ExamplesMdGenerator"/>.

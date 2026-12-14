@@ -12,7 +12,7 @@ using TBN.Alignator.Tests.Examples;
 namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 
 /// <summary>
-///     Gold-comparison tests for the shared example sources of Alignator#16 (phase 2):
+///     Gold-comparison tests for the shared example sources:
 ///     every <c>Examples/&lt;KEY&gt;.cs</c> of the main Alignator project is formatted by the real formatter
 ///     with its setting enabled - plus the built-in <c>INT_ALIGN_INVOCATIONS</c> switch - and must match
 ///     <c>Examples/&lt;KEY&gt;.cs.gold</c>.

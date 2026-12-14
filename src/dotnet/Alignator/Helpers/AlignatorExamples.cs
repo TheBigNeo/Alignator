@@ -5,11 +5,10 @@ using System.IO;
 namespace TBN.Alignator.Helpers;
 
 /// <summary>
-///     Loads the shared example sources of Alignator#16: the
-///     <c>TBN.Alignator.Examples.&lt;KEY&gt;.cs</c> (before) and <c>.cs.gold</c> (after) pairs
-///     embedded as resources in this assembly - one pair per public field of
-///     <see cref="Psi.CodeStyle.Formatting.AlignatorSettingsKey"/>, plus one for the built-in
-///     <c>INT_ALIGN_INVOCATIONS</c> switch.
+///     Loads the shared example sources:<br/>
+///     the <c>TBN.Alignator.Examples.&lt;KEY&gt;.cs</c> (before) and <c>.cs.gold</c> (after) pairs embedded as resources in this assembly -
+///     one pair per public field of <see cref="Psi.CodeStyle.Formatting.AlignatorSettingsKey"/>,
+///     plus one for the built-in <c>INT_ALIGN_INVOCATIONS</c> switch.<br/>
 ///     The settings-page previews load them through this class, so the settings page,
 ///     the tests and <c>docs/Examples.md</c> all read the same single source of truth.
 /// </summary>

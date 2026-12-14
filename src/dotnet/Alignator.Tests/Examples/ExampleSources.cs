@@ -6,7 +6,7 @@ using System.Reflection;
 namespace TBN.Alignator.Tests.Examples;
 
 /// <summary>
-///     Loads the shared example sources of Alignator#16 (phase 1):
+///     Loads the shared example sources:
 ///     the <c>TBN.Alignator.Examples.&lt;KEY&gt;.cs</c> (before) and <c>.cs.gold</c> (after) pairs
 ///     embedded as resources in the main Alignator assembly -
 ///     one pair per public field of <see cref="AlignatorSettingsKey"/>,

@@ -7,7 +7,7 @@ using JetBrains.ReSharper.Psi.EditorConfig;
 namespace TBN.Alignator.Tests.Examples;
 
 /// <summary>
-///     Renders <c>docs/Examples.md</c> (Alignator#16, phase 2): one section per example key -
+///     Renders <c>docs/Examples.md</c>: one section per example key -
 ///     the built-in <c>INT_ALIGN_INVOCATIONS</c> switch first, then every public field of
 ///     <see cref="AlignatorSettingsKey"/> alphabetically - with the key name, its .editorconfig
 ///     alias (<see cref="EditorConfigEntryAliasAttribute"/>) and its settings-UI text

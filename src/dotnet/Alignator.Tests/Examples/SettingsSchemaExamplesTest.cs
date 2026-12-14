@@ -5,7 +5,7 @@ using TBN.Alignator.Helpers;
 namespace TBN.Alignator.Tests.Examples;
 
 /// <summary>
-///     Consistency test for Alignator#16 (phase 3): the settings-page previews must read the
+///     Consistency test: the settings-page previews must read the
 ///     shared example resources through <see cref="AlignatorExamples"/> instead of carrying
 ///     inline snippet copies that can silently drift from the example files.
 ///     (a) For every public field of <see cref="AlignatorSettingsKey"/> plus the built-in
