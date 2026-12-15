@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-
 using JetBrains.Application.Settings;
 
 namespace TBN.Alignator.Tests.Examples;
@@ -22,17 +21,17 @@ namespace TBN.Alignator.Tests.Examples;
 /// </summary>
 public static class DocsGenerator
 {
-
     // The repo's Markdown files use CRLF; pin it so the output is platform independent.
     private const string NewLine = "\r\n";
 
-    public const string TagPrefix      = "<!-- alignator:";
+    public const string TagPrefix = "<!-- alignator:";
     public const string CloseTagPrefix = "<!-- /alignator:";
-    public const string TagSuffix      = " -->";
+    public const string TagSuffix = " -->";
 
-    public const string SettingsTableTag     = "settings-table";
+    public const string SettingsTableTag = "settings-table";
     public const string EditorConfigBlockTag = "editorconfig-block";
-    public const string ExamplesTag          = "examples";
+    public const string ExamplesTag = "examples";
+    public const string ReadmeShowcaseTag = "readme-showcase";
 
     // The full .editorconfig key prefix comes from [EditorConfigKey("csharp")] on AlignatorSettingsKey.
     private const string EditorConfigKeyPrefix = "csharp_";
@@ -48,10 +47,10 @@ public static class DocsGenerator
 
     public static IEnumerable<string> SupportedTags()
     {
-
         yield return SettingsTableTag;
         yield return EditorConfigBlockTag;
         yield return ExamplesTag;
+        yield return ReadmeShowcaseTag;
     }
 
     /// <summary>
@@ -59,12 +58,12 @@ public static class DocsGenerator
     /// </summary>
     public static string RenderSection(string tag)
     {
-
         switch (tag)
         {
-            case SettingsTableTag:     return RenderSettingsTable();
+            case SettingsTableTag: return RenderSettingsTable();
             case EditorConfigBlockTag: return RenderEditorConfigBlock();
-            case ExamplesTag:          return RenderExamples();
+            case ExamplesTag: return RenderExamples();
+            case ReadmeShowcaseTag: return RenderReadmeShowcase();
             default:
                 throw new InvalidOperationException(
                     $"Unknown alignator tag '{tag}' - supported tags: {string.Join(", ", SupportedTags())}.");
@@ -78,12 +77,10 @@ public static class DocsGenerator
     /// </summary>
     public static string RenderSettingsTable()
     {
-
         var rows = new List<string[]>();
 
         foreach (var key in ExampleSources.SettingKeysInDocumentationOrder())
         {
-
             var isBuiltIn = key == ExampleSources.BuiltInSwitchKey;
             var field     = isBuiltIn ? null : Field(key);
 
@@ -105,7 +102,6 @@ public static class DocsGenerator
     /// </summary>
     public static string RenderEditorConfigBlock()
     {
-
         var sb = new StringBuilder();
 
         Line(sb, "```ini");
@@ -130,13 +126,11 @@ public static class DocsGenerator
     /// </summary>
     public static string RenderExamples()
     {
-
         var sb    = new StringBuilder();
         var first = true;
 
         foreach (var key in ExamplesTagKeys)
         {
-
             if (!first) Line(sb, "");
 
             first = false;
@@ -153,14 +147,66 @@ public static class DocsGenerator
     }
 
     /// <summary>
+    ///     The 'readme-showcase' section of README.md: the showcase scenarios as one csharp code block,
+    ///     rendered from the gold files of the <c>README_SHOWCASE_*</c> example pairs - so the
+    ///     documented block is always exactly what the formatter produces (verified by the
+    ///     ShowcaseFormattingTest gold comparisons).
+    /// </summary>
+    public static string RenderReadmeShowcase()
+    {
+        var sb    = new StringBuilder();
+        var first = true;
+
+        Line(sb, "```csharp");
+
+        foreach (var key in ExampleSources.ShowcaseKeys())
+        {
+            if (!first)
+            {
+                Line(sb, "");
+            }
+
+            first = false;
+            sb.Append(ShowcaseBody(key)).Append(NewLine);
+        }
+
+        Line(sb, "```");
+
+        // Drop the trailing newline - the caller (the tag block) adds it back.
+        sb.Length -= NewLine.Length;
+
+        return sb.ToString();
+    }
+
+    /// <summary>
+    ///     The body of a showcase example - the gold file without the surrounding method wrapper,
+    ///     dedented by one level - as rendered into the Markdown code blocks.
+    /// </summary>
+    public static string ShowcaseBody(string key)
+    {
+        var gold  = ExampleSources.ReadExample(key, ".cs.gold");
+        var lines = gold.Replace("\r\n", "\n").Split('\n');
+
+        // The resources wrap the example in 'static void ...() { ... }'; the docs show only the body.
+        var sb = new StringBuilder();
+
+        for (var i = 2; i < lines.Length - 1; i++)
+        {
+            var line = lines[i].StartsWith("  ") ? lines[i].Substring(2) : lines[i];
+            sb.Append(line).Append(NewLine);
+        }
+
+        sb.Length -= NewLine.Length;
+        return sb.ToString();
+    }
+
+    /// <summary>
     ///     One tagged section of a Markdown file: the tags themselves plus the content between them.
     /// </summary>
     public sealed class Section
     {
-
         public Section(string name, string openTag, string closeTag, string content, int start, int end)
         {
-
             Name     = name;
             OpenTag  = openTag;
             CloseTag = closeTag;
@@ -169,18 +215,18 @@ public static class DocsGenerator
             End      = end;
         }
 
-        public string Name     { get; }
-        public string OpenTag  { get; }
+        public string Name { get; }
+        public string OpenTag { get; }
         public string CloseTag { get; }
 
         /// <summary>The file content between the open tag's line and the close tag's line.</summary>
-        public string Content  { get; }
+        public string Content { get; }
 
         /// <summary>The offset of the open tag within the parsed text.</summary>
-        public int    Start    { get; }
+        public int Start { get; }
 
         /// <summary>The offset just past the close tag within the parsed text.</summary>
-        public int    End      { get; }
+        public int End { get; }
     }
 
     /// <summary>
@@ -190,13 +236,11 @@ public static class DocsGenerator
     /// </summary>
     public static List<Section> ParseSections(string markdown)
     {
-
-        var sections  = new List<Section>();
+        var sections   = new List<Section>();
         var searchFrom = 0;
 
         while (true)
         {
-
             var openStart = IndexOfTagAtLineStart(markdown, TagPrefix, searchFrom);
 
             if (openStart < 0) break;
@@ -209,8 +253,8 @@ public static class DocsGenerator
             }
 
             openEnd += TagSuffix.Length;
-            var name     = markdown.Substring(openStart + TagPrefix.Length, openEnd - openStart - TagPrefix.Length - TagSuffix.Length);
-            var closeTag = CloseTagPrefix + name + TagSuffix;
+            var name       = markdown.Substring(openStart + TagPrefix.Length, openEnd - openStart - TagPrefix.Length - TagSuffix.Length);
+            var closeTag   = CloseTagPrefix + name + TagSuffix;
             var closeStart = markdown.IndexOf(closeTag, openEnd, StringComparison.Ordinal);
 
             if (closeStart < 0)
@@ -228,8 +272,8 @@ public static class DocsGenerator
 
             sections.Add(new Section(
                 name,
-                markdown.Substring(openStart, openEnd - openStart),
-                markdown.Substring(closeStart, closeEnd - closeStart),
+                markdown.Substring(openStart,    openEnd - openStart),
+                markdown.Substring(closeStart,   closeEnd - closeStart),
                 markdown.Substring(contentStart, contentEnd - contentStart),
                 openStart,
                 closeEnd));
@@ -246,13 +290,11 @@ public static class DocsGenerator
     /// </summary>
     public static string WithSectionsRendered(string markdown)
     {
-
         var sections = ParseSections(markdown);
         var sb       = new StringBuilder(markdown);
 
         for (var i = sections.Count - 1; i >= 0; i--)
         {
-
             var section = sections[i];
             var block   = section.OpenTag + NewLine + RenderSection(section.Name) + NewLine + section.CloseTag;
 
@@ -265,7 +307,6 @@ public static class DocsGenerator
 
     private static string FullEditorConfigKey(string key)
     {
-
         if (key == ExampleSources.BuiltInSwitchKey) return "int_align_invocations";
 
         return EditorConfigKeyPrefix + ExamplesMdGenerator.EditorConfigAlias(key);
@@ -273,7 +314,6 @@ public static class DocsGenerator
 
     private static FieldInfo Field(string key)
     {
-
         return typeof(AlignatorSettingsKey).GetField(key, BindingFlags.Public | BindingFlags.Instance)
                ?? throw new InvalidOperationException($"No public field '{key}' on {nameof(AlignatorSettingsKey)}.");
     }
@@ -281,13 +321,11 @@ public static class DocsGenerator
     // The C# keyword for the field type where one exists (bool, not Boolean).
     private static string TypeName(FieldInfo field)
     {
-
         return field.FieldType == typeof(bool) ? "bool" : field.FieldType.Name;
     }
 
     private static object DefaultValue(string key)
     {
-
         if (key == ExampleSources.BuiltInSwitchKey) return false;
 
         return Field(key).GetCustomAttribute<SettingsEntryAttribute>()?.DefaultValue
@@ -297,35 +335,31 @@ public static class DocsGenerator
     // The .DotSettings-style default: the enum value name, or true/false for bool settings.
     private static string DefaultValueText(string key)
     {
-
         return DefaultValue(key) switch
         {
             bool b => b ? "true" : "false",
             Enum e => e.ToString(),
-            var v  => v.ToString() ?? "",
+            var v => v.ToString() ?? "",
         };
     }
 
     // The .editorconfig-style value: true/false for bool settings, snake_case for enums.
     private static string EditorConfigValueText(string key)
     {
-
         return DefaultValue(key) switch
         {
             bool b => b ? "true" : "false",
             Enum e => ToSnakeCase(e.ToString()),
-            var v  => v.ToString() ?? "",
+            var v => v.ToString() ?? "",
         };
     }
 
     private static string ToSnakeCase(string name)
     {
-
         var sb = new StringBuilder();
 
         foreach (var ch in name)
         {
-
             if (char.IsUpper(ch) && sb.Length > 0) sb.Append('_');
 
             sb.Append(char.ToLowerInvariant(ch));
@@ -336,7 +370,6 @@ public static class DocsGenerator
 
     private static string RenderTable(string[] header, List<string[]> rows)
     {
-
         var all    = new List<string[]> { header };
         var widths = new int[header.Length];
 
@@ -374,7 +407,6 @@ public static class DocsGenerator
 
     private static void AppendRow(StringBuilder sb, string[] row, int[] widths)
     {
-
         for (var i = 0; i < row.Length; i++)
         {
             sb.Append("| ").Append(row[i].PadRight(widths[i])).Append(' ');
@@ -385,7 +417,6 @@ public static class DocsGenerator
 
     private static void CodeBlock(StringBuilder sb, string heading, string code)
     {
-
         Line(sb, heading);
         Line(sb, "");
         Line(sb, "```csharp");
@@ -399,20 +430,17 @@ public static class DocsGenerator
 
     private static int IndexOfTagAtLineStart(string text, string tag, int from)
     {
-
         while (true)
         {
-
             var index = text.IndexOf(tag, from, StringComparison.Ordinal);
 
             if (index < 0) return -1;
 
-            var lineStart       = index == 0 ? 0 : text.LastIndexOf('\n', index - 1) + 1;
-            var onlyWhitespace  = true;
+            var lineStart      = index == 0 ? 0 : text.LastIndexOf('\n', index - 1) + 1;
+            var onlyWhitespace = true;
 
             for (var i = lineStart; i < index; i++)
             {
-
                 if (text[i] != ' ' && text[i] != '\t')
                 {
                     onlyWhitespace = false;
@@ -428,7 +456,6 @@ public static class DocsGenerator
 
     private static int SkipNewLine(string text, int pos)
     {
-
         if (pos + 1 < text.Length && text[pos] == '\r' && text[pos + 1] == '\n') return pos + 2;
 
         if (pos < text.Length && text[pos] == '\n') return pos + 1;
@@ -438,7 +465,6 @@ public static class DocsGenerator
 
     private static int TrimNewLineBefore(string text, int pos)
     {
-
         if (pos >= 2 && text[pos - 2] == '\r' && text[pos - 1] == '\n') return pos - 2;
 
         if (pos >= 1 && text[pos - 1] == '\n') return pos - 1;
@@ -448,7 +474,6 @@ public static class DocsGenerator
 
     private static void Line(StringBuilder sb, string text)
     {
-
         sb.Append(text).Append(NewLine);
     }
 }

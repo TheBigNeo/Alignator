@@ -86,6 +86,25 @@ public class DocsFreshnessTest
     }
 
     [Test]
+    public void TestReadmeShowcaseSectionMatchesGoldFiles()
+    {
+        var readme   = Path.Combine(RepoRoot(), "README.md");
+        var sections = DocsGenerator.ParseSections(ReadText(readme));
+        var showcase = sections.FirstOrDefault(section => section.Name == DocsGenerator.ReadmeShowcaseTag);
+
+        Assert.That(showcase, Is.Not.Null,
+            $"README.md has no '{DocsGenerator.ReadmeShowcaseTag}' section - mark the showcase code block with hidden tags");
+
+        // The showcase block must be exactly the gold files of the README_SHOWCASE_* pairs -
+        // the same resources the ShowcaseFormattingTest gold comparisons verify.
+        foreach (var key in ExampleSources.ShowcaseKeys())
+        {
+            Assert.That(showcase!.Content, Does.Contain(DocsGenerator.ShowcaseBody(key)),
+                $"README.md '{DocsGenerator.ReadmeShowcaseTag}' section does not contain the gold content of '{key}'");
+        }
+    }
+
+    [Test]
     public void TestTaggedSectionsAreByteIdenticalToGeneratorOutput()
     {
 

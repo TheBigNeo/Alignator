@@ -32,7 +32,7 @@ public class FunctionArgumentsFormattingTest : CodeFormatterWithExplicitSettings
 
     /// <seealso cref="TBN.Alignator.Tests.test.data.CodeFormatter.CSharp.AlignArguments.Function.AlignArgumentsInFunction_SpaceBeforeParenthese"/>
     [Test]
-    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS),         AlignPosition.SpaceAfterComma)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS),       AlignPosition.SpaceAfterComma)]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceBeforeParenthese)]
     public void TestAlignArgumentsInFunction_SpaceBeforeParenthese()
     {
@@ -41,7 +41,7 @@ public class FunctionArgumentsFormattingTest : CodeFormatterWithExplicitSettings
 
     /// <seealso cref="TBN.Alignator.Tests.test.data.CodeFormatter.CSharp.AlignArguments.Function.AlignArgumentsInFunction_SpaceAfterParenthese"/>
     [Test]
-    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS),         AlignPosition.SpaceAfterComma)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS),       AlignPosition.SpaceAfterComma)]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceAfterParenthese)]
     public void TestAlignArgumentsInFunction_SpaceAfterParenthese()
     {
@@ -58,9 +58,9 @@ public class FunctionArgumentsFormattingTest : CodeFormatterWithExplicitSettings
 
     /// <seealso cref="TBN.Alignator.Tests.test.data.CodeFormatter.CSharp.AlignArguments.Function.AlignArgumentsInFunction_SpaceAfterParentheseAndSpaceBeforeComma"/>
     [Test]
-    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS),                 AlignPosition.SpaceBeforeComma)]
-    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_FIRST),           FirstArgumentPosition.SpaceAfterParenthese)]
-    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN),    true)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS),               AlignPosition.SpaceBeforeComma)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_FIRST),         FirstArgumentPosition.SpaceAfterParenthese)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN), true)]
     public void TestAlignArgumentsInFunction_SpaceAfterParentheseAndSpaceBeforeComma()
     {
         DoNamedTest2();
@@ -68,8 +68,8 @@ public class FunctionArgumentsFormattingTest : CodeFormatterWithExplicitSettings
 
     /// <seealso cref="TBN.Alignator.Tests.test.data.CodeFormatter.CSharp.AlignArguments.Function.AlignArgumentsInFunction_SpaceBeforeParentheseAndSpaceAfterComma"/>
     [Test]
-    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS),             AlignPosition.SpaceAfterComma)]
-    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_FIRST),       FirstArgumentPosition.SpaceBeforeParenthese)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS),               AlignPosition.SpaceAfterComma)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_FIRST),         FirstArgumentPosition.SpaceBeforeParenthese)]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN), true)]
     public void TestAlignArgumentsInFunction_SpaceBeforeParentheseAndSpaceAfterComma()
     {

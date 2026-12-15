@@ -57,8 +57,9 @@ The first argument (`csharp_alignator_align_*_arguments_first`):
 - **SpaceBeforeParenthese** — pads before the opening parenthesis, so the parentheses (and with them the first arguments) line up vertically
 - **SpaceAfterParenthese** — pads after the opening parenthesis, so the first arguments line up vertically
 
+<!-- alignator:readme-showcase -->
 ```csharp
-// Default Rider/ReSharper 
+// Default Rider/ReSharper
 Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
 Caller.CountHerdInPaddock("Gallimimus", "Indor", "Carno", "Spino");
 Caller.FeedDinosaurs("Ankylo", "Tyrannosaurus", "Indominus rex", "Brachio");
@@ -69,20 +70,21 @@ Caller.CountHerdInPaddock("Gallimimus", "Indor"        , "Carno"        , "Spino
 Caller.FeedDinosaurs("Ankylo"         , "Tyrannosaurus", "Indominus rex", "Brachio");
 
 // FirstArgumentPosition = SpaceBeforeParenthese
-Caller.FeedDinosaurs                ("T-Rex",      "Raptor", "Moros", "Triceratops");
-Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor",  "Carno", "Spino");
-Caller.FeedDinosaurs                ("Veloci",     "Baryo",  "Moso",  "Dilophosaurus");
+Caller.FeedDinosaurs                ("T-Rex", "Raptor", "Moros", "Triceratops");
+Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
+Caller.FeedDinosaurs                ("Veloci", "Baryo", "Moso", "Dilophosaurus");
 
 // FirstArgumentPosition = SpaceAfterParenthese
-Caller.FeedDinosaurs(                "T-Rex",      "Raptor", "Moros", "Triceratops");
-Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor",  "Carno", "Spino");
-Caller.FeedDinosaurs(                "Veloci",     "Baryo",  "Moso",  "Dilophosaurus");
+Caller.FeedDinosaurs(                "T-Rex", "Raptor", "Moros", "Triceratops");
+Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
+Caller.FeedDinosaurs(                "Veloci", "Baryo", "Moso", "Dilophosaurus");
 
 // FirstArgumentPosition = SpaceAfterParenthese + AlignPosition = SpaceBeforeComma
 Caller.FeedDinosaurs(                "T-Rex"     , "Raptor", "Moros", "Triceratops");
 Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor" , "Carno", "Spino");
 Caller.FeedDinosaurs(                "Veloci"    , "Baryo" , "Moso" , "Dilophosaurus");
 ```
+<!-- /alignator:readme-showcase -->
 
 > **Note on SpaceBeforeComma:** it is rarely used as the final code style in production.
 > But it is handy as a temporary working style — quickly switch to it, make bulk edits where the visible comma columns help, then switch back to your usual style.
@@ -108,7 +110,6 @@ example — is listed in [docs/Examples.md](docs/Examples.md).
 That file is generated from the code and verified by a unit test, so it can never go stale.
 
 <!-- alignator:settings-table -->
-
 | Setting                                            | .editorconfig key                                                   | Type                    | Default       | Settings UI text                                                                       |
 |----------------------------------------------------|---------------------------------------------------------------------|-------------------------|---------------|----------------------------------------------------------------------------------------|
 | `INT_ALIGN_INVOCATIONS`                            | `int_align_invocations`                                             | `bool`                  | `false`       | Align invocations (built-in ReSharper switch - required for every Alignator alignment) |
@@ -129,7 +130,6 @@ That file is generated from the code and verified by a unit test, so it can neve
 | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED` | `csharp_alignator_align_object_initializer_opening_braces_declared` | `bool`                  | `false`       | Align opening braces in declared object initializers                                   |
 | `ALIGN_PROPERTIES_WITH_ATTRIBUTES`                 | `csharp_alignator_align_properties_with_attributes`                 | `bool`                  | `false`       | Align properties with attributes                                                       |
 | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`                | `csharp_alignator_align_with_expression_assignments`                | `bool`                  | `false`       | Align assignments in with expression                                                   |
-
 <!-- /alignator:settings-table -->
 
 ## Configuration via .editorconfig
@@ -139,7 +139,6 @@ built-in `int_align_invocations`); machines without the plugin simply ignore the
 [docs/Examples.md](docs/Examples.md) shows each key next to its before/after example.
 
 <!-- alignator:editorconfig-block -->
-
 ```ini
 [*.cs]
 # Built-in switch: required for every Alignator alignment
@@ -184,7 +183,6 @@ rendered from the embedded example resources, the single source of truth shared 
 page, the tests and this document:
 
 <!-- alignator:examples -->
-
 ### Align argument in function
 
 > `csharp_alignator_align_function_arguments` (`ALIGN_FUNCTION_ARGUMENTS`)

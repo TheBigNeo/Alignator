@@ -60,6 +60,35 @@ public class ExamplesMdTest
     }
 
     [Test]
+    public void TestExamplesMdContainsShowcaseWithFormatterDirectives()
+    {
+        var path = ExamplesMdPath();
+
+        Assert.That(File.Exists(path), Is.True,
+            $"Missing '{path}' - regenerate it by running the tests with ALIGNATOR_REGENERATE_EXAMPLES_MD=1");
+
+        var markdown = File.ReadAllText(path);
+
+        Assert.That(markdown, Does.Contain("## Showcase (with @formatter directives)"), "Examples.md has no showcase section");
+
+        foreach (var key in ExampleSources.ShowcaseKeys())
+        {
+            // The code lines of every showcase scenario (the gold content) must be present.
+            var bodyLines = DocsGenerator.ShowcaseBody(key).Replace("\r\n", "\n").Split('\n');
+
+            foreach (var line in bodyLines)
+            {
+                Assert.That(markdown, Does.Contain(line),
+                    $"Examples.md showcase does not contain the line '{line}' of '{key}'");
+            }
+        }
+
+        Assert.That(markdown, Does.Contain("// @formatter:int_align_invocations true"));
+        Assert.That(markdown, Does.Contain("// @formatter:csharp_alignator_align_function_arguments space_before_comma"));
+        Assert.That(markdown, Does.Contain("// @formatter:int_align_invocations restore"));
+    }
+
+    [Test]
     public void TestExamplesMdIsByteIdenticalToGeneratorOutput()
     {
         var path     = ExamplesMdPath();

@@ -651,3 +651,51 @@ static void IndominusRex()
     };
 }
 ```
+
+## Showcase (with @formatter directives)
+
+The README showcase as one block, each scenario labeled with its settings as `// @formatter:`
+comment lines. Only the built-in `int_align_invocations` switch is a real `@formatter:` tag -
+the `csharp_alignator_*` keys are set via the settings or .editorconfig. The code shown is the
+gold (after) content of the `README_SHOWCASE_*` pairs, verified by the ShowcaseFormattingTest
+gold comparisons.
+
+```csharp
+// Default Rider/ReSharper
+// @formatter:int_align_invocations true
+Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
+Caller.CountHerdInPaddock("Gallimimus", "Indor", "Carno", "Spino");
+Caller.FeedDinosaurs("Ankylo", "Tyrannosaurus", "Indominus rex", "Brachio");
+
+// AlignPosition = SpaceBeforeComma
+// @formatter:csharp_alignator_align_function_arguments space_before_comma
+Caller.FeedDinosaurs("T-Rex"          , "Raptor"       , "Moros"        , "Triceratops");
+Caller.CountHerdInPaddock("Gallimimus", "Indor"        , "Carno"        , "Spino");
+Caller.FeedDinosaurs("Ankylo"         , "Tyrannosaurus", "Indominus rex", "Brachio");
+// @formatter:csharp_alignator_align_function_arguments restore
+
+// FirstArgumentPosition = SpaceBeforeParenthese
+// @formatter:csharp_alignator_align_function_arguments_first space_before_parenthese
+Caller.FeedDinosaurs                ("T-Rex", "Raptor", "Moros", "Triceratops");
+Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
+Caller.FeedDinosaurs                ("Veloci", "Baryo", "Moso", "Dilophosaurus");
+// @formatter:csharp_alignator_align_function_arguments_first restore
+
+// FirstArgumentPosition = SpaceAfterParenthese
+// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese
+Caller.FeedDinosaurs(                "T-Rex", "Raptor", "Moros", "Triceratops");
+Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
+Caller.FeedDinosaurs(                "Veloci", "Baryo", "Moso", "Dilophosaurus");
+// @formatter:csharp_alignator_align_function_arguments_first restore
+
+// FirstArgumentPosition = SpaceAfterParenthese + AlignPosition = SpaceBeforeComma
+// @formatter:csharp_alignator_align_function_arguments space_before_comma
+// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese
+Caller.FeedDinosaurs(                "T-Rex"     , "Raptor", "Moros", "Triceratops");
+Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor" , "Carno", "Spino");
+Caller.FeedDinosaurs(                "Veloci"    , "Baryo" , "Moso" , "Dilophosaurus");
+// @formatter:csharp_alignator_align_function_arguments_first restore
+// @formatter:csharp_alignator_align_function_arguments restore
+
+// @formatter:int_align_invocations restore
+```

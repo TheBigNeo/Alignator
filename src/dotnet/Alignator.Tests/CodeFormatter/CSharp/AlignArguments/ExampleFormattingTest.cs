@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Text;
 using JetBrains.ReSharper.FeaturesTestFramework.Formatter;
 using JetBrains.ReSharper.Psi.CSharp;
 using JetBrains.ReSharper.Psi.CSharp.CodeStyle.FormatSettings;
@@ -30,10 +29,12 @@ public class ExampleFormattingTest : CodeFormatterWithExplicitSettingsTestBase<C
     // So the example pairs are materialized from the embedded resources into a temp directory
     // (with its own nuget.config pointing at the repo-local packages folder) and RelativeTestDataPath
     // points there - the embedded resources stay the single source of truth, nothing is copied in the repo.
-    private static readonly string ourExamplesDir = MaterializeExamples();
+    private static readonly string ourTestDataBase = TestUtil.GetTestDataPathBase(typeof(ExampleFormattingTest).Assembly).FullPath;
+
+    private static readonly string ourExamplesDir = ExampleSources.MaterializeExamples(ourTestDataBase, ExampleSources.SettingKeys(), "Alignator.Tests.Examples");
 
     protected override string RelativeTestDataPath =>
-        MakeRelativePath(TestUtil.GetTestDataPathBase(typeof(ExampleFormattingTest).Assembly).FullPath, ourExamplesDir);
+        ExampleSources.MakeRelativePath(ourTestDataBase, ourExamplesDir);
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ARGUMENTS_NAMED), true)]
@@ -173,63 +174,5 @@ public class ExampleFormattingTest : CodeFormatterWithExplicitSettingsTestBase<C
         {
             // best effort - the temp directory is recreated on the next run anyway
         }
-    }
-
-    private static string MaterializeExamples()
-    {
-        var testDataBase = TestUtil.GetTestDataPathBase(typeof(ExampleFormattingTest).Assembly).FullPath;
-        var repoRoot     = ExampleSources.FindRepoRoot(testDataBase).Replace('\\', '/');
-
-        var root        = Path.Combine(Path.GetTempPath(), "Alignator.Tests.Examples");
-        var examplesDir = Path.Combine(root,               "Examples");
-        Directory.CreateDirectory(examplesDir);
-
-        // nuget.config next to the materialized data, so the framework's NuGet restore
-        // resolves the same repo-local packages folder as the regular test data.
-        File.WriteAllText(Path.Combine(root, "nuget.config"),
-            "<?xml version=\"1.0\" encoding=\"utf-8\"?>" + Environment.NewLine +
-            "<configuration>" + Environment.NewLine +
-            "  <config>" + Environment.NewLine +
-            "    <add key=\"repositorypath\" value=\"" + repoRoot + "/packages\" />" + Environment.NewLine +
-            "  </config>" + Environment.NewLine +
-            "</configuration>" + Environment.NewLine);
-
-        foreach (var key in ExampleSources.SettingKeys())
-        {
-            foreach (var suffix in new[] { ".cs", ".cs.gold" })
-            {
-                using var resource = ExampleSources.OpenExample(key, suffix);
-                using var file     = File.Create(Path.Combine(examplesDir, key + suffix));
-                resource.CopyTo(file);
-            }
-        }
-
-        return examplesDir;
-    }
-
-    private static string MakeRelativePath(string fromDir, string toDir)
-    {
-        var fromParts = fromDir.Replace('\\', '/').Split('/');
-        var toParts   = toDir.Replace('\\', '/').Split('/');
-
-        var common = 0;
-        while (common < fromParts.Length && common < toParts.Length && string.Equals(fromParts[common], toParts[common], StringComparison.OrdinalIgnoreCase))
-        {
-            common++;
-        }
-
-        var sb = new StringBuilder();
-
-        for (var i = common; i < fromParts.Length; i++)
-        {
-            sb.Append("../");
-        }
-
-        for (var i = common; i < toParts.Length; i++)
-        {
-            sb.Append(toParts[i]).Append('/');
-        }
-
-        return sb.ToString().TrimEnd('/');
     }
 }
