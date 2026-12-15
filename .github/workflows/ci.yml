@@ -10,6 +10,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Least privilege: the CI only reads the repo, no token write access needed
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
     # net472 + MSBuild (vswhere) + ReSharper SDK tests require Windows.
