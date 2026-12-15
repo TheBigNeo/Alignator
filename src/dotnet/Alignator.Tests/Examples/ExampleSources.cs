@@ -114,9 +114,9 @@ public static class ExampleSources
     /// </summary>
     public static string MaterializeExamples(string testDataBase, IEnumerable<string> keys, string tempDirName)
     {
-        var repoRoot     = FindRepoRoot(testDataBase).Replace('\\', '/');
-        var root         = Path.Combine(Path.GetTempPath(), tempDirName);
-        var examplesDir  = Path.Combine(root, "Examples");
+        var repoRoot    = FindRepoRoot(testDataBase).Replace('\\', '/');
+        var root        = Path.Combine(Path.GetTempPath(), tempDirName);
+        var examplesDir = Path.Combine(root,               "Examples");
         Directory.CreateDirectory(examplesDir);
 
         // nuget.config next to the materialized data, so the framework's NuGet restore

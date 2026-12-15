@@ -131,7 +131,10 @@ public static class DocsGenerator
 
         foreach (var key in ExamplesTagKeys)
         {
-            if (!first) Line(sb, "");
+            if (!first)
+            {
+                Line(sb, "");
+            }
 
             first = false;
             Line(sb, "### " + ExamplesMdGenerator.SettingsUiText(key));
@@ -243,7 +246,10 @@ public static class DocsGenerator
         {
             var openStart = IndexOfTagAtLineStart(markdown, TagPrefix, searchFrom);
 
-            if (openStart < 0) break;
+            if (openStart < 0)
+            {
+                break;
+            }
 
             var openEnd = markdown.IndexOf(TagSuffix, openStart, StringComparison.Ordinal);
 
@@ -307,7 +313,10 @@ public static class DocsGenerator
 
     private static string FullEditorConfigKey(string key)
     {
-        if (key == ExampleSources.BuiltInSwitchKey) return "int_align_invocations";
+        if (key == ExampleSources.BuiltInSwitchKey)
+        {
+            return "int_align_invocations";
+        }
 
         return EditorConfigKeyPrefix + ExamplesMdGenerator.EditorConfigAlias(key);
     }
@@ -326,7 +335,10 @@ public static class DocsGenerator
 
     private static object DefaultValue(string key)
     {
-        if (key == ExampleSources.BuiltInSwitchKey) return false;
+        if (key == ExampleSources.BuiltInSwitchKey)
+        {
+            return false;
+        }
 
         return Field(key).GetCustomAttribute<SettingsEntryAttribute>()?.DefaultValue
                ?? throw new InvalidOperationException($"Field '{key}' has no SettingsEntry attribute.");
@@ -360,7 +372,10 @@ public static class DocsGenerator
 
         foreach (var ch in name)
         {
-            if (char.IsUpper(ch) && sb.Length > 0) sb.Append('_');
+            if (char.IsUpper(ch) && sb.Length > 0)
+            {
+                sb.Append('_');
+            }
 
             sb.Append(char.ToLowerInvariant(ch));
         }
@@ -423,7 +438,10 @@ public static class DocsGenerator
         sb.Append(code);
 
         // A gold resource has no trailing newline; keep the closing fence on its own line.
-        if (!code.EndsWith("\n")) sb.Append(NewLine);
+        if (!code.EndsWith("\n"))
+        {
+            sb.Append(NewLine);
+        }
 
         Line(sb, "```");
     }
@@ -434,7 +452,10 @@ public static class DocsGenerator
         {
             var index = text.IndexOf(tag, from, StringComparison.Ordinal);
 
-            if (index < 0) return -1;
+            if (index < 0)
+            {
+                return -1;
+            }
 
             var lineStart      = index == 0 ? 0 : text.LastIndexOf('\n', index - 1) + 1;
             var onlyWhitespace = true;
@@ -448,7 +469,10 @@ public static class DocsGenerator
                 }
             }
 
-            if (onlyWhitespace) return index;
+            if (onlyWhitespace)
+            {
+                return index;
+            }
 
             from = index + 1;
         }
@@ -456,18 +480,30 @@ public static class DocsGenerator
 
     private static int SkipNewLine(string text, int pos)
     {
-        if (pos + 1 < text.Length && text[pos] == '\r' && text[pos + 1] == '\n') return pos + 2;
+        if (pos + 1 < text.Length && text[pos] == '\r' && text[pos + 1] == '\n')
+        {
+            return pos + 2;
+        }
 
-        if (pos < text.Length && text[pos] == '\n') return pos + 1;
+        if (pos < text.Length && text[pos] == '\n')
+        {
+            return pos + 1;
+        }
 
         return pos;
     }
 
     private static int TrimNewLineBefore(string text, int pos)
     {
-        if (pos >= 2 && text[pos - 2] == '\r' && text[pos - 1] == '\n') return pos - 2;
+        if (pos >= 2 && text[pos - 2] == '\r' && text[pos - 1] == '\n')
+        {
+            return pos - 2;
+        }
 
-        if (pos >= 1 && text[pos - 1] == '\n') return pos - 1;
+        if (pos >= 1 && text[pos - 1] == '\n')
+        {
+            return pos - 1;
+        }
 
         return pos;
     }

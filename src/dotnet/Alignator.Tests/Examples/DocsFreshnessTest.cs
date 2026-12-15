@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-
 using NUnit.Framework;
 
 namespace TBN.Alignator.Tests.Examples;
@@ -21,10 +20,8 @@ namespace TBN.Alignator.Tests.Examples;
 [TestFixture]
 public class DocsFreshnessTest
 {
-
     private static string RepoRoot()
     {
-
         // The repo root is the directory containing both 'docs' and 'src',
         // found by walking up from the test directory.
         return ExampleSources.FindRepoRoot(TestContext.CurrentContext.TestDirectory);
@@ -32,7 +29,6 @@ public class DocsFreshnessTest
 
     private static List<string> TaggedMarkdownFiles()
     {
-
         var root = RepoRoot();
 
         var candidates = Directory.GetFiles(root, "*.md", SearchOption.TopDirectoryOnly)
@@ -47,20 +43,16 @@ public class DocsFreshnessTest
     // Reads the file as UTF-8 without a BOM, so the byte comparison below matches the generator output exactly.
     private static string ReadText(string path)
     {
-
         return new UTF8Encoding(encoderShouldEmitUTF8Identifier: false).GetString(File.ReadAllBytes(path));
     }
 
     [OneTimeSetUp]
     public void RegenerateDocsIfRequested()
     {
-
         if (Environment.GetEnvironmentVariable("ALIGNATOR_REGENERATE_DOCS") == "1")
         {
-
             foreach (var file in TaggedMarkdownFiles())
             {
-
                 var text     = ReadText(file);
                 var rendered = DocsGenerator.WithSectionsRendered(text);
 
@@ -75,7 +67,6 @@ public class DocsFreshnessTest
     [Test]
     public void TestReadmeContainsAlignatorSections()
     {
-
         var readme = Path.Combine(RepoRoot(), "README.md");
 
         Assert.That(File.Exists(readme), Is.True, $"Missing '{readme}'");
@@ -107,21 +98,17 @@ public class DocsFreshnessTest
     [Test]
     public void TestTaggedSectionsAreByteIdenticalToGeneratorOutput()
     {
-
         var files = TaggedMarkdownFiles();
 
-        Assert.That(files, Is.Not.Empty,
-            "no Markdown file in the repo root/docs contains alignator sections - README.md must contain at least one");
+        Assert.That(files, Is.Not.Empty, "no Markdown file in the repo root/docs contains alignator sections - README.md must contain at least one");
 
         foreach (var file in files)
         {
-
             var text     = ReadText(file);
             var sections = DocsGenerator.ParseSections(text);
 
             foreach (var section in sections)
             {
-
                 Assert.That(DocsGenerator.SupportedTags(), Does.Contain(section.Name),
                     $"unknown alignator tag '{section.Name}' in '{file}' - supported tags: {string.Join(", ", DocsGenerator.SupportedTags())}");
             }

@@ -42,7 +42,10 @@ public static class ExamplesMdGenerator
 
         foreach (var key in ExampleSources.SettingKeysInDocumentationOrder())
         {
-            if (!first) Line(sb, "");
+            if (!first)
+            {
+                Line(sb, "");
+            }
 
             first = false;
             Section(sb, key);
@@ -60,10 +63,10 @@ public static class ExamplesMdGenerator
     private static readonly Dictionary<string, string[]> ShowcaseOpenDirectives = new()
     {
         ["README_SHOWCASE_DEFAULT"]                  = new[] { "// @formatter:int_align_invocations true" },
-        ["README_SHOWCASE_SPACE_BEFORE_COMMA"]        = new[] { "// @formatter:csharp_alignator_align_function_arguments space_before_comma" },
-        ["README_SHOWCASE_FIRST_SPACE_BEFORE_PAREN"]  = new[] { "// @formatter:csharp_alignator_align_function_arguments_first space_before_parenthese" },
-        ["README_SHOWCASE_FIRST_SPACE_AFTER_PAREN"]   = new[] { "// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese" },
-        ["README_SHOWCASE_COMBINED"]                   = new[]
+        ["README_SHOWCASE_SPACE_BEFORE_COMMA"]       = new[] { "// @formatter:csharp_alignator_align_function_arguments space_before_comma" },
+        ["README_SHOWCASE_FIRST_SPACE_BEFORE_PAREN"] = new[] { "// @formatter:csharp_alignator_align_function_arguments_first space_before_parenthese" },
+        ["README_SHOWCASE_FIRST_SPACE_AFTER_PAREN"]  = new[] { "// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese" },
+        ["README_SHOWCASE_COMBINED"] = new[]
         {
             "// @formatter:csharp_alignator_align_function_arguments space_before_comma",
             "// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese",
@@ -72,11 +75,11 @@ public static class ExamplesMdGenerator
 
     private static readonly Dictionary<string, string[]> ShowcaseCloseDirectives = new()
     {
-        ["README_SHOWCASE_DEFAULT"]                 = System.Array.Empty<string>(),
+        ["README_SHOWCASE_DEFAULT"]                  = Array.Empty<string>(),
         ["README_SHOWCASE_SPACE_BEFORE_COMMA"]       = new[] { "// @formatter:csharp_alignator_align_function_arguments restore" },
         ["README_SHOWCASE_FIRST_SPACE_BEFORE_PAREN"] = new[] { "// @formatter:csharp_alignator_align_function_arguments_first restore" },
         ["README_SHOWCASE_FIRST_SPACE_AFTER_PAREN"]  = new[] { "// @formatter:csharp_alignator_align_function_arguments_first restore" },
-        ["README_SHOWCASE_COMBINED"]                = new[]
+        ["README_SHOWCASE_COMBINED"] = new[]
         {
             "// @formatter:csharp_alignator_align_function_arguments_first restore",
             "// @formatter:csharp_alignator_align_function_arguments restore",
@@ -104,7 +107,10 @@ public static class ExamplesMdGenerator
 
         foreach (var key in ExampleSources.ShowcaseKeys())
         {
-            if (!first) Line(sb, "");
+            if (!first)
+            {
+                Line(sb, "");
+            }
 
             first = false;
 
@@ -113,11 +119,20 @@ public static class ExamplesMdGenerator
             // Label comment first, then the scenario's directive lines, then the code.
             Line(sb, bodyLines[0]);
 
-            foreach (var open in ShowcaseOpenDirectives[key]) Line(sb, open);
+            foreach (var open in ShowcaseOpenDirectives[key])
+            {
+                Line(sb, open);
+            }
 
-            for (var i = 1; i < bodyLines.Length; i++) Line(sb, bodyLines[i]);
+            for (var i = 1; i < bodyLines.Length; i++)
+            {
+                Line(sb, bodyLines[i]);
+            }
 
-            foreach (var close in ShowcaseCloseDirectives[key]) Line(sb, close);
+            foreach (var close in ShowcaseCloseDirectives[key])
+            {
+                Line(sb, close);
+            }
         }
 
         Line(sb, "");
@@ -132,7 +147,10 @@ public static class ExamplesMdGenerator
     /// </summary>
     public static string EditorConfigAlias(string key)
     {
-        if (key == ExampleSources.BuiltInSwitchKey) return "int_align_invocations";
+        if (key == ExampleSources.BuiltInSwitchKey)
+        {
+            return "int_align_invocations";
+        }
 
         return Field(key).GetCustomAttribute<EditorConfigEntryAliasAttribute>()?.Alias
                ?? throw new InvalidOperationException($"Field '{key}' has no EditorConfigEntryAlias attribute.");
@@ -180,7 +198,10 @@ public static class ExamplesMdGenerator
         sb.Append(code);
 
         // A gold resource has no trailing newline; keep the closing fence on its own line.
-        if (!code.EndsWith("\n")) sb.Append(NewLine);
+        if (!code.EndsWith("\n"))
+        {
+            sb.Append(NewLine);
+        }
 
         Line(sb, "```");
     }

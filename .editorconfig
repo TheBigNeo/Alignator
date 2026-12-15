@@ -1,16 +1,30 @@
 [*.cs]
-insert_final_newline                              = true
-indent_style                                      = space
-indent_size                                       = 4
-max_line_length                                   = 400
-resharper_xmldoc_indent_text                      = one_indent
-resharper_xmldoc_space_before_self_closing        = false
+insert_final_newline                                   = true
+indent_style                                           = space
+indent_size                                            = 4
+max_line_length                                        = 400
 
-int_align_variables                               = true
-resharper_int_align_assignments                   = true
-resharper_int_align_invocations                   = true
-resharper_class_can_be_sealed_global_highlighting = warning
-resharper_class_can_be_sealed_local_highlighting  = warning
+# Code Formatting
+int_align_variables                                    = true
+resharper_int_align_assignments                        = true
+resharper_int_align_invocations                        = true
+resharper_braces_for_ifelse                            = required
+resharper_braces_for_for                               = required
+resharper_braces_for_foreach                           = required
+resharper_braces_for_while                             = required
+resharper_braces_for_dowhile                           = required
+resharper_braces_for_using                             = required
+resharper_braces_for_lock                              = required
+resharper_braces_for_fixed                             = required
+resharper_place_simple_embedded_statement_on_same_line = never
+resharper_place_simple_embedded_block_on_same_line     = false
+
+resharper_xmldoc_indent_text                           = one_indent
+resharper_xmldoc_space_before_self_closing             = false
+
+# Inspection
+resharper_class_can_be_sealed_global_highlighting      = warning
+resharper_class_can_be_sealed_local_highlighting       = warning
 
 ######################################
 #### Alignator.Tests and Examples ####
@@ -23,8 +37,6 @@ resharper_class_can_be_sealed_local_highlighting  = warning
 indent_size                                            = 2
 int_align_variables                                    = false
 generated_code                                         = true
-# resharper_int_align_assignments                       = false
-# resharper_int_align_invocations                       = false
 
 resharper_inconsistent_naming_highlighting             = none
 resharper_arrange_type_member_modifiers_highlighting   = none
@@ -37,9 +49,3 @@ resharper_class_can_be_sealed_global_highlighting      = none
 resharper_align_multiline_array_and_object_initializer = false
 resharper_allow_far_alignment                          = false
 resharper_csharp_align_multiline_argument              = false
-# resharper_int_align_assignments                                            = false
-# resharper_int_align_invocations                                            = false
-# resharper_keep_existing_attribute_arrangement                              = false
-# resharper_keep_existing_declaration_parens_arrangement                     = false
-# resharper_keep_existing_lambda_and_anonymous_function_parens_arrangement   = true
-# resharper_keep_existing_primary_constructor_declaration_parens_arrangement = true
