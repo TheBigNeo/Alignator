@@ -58,6 +58,11 @@ The first argument (`csharp_alignator_align_*_arguments_first`):
 - **SpaceAfterParenthese** — pads after the opening parenthesis, so the first arguments line up vertically
 
 ```csharp
+// Default Rider/ReSharper 
+Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
+Caller.CountHerdInPaddock("Gallimimus", "Indor", "Carno", "Spino");
+Caller.FeedDinosaurs("Ankylo", "Tyrannosaurus", "Indominus rex", "Brachio");
+
 // AlignPosition = SpaceBeforeComma
 Caller.FeedDinosaurs("T-Rex"          , "Raptor"       , "Moros"        , "Triceratops");
 Caller.CountHerdInPaddock("Gallimimus", "Indor"        , "Carno"        , "Spino");
@@ -96,13 +101,14 @@ In Visual Studio with ReSharper: **ReSharper | Options | Code Editing | C# | Cod
 > `int_align_variables` alone does not enable them.  
 > For convenience, the switch is also shown at the top of the Alignator settings group —  
 > it is the same value as in ReSharper's own formatting settings,  
-> so changing it in either place updates the single stored value.  
+> so changing it in either place updates the single stored value.
 
 Every setting — settings-store key, `.editorconfig` alias, valid values and a before/after
 example — is listed in [docs/Examples.md](docs/Examples.md).
 That file is generated from the code and verified by a unit test, so it can never go stale.
 
 <!-- alignator:settings-table -->
+
 | Setting                                            | .editorconfig key                                                   | Type                    | Default       | Settings UI text                                                                       |
 |----------------------------------------------------|---------------------------------------------------------------------|-------------------------|---------------|----------------------------------------------------------------------------------------|
 | `INT_ALIGN_INVOCATIONS`                            | `int_align_invocations`                                             | `bool`                  | `false`       | Align invocations (built-in ReSharper switch - required for every Alignator alignment) |
@@ -123,6 +129,7 @@ That file is generated from the code and verified by a unit test, so it can neve
 | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED` | `csharp_alignator_align_object_initializer_opening_braces_declared` | `bool`                  | `false`       | Align opening braces in declared object initializers                                   |
 | `ALIGN_PROPERTIES_WITH_ATTRIBUTES`                 | `csharp_alignator_align_properties_with_attributes`                 | `bool`                  | `false`       | Align properties with attributes                                                       |
 | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`                | `csharp_alignator_align_with_expression_assignments`                | `bool`                  | `false`       | Align assignments in with expression                                                   |
+
 <!-- /alignator:settings-table -->
 
 ## Configuration via .editorconfig
@@ -132,6 +139,7 @@ built-in `int_align_invocations`); machines without the plugin simply ignore the
 [docs/Examples.md](docs/Examples.md) shows each key next to its before/after example.
 
 <!-- alignator:editorconfig-block -->
+
 ```ini
 [*.cs]
 # Built-in switch: required for every Alignator alignment
@@ -176,6 +184,7 @@ rendered from the embedded example resources, the single source of truth shared 
 page, the tests and this document:
 
 <!-- alignator:examples -->
+
 ### Align argument in function
 
 > `csharp_alignator_align_function_arguments` (`ALIGN_FUNCTION_ARGUMENTS`)
