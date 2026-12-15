@@ -1,30 +1,42 @@
 [*.cs]
-insert_final_newline                                   = true
-indent_style                                           = space
-indent_size                                            = 4
-max_line_length                                        = 400
+insert_final_newline                                     = true
+indent_style                                             = space
+indent_size                                              = 4
+max_line_length                                          = 400
 
 # Code Formatting
-int_align_variables                                    = true
-resharper_int_align_assignments                        = true
-resharper_int_align_invocations                        = true
-resharper_braces_for_ifelse                            = required
-resharper_braces_for_for                               = required
-resharper_braces_for_foreach                           = required
-resharper_braces_for_while                             = required
-resharper_braces_for_dowhile                           = required
-resharper_braces_for_using                             = required
-resharper_braces_for_lock                              = required
-resharper_braces_for_fixed                             = required
-resharper_place_simple_embedded_statement_on_same_line = never
-resharper_place_simple_embedded_block_on_same_line     = false
+int_align_variables                                      = true
+int_align_assignments                                    = true
+int_align_invocations                                    = true
+resharper_braces_for_ifelse                              = required
+resharper_braces_for_for                                 = required
+resharper_braces_for_foreach                             = required
+resharper_braces_for_while                               = required
+resharper_braces_for_dowhile                             = required
+resharper_braces_for_using                               = required
+resharper_braces_for_lock                                = required
+resharper_braces_for_fixed                               = required
+resharper_place_simple_embedded_statement_on_same_line   = never
+resharper_place_simple_embedded_block_on_same_line       = false
+resharper_trailing_comma_in_multiline_lists              = true
+resharper_static_members_qualify_members                 = none
 
-resharper_xmldoc_indent_text                           = one_indent
-resharper_xmldoc_space_before_self_closing             = false
+resharper_xmldoc_indent_text                             = one_indent
+resharper_xmldoc_space_before_self_closing               = false
 
 # Inspection
-resharper_class_can_be_sealed_global_highlighting      = warning
-resharper_class_can_be_sealed_local_highlighting       = warning
+resharper_class_can_be_sealed_global_highlighting        = warning
+resharper_class_can_be_sealed_local_highlighting         = warning
+resharper_convert_to_primary_constructor_highlighting    = none
+resharper_loop_can_be_converted_to_query_highlighting    = none
+resharper_enforce_do_while_statement_braces_highlighting = suggestion
+resharper_enforce_fixed_statement_braces_highlighting    = suggestion
+resharper_enforce_foreach_statement_braces_highlighting  = suggestion
+resharper_enforce_for_statement_braces_highlighting      = suggestion
+resharper_enforce_if_statement_braces_highlighting       = suggestion
+resharper_enforce_lock_statement_braces_highlighting     = suggestion
+resharper_enforce_using_statement_braces_highlighting    = suggestion
+resharper_enforce_while_statement_braces_highlighting    = suggestion
 
 ######################################
 #### Alignator.Tests and Examples ####
