@@ -72,13 +72,13 @@ set BUILD_DIR=%LOCALAPPDATA%\gradle-jvm
 
 for /f "tokens=3 delims= " %%A in ('reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment" /v "PROCESSOR_ARCHITECTURE"') do set WIN_ARCH=%%A
 if "%WIN_ARCH%" equ "AMD64" (
-    set JVM_TARGET_DIR=%BUILD_DIR%\jdk-25.0.2_windows-x64_bin-96701c\
-    set JVM_URL=https://download.oracle.com/java/25/archive/jdk-25.0.2_windows-x64_bin.zip
-    set JVM_SHA256=56fbc625835eaa4e96942e9d8df38ffdf6009e0062620aaf9a8b647a5cd8ec7a
+    set JVM_TARGET_DIR=%BUILD_DIR%\jdk-17.0.3.1_windows-x64_bin-d6ede5\
+    set JVM_URL=https://download.oracle.com/java/17/archive/jdk-17.0.3.1_windows-x64_bin.zip
+    set JVM_SHA256=873d600f4f26a285f40446dfa612843e2442325cfe0976cefbf0f02299c462b2
 ) else if "%WIN_ARCH%" equ "ARM64" (
-    set JVM_TARGET_DIR=%BUILD_DIR%\microsoft-jdk-25.0.2-windows-aarch64-7d2a81\
-    set JVM_URL=https://aka.ms/download-jdk/microsoft-jdk-25.0.2-windows-aarch64.zip
-    set JVM_SHA256=e0d9380cf3d0b5efc675664fa0db22cc9eb5d77c4fd2a132f4b58df0608593cf
+    set JVM_TARGET_DIR=%BUILD_DIR%\jdk-17.0.3.1_windows-x64_bin-d6ede5\
+    set JVM_URL=https://download.oracle.com/java/17/archive/jdk-17.0.3.1_windows-x64_bin.zip
+    set JVM_SHA256=873d600f4f26a285f40446dfa612843e2442325cfe0976cefbf0f02299c462b2
 ) else (
     echo Unknown architecture %WIN_ARCH%
     goto jvmWrapperFail

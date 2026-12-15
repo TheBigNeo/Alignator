@@ -17,12 +17,12 @@ plugins {
 val isWindows = Os.isFamily(Os.FAMILY_WINDOWS)
 extra["isWindows"] = isWindows
 
-val DotnetSolution: String by project
-val BuildConfiguration: String by project
-val ProductVersion: String by project
-val DotnetPluginId: String by project
-val RiderPluginId: String by project
-val PublishToken: String by project
+val DotnetSolution = providers.gradleProperty("DotnetSolution").get()
+val BuildConfiguration = providers.gradleProperty("BuildConfiguration").get()
+val ProductVersion = providers.gradleProperty("ProductVersion").get()
+val DotnetPluginId = providers.gradleProperty("DotnetPluginId").get()
+val RiderPluginId = providers.gradleProperty("RiderPluginId").get()
+val PublishToken = providers.gradleProperty("PublishToken").get()
 
 abstract class ExecOperationsHolder {
     @get:Inject
@@ -30,6 +30,10 @@ abstract class ExecOperationsHolder {
 }
 
 val execOps: ExecOperations = objects.newInstance(ExecOperationsHolder::class.java).execOperations
+
+// Holder for the MSBuild executable/args resolved by setBuildTool.
+// (Reading task.extra at execution time is deprecated and will fail in Gradle 10.)
+val buildTool = mutableMapOf<String, Any?>()
 
 allprojects {
     repositories {
@@ -48,6 +52,24 @@ tasks.wrapper {
     gradleVersion = "9.9.4"
     distributionType = Wrapper.DistributionType.ALL
     distributionUrl = "https://cache-redirector.jetbrains.com/services.gradle.org/distributions/gradle-${gradleVersion}-all.zip"
+}
+
+// Pin the JVM that gradlew/gradlew.bat bootstrap to JDK 17 (see prerequisites in AGENTS.md);
+// jvm-wrapper plugin 0.17.0 defaults to JDK 25.
+jvmWrapper {
+    windowsX64JvmUrl.set("https://download.oracle.com/java/17/archive/jdk-17.0.3.1_windows-x64_bin.zip")
+    windowsX64JvmSha256.set("873d600f4f26a285f40446dfa612843e2442325cfe0976cefbf0f02299c462b2")
+    // No aarch64 Windows build of JDK 17 exists; the x64 build runs via emulation on Windows 11 ARM.
+    windowsAarch64JvmUrl.set("https://download.oracle.com/java/17/archive/jdk-17.0.3.1_windows-x64_bin.zip")
+    windowsAarch64JvmSha256.set("873d600f4f26a285f40446dfa612843e2442325cfe0976cefbf0f02299c462b2")
+    linuxX64JvmUrl.set("https://download.oracle.com/java/17/archive/jdk-17.0.3.1_linux-x64_bin.tar.gz")
+    linuxX64JvmSha256.set("11b4465229b77fa84416a14b5e7023b6d2cf03cda5eb1557d57aea0247fff643")
+    linuxAarch64JvmUrl.set("https://download.oracle.com/java/17/archive/jdk-17.0.3.1_linux-aarch64_bin.tar.gz")
+    linuxAarch64JvmSha256.set("f3d77453013e76cb92ef7eef95be6272a0f9bfab2f650e75e1bcfa128bda1998")
+    macX64JvmUrl.set("https://download.oracle.com/java/17/archive/jdk-17.0.3.1_macos-x64_bin.tar.gz")
+    macX64JvmSha256.set("4e774c6ebf4c7f3a8511513fa341e5d73c1d27c6e8f1131d0916bf3f2bd3e773")
+    macAarch64JvmUrl.set("https://download.oracle.com/java/17/archive/jdk-17.0.3.1_macos-aarch64_bin.tar.gz")
+    macAarch64JvmSha256.set("241a6ad1ddea0480e7fc6cb2813011b796aa91033d5787857dd16177fa175ea9")
 }
 
 version = extra["PluginVersion"] as String
@@ -70,9 +92,9 @@ tasks.compileKotlin {
     compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
 }
 
-val setBuildTool by tasks.registering {
+val setBuildTool = tasks.register("setBuildTool") {
     doLast {
-        extra["executable"] = "dotnet"
+        buildTool["executable"] = "dotnet"
         var args = mutableListOf("msbuild")
 
         if (isWindows) {
@@ -87,7 +109,7 @@ val setBuildTool by tasks.registering {
             val directory = stdout.toString().trim()
             if (directory.isNotEmpty()) {
                 val files = FileNameFinder().getFileNames("${directory}\\MSBuild", "**/MSBuild.exe")
-                extra["executable"] = files.get(0)
+                buildTool["executable"] = files.get(0)
                 args = mutableListOf("/v:minimal")
             }
         }
@@ -95,15 +117,16 @@ val setBuildTool by tasks.registering {
         args.add("${DotnetSolution}")
         args.add("/p:Configuration=${BuildConfiguration}")
         args.add("/p:HostFullIdentifier=")
-        extra["args"] = args
+        buildTool["args"] = args
     }
 }
 
-val compileDotNet by tasks.registering {
+val compileDotNet = tasks.register("compileDotNet") {
     dependsOn(setBuildTool)
     doLast {
-        val executable: String by setBuildTool.get().extra
-        val arguments = (setBuildTool.get().extra["args"] as List<String>).toMutableList()
+        val executable = buildTool["executable"] as String
+        @Suppress("UNCHECKED_CAST")
+        val arguments = (buildTool["args"] as List<String>).toMutableList()
         arguments.add("/t:Restore;Rebuild")
         execOps.exec {
             executable(executable)
@@ -113,7 +136,7 @@ val compileDotNet by tasks.registering {
     }
 }
 
-val testDotNet by tasks.registering {
+val testDotNet = tasks.register("testDotNet") {
     doLast {
         val testArgs = mutableListOf("test", "${DotnetSolution}")
         // The GitHubActions logger prints a warning when not running on GitHub Actions
@@ -132,7 +155,7 @@ val testDotNet by tasks.registering {
 tasks.buildPlugin {
     doLast {
         copy {
-            from("${buildDir}/distributions/${rootProject.name}-${version}.zip")
+            from("${layout.buildDirectory.get()}/distributions/${rootProject.name}-${version}.zip")
             into("${rootDir}/output")
         }
 
@@ -143,8 +166,9 @@ tasks.buildPlugin {
             it.groups[1]!!.value.replace("(?s)- ".toRegex(), "\u2022 ").replace("`", "").replace(",", "%2C").replace(";", "%3B")
         }.take(1).joinToString()
 
-        val executable: String by setBuildTool.get().extra
-        val arguments = (setBuildTool.get().extra["args"] as List<String>).toMutableList()
+        val executable = buildTool["executable"] as String
+        @Suppress("UNCHECKED_CAST")
+        val arguments = (buildTool["args"] as List<String>).toMutableList()
         arguments.add("/t:Pack")
         arguments.add("/p:PackageOutputPath=${rootDir}/output")
         arguments.add("/p:PackageReleaseNotes=${changeNotes}")
@@ -221,7 +245,7 @@ tasks.publishPlugin {
     }
 }
 
-val riderModel: Configuration by configurations.creating {
+val riderModel = configurations.create("riderModel") {
     isCanBeConsumed = true
     isCanBeResolved = false
 }

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Run only once the PR is marked ready; draft PRs must not trigger the workflows
+    types: [ready_for_review]
     branches: [main]
   workflow_dispatch:
   schedule:
