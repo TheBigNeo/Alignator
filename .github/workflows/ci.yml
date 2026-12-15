@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: the CI only reads the repo, no token write access needed
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    # net472 + MSBuild (vswhere) + ReSharper SDK tests require Windows.
+    # No secrets needed: fork PRs run without access to repo secrets anyway.
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages
+          # Key on project files only, so unrelated source edits don't bust the cache
+          key: ${{ runner.os }}-nuget-${{ hashFiles('src/dotnet/**/*.csproj', 'src/dotnet/**/*.props') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Build and test
+        # gradlew.bat, not ./gradlew: the jvm-wrapper plugin extracts its pinned JDK
+        # via unzip in the sh script, but Git Bash on hosted Windows runners has
+        # no unzip. The .bat extracts via PowerShell ZipFile instead.
+        run: ./gradlew.bat testDotNet buildPlugin
