@@ -40,11 +40,9 @@ public static class AlignatorExamples
 
     private static string Read(string key, string suffix)
     {
-        var resourceName = ResourcePrefix + key + suffix;
-        var assembly     = typeof(AlignatorExamples).Assembly;
-
-        using var stream = assembly.GetManifestResourceStream(resourceName);
-
+        var       resourceName = ResourcePrefix + key + suffix;
+        var       assembly     = typeof(AlignatorExamples).Assembly;
+        using var stream       = assembly.GetManifestResourceStream(resourceName);
         if (stream == null)
         {
             throw new FileNotFoundException($"Missing embedded resource '{resourceName}' in {assembly.GetName().Name}.dll");

@@ -1,10 +1,6 @@
-using System;
-using System.IO;
-using JetBrains.ReSharper.FeaturesTestFramework.Formatter;
-using JetBrains.ReSharper.Psi.CSharp;
+using System.Collections.Generic;
 using JetBrains.ReSharper.Psi.CSharp.CodeStyle.FormatSettings;
 using JetBrains.ReSharper.TestFramework;
-using JetBrains.TestFramework.Utils;
 using NUnit.Framework;
 using TBN.Alignator.Tests.Examples;
 
@@ -24,14 +20,11 @@ namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 [Category("Formatting"), Category("CSharp")]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.WRAP_LINES),            false)]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), true)]
-public class ShowcaseFormattingTest : CodeFormatterWithExplicitSettingsTestBase<CSharpLanguage>
+public class ShowcaseFormattingTest : MaterializedExamplesTestBase
 {
-    // Same materialization approach as ExampleFormattingTest: the embedded resources are the
-    // single source of truth, the test framework only needs them on disk in a temp directory.
+    protected override IEnumerable<string> ExampleKeys => ExampleSources.ShowcaseKeys();
 
-    private static readonly string ourTestDataBase = TestUtil.GetTestDataPathBase(typeof(ShowcaseFormattingTest).Assembly).FullPath;
-    private static readonly string ourExamplesDir = ExampleSources.MaterializeExamples(ourTestDataBase, ExampleSources.ShowcaseKeys(), "Alignator.Tests.Showcase");
-    protected override string RelativeTestDataPath => ExampleSources.MakeRelativePath(ourTestDataBase, ourExamplesDir);
+    protected override string TempDirName => "Alignator.Tests.Showcase";
 
     // Default settings: the built-in switch alone changes nothing.
     [Test]
@@ -67,18 +60,5 @@ public class ShowcaseFormattingTest : CodeFormatterWithExplicitSettingsTestBase<
     public void TestREADME_SHOWCASE_COMBINED()
     {
         DoNamedTest2();
-    }
-
-    [OneTimeTearDown]
-    public void RemoveMaterializedExamples()
-    {
-        try
-        {
-            if (Environment.GetEnvironmentVariable("ALIGNATOR_KEEP_EXAMPLES") != "1") Directory.Delete(Path.GetDirectoryName(ourExamplesDir)!, recursive: true);
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            // best effort - the temp directory is recreated on the next run anyway
-        }
     }
 }

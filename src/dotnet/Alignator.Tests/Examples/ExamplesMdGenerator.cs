@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using JetBrains.Application.Settings;
 using JetBrains.ReSharper.Psi.EditorConfig;
+using TBN.Alignator.Helpers;
+using static TBN.Alignator.Tests.Examples.MdTestUtil;
 
 namespace TBN.Alignator.Tests.Examples;
 
@@ -18,8 +21,22 @@ namespace TBN.Alignator.Tests.Examples;
 /// </summary>
 public static class ExamplesMdGenerator
 {
-    // The repo's Markdown files use CRLF; pin it so the output is platform independent.
-    private const string NewLine = "\r\n";
+    // The @formatter directive lines shown per README showcase scenario below.
+    // Only the built-in int_align_invocations switch is a real @formatter tag;
+    // the csharp_alignator_* keys are set via settings/.editorconfig.
+    // The matching restore lines are derived in CloseDirectives().
+    private static readonly Dictionary<string, string[]> ShowcaseDirectives = new()
+    {
+        ["README_SHOWCASE_DEFAULT"]                  = new[] { "// @formatter:int_align_invocations true" },
+        ["README_SHOWCASE_SPACE_BEFORE_COMMA"]       = new[] { "// @formatter:csharp_alignator_align_function_arguments space_before_comma" },
+        ["README_SHOWCASE_FIRST_SPACE_BEFORE_PAREN"] = new[] { "// @formatter:csharp_alignator_align_function_arguments_first space_before_parenthese" },
+        ["README_SHOWCASE_FIRST_SPACE_AFTER_PAREN"]  = new[] { "// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese" },
+        ["README_SHOWCASE_COMBINED"] = new[]
+        {
+            "// @formatter:csharp_alignator_align_function_arguments space_before_comma",
+            "// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese",
+        },
+    };
 
     public static string Generate()
     {
@@ -57,34 +74,16 @@ public static class ExamplesMdGenerator
         return sb.ToString();
     }
 
-    // The @formatter directive lines shown per README showcase scenario below.
-    // Only the built-in int_align_invocations switch is a real @formatter tag;
-    // the csharp_alignator_* keys are set via settings/.editorconfig.
-    private static readonly Dictionary<string, string[]> ShowcaseOpenDirectives = new()
+    // The restore lines of a scenario: each open directive reversed and with ' restore' appended.
+    // The DEFAULT scenario restores nothing itself - the single int_align_invocations restore
+    // is rendered once after the last block.
+    private static IEnumerable<string> CloseDirectives(string key)
     {
-        ["README_SHOWCASE_DEFAULT"]                  = new[] { "// @formatter:int_align_invocations true" },
-        ["README_SHOWCASE_SPACE_BEFORE_COMMA"]       = new[] { "// @formatter:csharp_alignator_align_function_arguments space_before_comma" },
-        ["README_SHOWCASE_FIRST_SPACE_BEFORE_PAREN"] = new[] { "// @formatter:csharp_alignator_align_function_arguments_first space_before_parenthese" },
-        ["README_SHOWCASE_FIRST_SPACE_AFTER_PAREN"]  = new[] { "// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese" },
-        ["README_SHOWCASE_COMBINED"] = new[]
-        {
-            "// @formatter:csharp_alignator_align_function_arguments space_before_comma",
-            "// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese",
-        },
-    };
+        if (key == "README_SHOWCASE_DEFAULT") return Array.Empty<string>();
 
-    private static readonly Dictionary<string, string[]> ShowcaseCloseDirectives = new()
-    {
-        ["README_SHOWCASE_DEFAULT"]                  = Array.Empty<string>(),
-        ["README_SHOWCASE_SPACE_BEFORE_COMMA"]       = new[] { "// @formatter:csharp_alignator_align_function_arguments restore" },
-        ["README_SHOWCASE_FIRST_SPACE_BEFORE_PAREN"] = new[] { "// @formatter:csharp_alignator_align_function_arguments_first restore" },
-        ["README_SHOWCASE_FIRST_SPACE_AFTER_PAREN"]  = new[] { "// @formatter:csharp_alignator_align_function_arguments_first restore" },
-        ["README_SHOWCASE_COMBINED"] = new[]
-        {
-            "// @formatter:csharp_alignator_align_function_arguments_first restore",
-            "// @formatter:csharp_alignator_align_function_arguments restore",
-        },
-    };
+        // A "// @formatter:<key> <value>" line restores as "// @formatter:<key> restore".
+        return Enumerable.Reverse(ShowcaseDirectives[key]).Select(open => open.Substring(0, open.LastIndexOf(' ')) + " restore");
+    }
 
     /// <summary>
     ///     The README showcase as one code block with the settings written as @formatter directive
@@ -119,7 +118,7 @@ public static class ExamplesMdGenerator
             // Label comment first, then the scenario's directive lines, then the code.
             Line(sb, bodyLines[0]);
 
-            foreach (var open in ShowcaseOpenDirectives[key])
+            foreach (var open in ShowcaseDirectives[key])
             {
                 Line(sb, open);
             }
@@ -129,7 +128,7 @@ public static class ExamplesMdGenerator
                 Line(sb, bodyLines[i]);
             }
 
-            foreach (var close in ShowcaseCloseDirectives[key])
+            foreach (var close in CloseDirectives(key))
             {
                 Line(sb, close);
             }
@@ -172,12 +171,6 @@ public static class ExamplesMdGenerator
                ?? throw new InvalidOperationException($"Field '{key}' has no SettingsEntry attribute.");
     }
 
-    private static FieldInfo Field(string key)
-    {
-        return typeof(AlignatorSettingsKey).GetField(key, BindingFlags.Public | BindingFlags.Instance)
-               ?? throw new InvalidOperationException($"No public field '{key}' on {nameof(AlignatorSettingsKey)}.");
-    }
-
     private static void Section(StringBuilder sb, string key)
     {
         Line(sb, "## " + key);
@@ -185,29 +178,8 @@ public static class ExamplesMdGenerator
         Line(sb, "- .editorconfig key: `" + EditorConfigAlias(key) + "`");
         Line(sb, "- Settings UI text: " + SettingsUiText(key));
         Line(sb, "");
-        CodeBlock(sb, "### Before", ExampleSources.ReadExample(key, ".cs"));
+        CodeBlock(sb, "### Before", AlignatorExamples.GetBefore(key));
         Line(sb, "");
-        CodeBlock(sb, "### After", ExampleSources.ReadExample(key, ".cs.gold"));
-    }
-
-    private static void CodeBlock(StringBuilder sb, string heading, string code)
-    {
-        Line(sb, heading);
-        Line(sb, "");
-        Line(sb, "```csharp");
-        sb.Append(code);
-
-        // A gold resource has no trailing newline; keep the closing fence on its own line.
-        if (!code.EndsWith("\n"))
-        {
-            sb.Append(NewLine);
-        }
-
-        Line(sb, "```");
-    }
-
-    private static void Line(StringBuilder sb, string text)
-    {
-        sb.Append(text).Append(NewLine);
+        CodeBlock(sb, "### After", AlignatorExamples.GetAfter(key));
     }
 }

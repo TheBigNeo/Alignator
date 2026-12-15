@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using NUnit.Framework;
 
 namespace TBN.Alignator.Tests.Examples;
@@ -20,32 +19,6 @@ namespace TBN.Alignator.Tests.Examples;
 [TestFixture]
 public class DocsFreshnessTest
 {
-    private static string RepoRoot()
-    {
-        // The repo root is the directory containing both 'docs' and 'src',
-        // found by walking up from the test directory.
-        return ExampleSources.FindRepoRoot(TestContext.CurrentContext.TestDirectory);
-    }
-
-    private static List<string> TaggedMarkdownFiles()
-    {
-        var root = RepoRoot();
-
-        var candidates = Directory.GetFiles(root, "*.md", SearchOption.TopDirectoryOnly)
-            .Concat(Directory.GetFiles(Path.Combine(root, "docs"), "*.md", SearchOption.AllDirectories));
-
-        return candidates
-            .Where(file => DocsGenerator.ParseSections(ReadText(file)).Count > 0)
-            .OrderBy(file => file, StringComparer.Ordinal)
-            .ToList();
-    }
-
-    // Reads the file as UTF-8 without a BOM, so the byte comparison below matches the generator output exactly.
-    private static string ReadText(string path)
-    {
-        return new UTF8Encoding(encoderShouldEmitUTF8Identifier: false).GetString(File.ReadAllBytes(path));
-    }
-
     [OneTimeSetUp]
     public void RegenerateDocsIfRequested()
     {
@@ -53,25 +26,33 @@ public class DocsFreshnessTest
         {
             foreach (var file in TaggedMarkdownFiles())
             {
-                var text     = ReadText(file);
+                var text     = MdTestUtil.ReadTextNoBom(file);
                 var rendered = DocsGenerator.WithSectionsRendered(text);
-
                 if (rendered != text)
                 {
-                    File.WriteAllText(file, rendered, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+                    MdTestUtil.WriteTextNoBom(file, rendered);
                 }
             }
         }
     }
 
+    private static List<string> TaggedMarkdownFiles()
+    {
+        var root = MdTestUtil.RepoRootFromTestDirectory();
+        var candidates = Directory.GetFiles(root, "*.md", SearchOption.TopDirectoryOnly)
+            .Concat(Directory.GetFiles(Path.Combine(root, "docs"), "*.md", SearchOption.AllDirectories));
+        return candidates
+            .Where(file => DocsGenerator.ParseSections(MdTestUtil.ReadTextNoBom(file)).Count > 0)
+            .OrderBy(file => file, StringComparer.Ordinal)
+            .ToList();
+    }
+
     [Test]
     public void TestReadmeContainsAlignatorSections()
     {
-        var readme = Path.Combine(RepoRoot(), "README.md");
-
+        var readme = Path.Combine(MdTestUtil.RepoRootFromTestDirectory(), "README.md");
         Assert.That(File.Exists(readme), Is.True, $"Missing '{readme}'");
-
-        Assert.That(DocsGenerator.ParseSections(ReadText(readme)).Count, Is.GreaterThan(0),
+        Assert.That(DocsGenerator.ParseSections(MdTestUtil.ReadTextNoBom(readme)).Count, Is.GreaterThan(0),
             $"no alignator sections found in README.md - mark the generated sections with hidden tags on their own lines " +
             $"('{DocsGenerator.TagPrefix}examples{DocsGenerator.TagSuffix}' ... '{DocsGenerator.CloseTagPrefix}examples{DocsGenerator.TagSuffix}')");
     }
@@ -79,13 +60,11 @@ public class DocsFreshnessTest
     [Test]
     public void TestReadmeShowcaseSectionMatchesGoldFiles()
     {
-        var readme   = Path.Combine(RepoRoot(), "README.md");
-        var sections = DocsGenerator.ParseSections(ReadText(readme));
+        var readme   = Path.Combine(MdTestUtil.RepoRootFromTestDirectory(), "README.md");
+        var sections = DocsGenerator.ParseSections(MdTestUtil.ReadTextNoBom(readme));
         var showcase = sections.FirstOrDefault(section => section.Name == DocsGenerator.ReadmeShowcaseTag);
-
         Assert.That(showcase, Is.Not.Null,
             $"README.md has no '{DocsGenerator.ReadmeShowcaseTag}' section - mark the showcase code block with hidden tags");
-
         // The showcase block must be exactly the gold files of the README_SHOWCASE_* pairs -
         // the same resources the ShowcaseFormattingTest gold comparisons verify.
         foreach (var key in ExampleSources.ShowcaseKeys())
@@ -99,14 +78,11 @@ public class DocsFreshnessTest
     public void TestTaggedSectionsAreByteIdenticalToGeneratorOutput()
     {
         var files = TaggedMarkdownFiles();
-
         Assert.That(files, Is.Not.Empty, "no Markdown file in the repo root/docs contains alignator sections - README.md must contain at least one");
-
         foreach (var file in files)
         {
-            var text     = ReadText(file);
+            var text     = MdTestUtil.ReadTextNoBom(file);
             var sections = DocsGenerator.ParseSections(text);
-
             foreach (var section in sections)
             {
                 Assert.That(DocsGenerator.SupportedTags(), Does.Contain(section.Name),
@@ -114,12 +90,9 @@ public class DocsFreshnessTest
             }
 
             var rendered = DocsGenerator.WithSectionsRendered(text);
-
             Assert.That(rendered, Is.EqualTo(text),
                 $"'{file}' has stale alignator sections - regenerate them by running the tests with ALIGNATOR_REGENERATE_DOCS=1");
-
-            var expectedBytes = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false).GetBytes(rendered);
-
+            var expectedBytes = MdTestUtil.Utf8NoBom.GetBytes(rendered);
             Assert.That(File.ReadAllBytes(file), Is.EqualTo(expectedBytes),
                 $"'{file}' is not byte-identical (UTF-8) to the generator output - regenerate it by running the tests with ALIGNATOR_REGENERATE_DOCS=1");
         }

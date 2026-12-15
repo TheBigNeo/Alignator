@@ -8,7 +8,9 @@ max_line_length                                          = 400
 int_align_variables                                      = true
 int_align_assignments                                    = true
 int_align_invocations                                    = true
-resharper_braces_for_ifelse                              = required
+
+# ReSharper properties
+resharper_braces_for_ifelse                    = required_for_multiline
 resharper_braces_for_for                                 = required
 resharper_braces_for_foreach                             = required
 resharper_braces_for_while                               = required
@@ -20,9 +22,18 @@ resharper_place_simple_embedded_statement_on_same_line   = never
 resharper_place_simple_embedded_block_on_same_line       = false
 resharper_trailing_comma_in_multiline_lists              = true
 resharper_static_members_qualify_members                 = none
+resharper_arguments_literal                    = named
+resharper_instance_members_qualify_declared_in = base_class
+resharper_int_align_fields                     = true
+resharper_int_align_properties                 = true
+resharper_place_expr_property_on_single_line   = true
 
 resharper_xmldoc_indent_text                             = one_indent
 resharper_xmldoc_space_before_self_closing               = false
+
+# Microsoft .NET properties
+csharp_preferred_modifier_order                = file, public, protected, override, internal, new, private, abstract, virtual, closed, sealed, readonly, static, safe, extern, unsafe, volatile, async, required:suggestion
+
 
 # Inspection
 resharper_class_can_be_sealed_global_highlighting        = warning
@@ -37,6 +48,7 @@ resharper_enforce_if_statement_braces_highlighting       = suggestion
 resharper_enforce_lock_statement_braces_highlighting     = suggestion
 resharper_enforce_using_statement_braces_highlighting    = suggestion
 resharper_enforce_while_statement_braces_highlighting    = suggestion
+
 
 ######################################
 #### Alignator.Tests and Examples ####

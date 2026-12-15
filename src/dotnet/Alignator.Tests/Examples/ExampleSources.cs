@@ -1,23 +1,23 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using TBN.Alignator.Helpers;
 
 namespace TBN.Alignator.Tests.Examples;
 
 /// <summary>
-///     Loads the shared example sources:
-///     the <c>TBN.Alignator.Examples.&lt;KEY&gt;.cs</c> (before) and <c>.cs.gold</c> (after) pairs
-///     embedded as resources in the main Alignator assembly -
-///     one pair per public field of <see cref="AlignatorSettingsKey"/>,
-///     plus one for the built-in <c>INT_ALIGN_INVOCATIONS</c> switch.
+///     The example keys and the temp-dir materialization shared by the example tests:
+///     the <c>Examples/&lt;KEY&gt;.cs</c> (before) and <c>.cs.gold</c> (after) pairs are embedded as
+///     resources in the main Alignator assembly (loaded via <see cref="AlignatorExamples"/>) -
+///     one pair per public field of <see cref="AlignatorSettingsKey"/>, plus one for the built-in
+///     <c>INT_ALIGN_INVOCATIONS</c> switch, plus the <see cref="ShowcaseKeys"/> README showcase pairs.
 /// </summary>
 public static class ExampleSources
 {
-    public const string ResourcePrefix = "TBN.Alignator.Examples.";
-
     public const string BuiltInSwitchKey = "INT_ALIGN_INVOCATIONS";
 
     // The README showcase scenarios in display order - one pair per scenario,
@@ -54,33 +54,20 @@ public static class ExampleSources
     }
 
     /// <summary>
+    ///     All example keys: the setting keys plus the showcase keys.
+    /// </summary>
+    public static IEnumerable<string> AllExampleKeys()
+    {
+        return SettingKeys().Concat(ShowcaseKeys());
+    }
+
+    /// <summary>
     ///     The keys in documentation order: the built-in switch first, then the settings keys alphabetically.
     /// </summary>
     public static IEnumerable<string> SettingKeysInDocumentationOrder()
     {
         return new[] { BuiltInSwitchKey }
             .Concat(SettingKeys().Where(key => key != BuiltInSwitchKey));
-    }
-
-    public static Stream OpenExample(string key, string suffix)
-    {
-        var resourceName = ResourcePrefix + key + suffix;
-        var stream       = typeof(AlignatorSettingsKey).Assembly.GetManifestResourceStream(resourceName);
-
-        if (stream == null)
-        {
-            throw new FileNotFoundException(
-                $"Missing embedded resource '{resourceName}' in {typeof(AlignatorSettingsKey).Assembly.GetName().Name}.dll");
-        }
-
-        return stream;
-    }
-
-    public static string ReadExample(string key, string suffix)
-    {
-        using var stream = OpenExample(key, suffix);
-        using var reader = new StreamReader(stream);
-        return reader.ReadToEnd();
     }
 
     /// <summary>
@@ -90,7 +77,6 @@ public static class ExampleSources
     public static string FindRepoRoot(string startDir)
     {
         var dir = new DirectoryInfo(startDir);
-
         while (dir != null)
         {
             if (Directory.Exists(Path.Combine(dir.FullName, "docs")) && Directory.Exists(Path.Combine(dir.FullName, "src")))
@@ -115,28 +101,28 @@ public static class ExampleSources
     public static string MaterializeExamples(string testDataBase, IEnumerable<string> keys, string tempDirName)
     {
         var repoRoot    = FindRepoRoot(testDataBase).Replace('\\', '/');
-        var root        = Path.Combine(Path.GetTempPath(), tempDirName);
+        // The process id keeps parallel test runs on the same machine from racing on the temp dir.
+        var root        = Path.Combine(Path.GetTempPath(), tempDirName + "." + Process.GetCurrentProcess().Id);
         var examplesDir = Path.Combine(root,               "Examples");
         Directory.CreateDirectory(examplesDir);
-
         // nuget.config next to the materialized data, so the framework's NuGet restore
-        // resolves the same repo-local packages folder as the regular test data.
+        // resolves the same repo-local packages folder and feeds as the regular test data.
         File.WriteAllText(Path.Combine(root, "nuget.config"),
             "<?xml version=\"1.0\" encoding=\"utf-8\"?>" + Environment.NewLine +
             "<configuration>" + Environment.NewLine +
             "  <config>" + Environment.NewLine +
             "    <add key=\"repositorypath\" value=\"" + repoRoot + "/packages\" />" + Environment.NewLine +
             "  </config>" + Environment.NewLine +
+            "  <packageSources>" + Environment.NewLine +
+            "    <clear />" + Environment.NewLine +
+            "    <add key=\"resharper-platform\" value=\"https://resharper-platform.jetbrains.com/api/v2/\" />" + Environment.NewLine +
+            "    <add key=\"nuget.org\" value=\"https://www.nuget.org/api/v2/\" />" + Environment.NewLine +
+            "  </packageSources>" + Environment.NewLine +
             "</configuration>" + Environment.NewLine);
-
         foreach (var key in keys)
         {
-            foreach (var suffix in new[] { ".cs", ".cs.gold" })
-            {
-                using var resource = OpenExample(key, suffix);
-                using var file     = File.Create(Path.Combine(examplesDir, key + suffix));
-                resource.CopyTo(file);
-            }
+            File.WriteAllText(Path.Combine(examplesDir, key + ".cs"),      AlignatorExamples.GetBefore(key));
+            File.WriteAllText(Path.Combine(examplesDir, key + ".cs.gold"), AlignatorExamples.GetAfter(key));
         }
 
         return examplesDir;
@@ -144,12 +130,15 @@ public static class ExampleSources
 
     /// <summary>
     ///     A relative path from <paramref name="fromDir"/> to <paramref name="toDir"/> ('../' segments),
-    ///     for <c>RelativeTestDataPath</c>.
+    ///     for <c>RelativeTestDataPath</c>. Falls back to the absolute <paramref name="toDir"/>
+    ///     when the two directories are on different drives.
     /// </summary>
     public static string MakeRelativePath(string fromDir, string toDir)
     {
         var fromParts = fromDir.Replace('\\', '/').Split('/');
         var toParts   = toDir.Replace('\\', '/').Split('/');
+        if (!string.Equals(fromParts[0], toParts[0], StringComparison.OrdinalIgnoreCase))
+            return toDir;
 
         var common = 0;
         while (common < fromParts.Length && common < toParts.Length && string.Equals(fromParts[common], toParts[common], StringComparison.OrdinalIgnoreCase))
@@ -158,7 +147,6 @@ public static class ExampleSources
         }
 
         var sb = new StringBuilder();
-
         for (var i = common; i < fromParts.Length; i++)
         {
             sb.Append("../");

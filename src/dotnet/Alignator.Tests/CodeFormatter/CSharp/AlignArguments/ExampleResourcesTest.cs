@@ -1,49 +1,34 @@
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
 using NUnit.Framework;
+using TBN.Alignator.Helpers;
+using TBN.Alignator.Tests.Examples;
 
 namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 
 /// <summary>
 ///     Guards the shared example sources:
-///     every public field of <see cref="AlignatorSettingsKey"/> - plus the built-in
-///     <c>INT_ALIGN_INVOCATIONS</c> switch - must have a loadable, non-empty
-///     <c>Examples/&lt;KEY&gt;.cs</c> (before) and <c>Examples/&lt;KEY&gt;.cs.gold</c> (after)
-///     pair as embedded resources in the main Alignator assembly,
-///     so the settings page, the tests and the Examples.md generator all read the same files.
+///     every example key of <see cref="ExampleSources.AllExampleKeys"/> - every public field of
+///     <see cref="AlignatorSettingsKey"/>, the built-in <c>INT_ALIGN_INVOCATIONS</c> switch and the
+///     README showcase keys - must have a loadable, non-empty <c>Examples/&lt;KEY&gt;.cs</c> (before)
+///     and <c>Examples/&lt;KEY&gt;.cs.gold</c> (after) pair embedded in the main Alignator assembly
+///     (loaded via <see cref="AlignatorExamples"/>), so the settings page, the tests and the
+///     Examples.md generator all read the same files.
 /// </summary>
 [TestFixture]
 public class ExampleResourcesTest
 {
-    private const string ResourcePrefix = "TBN.Alignator.Examples.";
-
-    public static IEnumerable<string> SettingKeys()
+    public static IEnumerable<string> ExampleKeys()
     {
-        return typeof(AlignatorSettingsKey)
-            .GetFields(BindingFlags.Public | BindingFlags.Instance)
-            .Select(field => field.Name)
-            .Concat(new[] { "INT_ALIGN_INVOCATIONS" })
-            .OrderBy(name => name);
+        return ExampleSources.AllExampleKeys();
     }
 
-    [TestCaseSource(nameof(SettingKeys))]
+    [TestCaseSource(nameof(ExampleKeys))]
     public void TestExampleResourcesExist(string key)
     {
-        var assembly = typeof(AlignatorSettingsKey).Assembly;
-
-        foreach (var suffix in new[] { ".cs", ".cs.gold" })
-        {
-            var resourceName = ResourcePrefix + key + suffix;
-
-            using var stream = assembly.GetManifestResourceStream(resourceName);
-            Assert.That(stream, Is.Not.Null, $"Missing embedded resource '{resourceName}' in {assembly.GetName().Name}.dll");
-
-            using var reader  = new StreamReader(stream);
-            var       content = reader.ReadToEnd();
-
-            Assert.That(content, Is.Not.Empty, $"Embedded resource '{resourceName}' is empty");
-        }
+        // GetBefore/GetAfter throw a FileNotFoundException naming the missing resource.
+        Assert.DoesNotThrow(() => AlignatorExamples.GetBefore(key), $"Missing 'before' example for '{key}'");
+        Assert.DoesNotThrow(() => AlignatorExamples.GetAfter(key),  $"Missing 'after' example for '{key}'");
+        Assert.That(AlignatorExamples.GetBefore(key), Is.Not.Empty, $"'before' example of '{key}' is empty");
+        Assert.That(AlignatorExamples.GetAfter(key),  Is.Not.Empty, $"'after' example of '{key}' is empty");
     }
 }

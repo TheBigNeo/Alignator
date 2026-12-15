@@ -170,8 +170,8 @@ Bool settings take `true` / `false`.
 Valid values for the `FirstArgumentPosition` settings: `do_not_change`, `space_before_parenthese`,
 `space_after_parenthese`.
 Valid values for the `OpeningBracePosition` setting: `do_not_change`, `space_before_brace`, `space_after_brace`.
-Each first-argument setting combines freely with its comma counterpart, and the collection-initializer
-setting has no first-argument counterpart (dictionary-style entries have no parentheses).
+Each first-argument setting combines freely with its comma counterpart,
+and the collection-initializer setting has no first-argument counterpart (dictionary-style entries have no parentheses).
 
 ## Examples
 

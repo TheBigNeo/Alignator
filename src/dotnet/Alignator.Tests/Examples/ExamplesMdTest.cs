@@ -1,7 +1,7 @@
 using System;
 using System.IO;
-using System.Text;
 using NUnit.Framework;
+using TBN.Alignator.Helpers;
 
 namespace TBN.Alignator.Tests.Examples;
 
@@ -14,14 +14,6 @@ namespace TBN.Alignator.Tests.Examples;
 [TestFixture]
 public class ExamplesMdTest
 {
-    private static string ExamplesMdPath()
-    {
-        // The repo root is the directory containing both 'docs' and 'src',
-        // found by walking up from the test directory.
-        var repoRoot = ExampleSources.FindRepoRoot(TestContext.CurrentContext.TestDirectory);
-        return Path.Combine(repoRoot, "docs", "Examples.md");
-    }
-
     // Regeneration workflow: with ALIGNATOR_REGENERATE_EXAMPLES_MD=1 the tests rewrite
     // docs/Examples.md from the embedded example resources instead of failing the
     // comparisons below; without the variable they only compare.
@@ -32,8 +24,16 @@ public class ExamplesMdTest
         {
             var path = ExamplesMdPath();
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, ExamplesMdGenerator.Generate(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+            MdTestUtil.WriteTextNoBom(path, ExamplesMdGenerator.Generate());
         }
+    }
+
+    private static string ExamplesMdPath()
+    {
+        // The repo root is the directory containing both 'docs' and 'src',
+        // found by walking up from the test directory.
+        var repoRoot = MdTestUtil.RepoRootFromTestDirectory();
+        return Path.Combine(repoRoot, "docs", "Examples.md");
     }
 
     [Test]
@@ -51,10 +51,10 @@ public class ExamplesMdTest
             Assert.That(markdown, Does.Contain("## " + key),
                 $"Examples.md has no section for '{key}'");
 
-            Assert.That(markdown, Does.Contain(ExampleSources.ReadExample(key, ".cs")),
+            Assert.That(markdown, Does.Contain(AlignatorExamples.GetBefore(key)),
                 $"Examples.md does not contain the 'before' example of '{key}'");
 
-            Assert.That(markdown, Does.Contain(ExampleSources.ReadExample(key, ".cs.gold")),
+            Assert.That(markdown, Does.Contain(AlignatorExamples.GetAfter(key)),
                 $"Examples.md does not contain the 'after' example of '{key}'");
         }
     }
@@ -97,7 +97,7 @@ public class ExamplesMdTest
         Assert.That(File.Exists(path), Is.True,
             $"Missing '{path}' - regenerate it by running the tests with ALIGNATOR_REGENERATE_EXAMPLES_MD=1");
 
-        var expectedBytes = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false).GetBytes(expected);
+        var expectedBytes = MdTestUtil.Utf8NoBom.GetBytes(expected);
         Assert.That(File.ReadAllBytes(path), Is.EqualTo(expectedBytes),
             $"'{path}' is not up to date - regenerate it by running the tests with ALIGNATOR_REGENERATE_EXAMPLES_MD=1");
     }

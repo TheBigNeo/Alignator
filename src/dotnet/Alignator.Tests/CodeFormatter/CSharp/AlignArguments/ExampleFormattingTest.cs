@@ -1,10 +1,6 @@
-using System;
-using System.IO;
-using JetBrains.ReSharper.FeaturesTestFramework.Formatter;
-using JetBrains.ReSharper.Psi.CSharp;
+using System.Collections.Generic;
 using JetBrains.ReSharper.Psi.CSharp.CodeStyle.FormatSettings;
 using JetBrains.ReSharper.TestFramework;
-using JetBrains.TestFramework.Utils;
 using NUnit.Framework;
 using TBN.Alignator.Tests.Examples;
 
@@ -19,22 +15,14 @@ namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 ///     pick the <c>&lt;KEY&gt;.cs</c> / <c>&lt;KEY&gt;.cs.gold</c> pair.
 /// </summary>
 [TestAlignator]
-[Category("Formatting"), Category("CSharp")]
+[Category("Formatting")]
+[Category("CSharp")]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.WRAP_LINES),            false)]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), true)]
-public class ExampleFormattingTest : CodeFormatterWithExplicitSettingsTestBase<CSharpLanguage>
+public class ExampleFormattingTest : MaterializedExamplesTestBase
 {
-    // The test framework resolves test data as BaseTestDataPath/RelativeTestDataPath/<TestName>.cs(.gold)
-    // on the real file system and locates nuget.config by walking up from that path.
-    // So the example pairs are materialized from the embedded resources into a temp directory
-    // (with its own nuget.config pointing at the repo-local packages folder) and RelativeTestDataPath
-    // points there - the embedded resources stay the single source of truth, nothing is copied in the repo.
-    private static readonly string ourTestDataBase = TestUtil.GetTestDataPathBase(typeof(ExampleFormattingTest).Assembly).FullPath;
-
-    private static readonly string ourExamplesDir = ExampleSources.MaterializeExamples(ourTestDataBase, ExampleSources.SettingKeys(), "Alignator.Tests.Examples");
-
-    protected override string RelativeTestDataPath =>
-        ExampleSources.MakeRelativePath(ourTestDataBase, ourExamplesDir);
+    protected override IEnumerable<string> ExampleKeys => ExampleSources.SettingKeys();
+    protected override string              TempDirName => "Alignator.Tests.Examples";
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ARGUMENTS_NAMED), true)]
@@ -161,18 +149,5 @@ public class ExampleFormattingTest : CodeFormatterWithExplicitSettingsTestBase<C
     public void TestINT_ALIGN_INVOCATIONS()
     {
         DoNamedTest2();
-    }
-
-    [OneTimeTearDown]
-    public void RemoveMaterializedExamples()
-    {
-        try
-        {
-            if (Environment.GetEnvironmentVariable("ALIGNATOR_KEEP_EXAMPLES") != "1") Directory.Delete(Path.GetDirectoryName(ourExamplesDir)!, recursive: true);
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            // best effort - the temp directory is recreated on the next run anyway
-        }
     }
 }
