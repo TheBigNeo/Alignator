@@ -14,7 +14,8 @@ namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 ///     and the opening braces of object initializers of declarations and assignments.
 /// </summary>
 [TestAlignator]
-[Category("Formatting"), Category("CSharp")]
+[Category("Formatting")]
+[Category("CSharp")]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.WRAP_LINES),            false)]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), true)]
 public class ObjectInitializerFormattingTest : CodeFormatterWithExplicitSettingsTestBase<CSharpLanguage>

@@ -79,7 +79,10 @@ public static class ExamplesMdGenerator
     // is rendered once after the last block.
     private static IEnumerable<string> CloseDirectives(string key)
     {
-        if (key == "README_SHOWCASE_DEFAULT") return Array.Empty<string>();
+        if (key == "README_SHOWCASE_DEFAULT")
+        {
+            return Array.Empty<string>();
+        }
 
         // A "// @formatter:<key> <value>" line restores as "// @formatter:<key> restore".
         return Enumerable.Reverse(ShowcaseDirectives[key]).Select(open => open.Substring(0, open.LastIndexOf(' ')) + " restore");

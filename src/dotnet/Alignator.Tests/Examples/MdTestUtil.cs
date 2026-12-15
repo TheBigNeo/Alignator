@@ -30,7 +30,11 @@ public static class MdTestUtil
         Line(sb, "```csharp");
         sb.Append(code);
         // A gold resource has no trailing newline; keep the closing fence on its own line.
-        if (!code.EndsWith("\n")) sb.Append(NewLine);
+        if (!code.EndsWith("\n"))
+        {
+            sb.Append(NewLine);
+        }
+
         Line(sb, "```");
     }
 

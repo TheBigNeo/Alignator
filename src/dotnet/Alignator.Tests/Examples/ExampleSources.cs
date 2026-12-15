@@ -138,7 +138,9 @@ public static class ExampleSources
         var fromParts = fromDir.Replace('\\', '/').Split('/');
         var toParts   = toDir.Replace('\\', '/').Split('/');
         if (!string.Equals(fromParts[0], toParts[0], StringComparison.OrdinalIgnoreCase))
+        {
             return toDir;
+        }
 
         var common = 0;
         while (common < fromParts.Length && common < toParts.Length && string.Equals(fromParts[common], toParts[common], StringComparison.OrdinalIgnoreCase))

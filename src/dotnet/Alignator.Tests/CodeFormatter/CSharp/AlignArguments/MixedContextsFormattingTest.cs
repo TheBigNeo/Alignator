@@ -11,7 +11,8 @@ namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 ///     e.g. the comma alignment of one context together with the context-independent named-argument alignment.
 /// </summary>
 [TestAlignator]
-[Category("Formatting"), Category("CSharp")]
+[Category("Formatting")]
+[Category("CSharp")]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.WRAP_LINES),            false)]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), true)]
 public class MixedContextsFormattingTest : CodeFormatterWithExplicitSettingsTestBase<CSharpLanguage>

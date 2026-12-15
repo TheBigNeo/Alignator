@@ -225,6 +225,7 @@ public static class DocsGenerator
             var name       = markdown.Substring(openStart + TagPrefix.Length, openEnd - openStart - TagPrefix.Length - TagSuffix.Length);
             var closeTag   = CloseTagPrefix + name + TagSuffix;
             var closeStart = markdown.IndexOf(closeTag, openEnd, StringComparison.Ordinal);
+
             if (closeStart < 0)
             {
                 throw new InvalidOperationException($"Missing '{closeTag}' for the '{TagPrefix}{name}{TagSuffix}' tag at offset {openStart}.");
@@ -235,6 +236,7 @@ public static class DocsGenerator
             var contentStart = SkipNewLine(markdown, openEnd);
             // An empty section (tags on adjacent lines) has no newline of its own before the close tag.
             var contentEnd = Math.Max(TrimNewLineBefore(markdown, closeStart), contentStart);
+
             sections.Add(new Section(
                 name,
                 markdown.Substring(openStart,    openEnd - openStart),

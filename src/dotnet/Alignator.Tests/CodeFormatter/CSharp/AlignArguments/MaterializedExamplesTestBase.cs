@@ -38,7 +38,10 @@ public abstract class MaterializedExamplesTestBase : CodeFormatterWithExplicitSe
     {
         try
         {
-            if (Environment.GetEnvironmentVariable("ALIGNATOR_KEEP_EXAMPLES") != "1") Directory.Delete(Path.GetDirectoryName(ExamplesDir)!, recursive: true);
+            if (Environment.GetEnvironmentVariable("ALIGNATOR_KEEP_EXAMPLES") != "1")
+            {
+                Directory.Delete(Path.GetDirectoryName(ExamplesDir)!, recursive: true);
+            }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
