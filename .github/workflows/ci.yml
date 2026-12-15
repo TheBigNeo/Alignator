@@ -38,5 +38,7 @@ jobs:
             ${{ runner.os }}-nuget-
 
       - name: Build and test
-        shell: bash
-        run: ./gradlew testDotNet buildPlugin
+        # gradlew.bat, not ./gradlew: the jvm-wrapper plugin extracts its pinned JDK
+        # via unzip in the sh script, but Git Bash on hosted Windows runners has
+        # no unzip. The .bat extracts via PowerShell ZipFile instead.
+        run: ./gradlew.bat testDotNet buildPlugin

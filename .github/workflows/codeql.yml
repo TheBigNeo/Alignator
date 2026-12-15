@@ -39,8 +39,9 @@ jobs:
           languages: csharp, actions
 
       - name: Build .NET backend
-        shell: bash
-        run: ./gradlew compileDotNet
+        # gradlew.bat: the sh wrapper needs unzip (missing on hosted Windows
+        # runners), the .bat extracts the jvm-wrapper JDK via PowerShell
+        run: ./gradlew.bat compileDotNet
 
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@v4
