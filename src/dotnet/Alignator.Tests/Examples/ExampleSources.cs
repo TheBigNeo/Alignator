@@ -54,20 +54,28 @@ public static class ExampleSources
     }
 
     /// <summary>
-    ///     All example keys: the setting keys plus the showcase keys.
-    /// </summary>
-    public static IEnumerable<string> AllExampleKeys()
-    {
-        return SettingKeys().Concat(ShowcaseKeys());
-    }
-
-    /// <summary>
     ///     The keys in documentation order: the built-in switch first, then the settings keys alphabetically.
     /// </summary>
     public static IEnumerable<string> SettingKeysInDocumentationOrder()
     {
         return new[] { BuiltInSwitchKey }
             .Concat(SettingKeys().Where(key => key != BuiltInSwitchKey));
+    }
+
+    /// <summary>
+    ///     Every (settings key, value) pair - each value of every setting key, default first.
+    ///     The per-value gold resources are <c>&lt;KEY&gt;.&lt;value&gt;.cs.gold</c>; the shared
+    ///     before resource is <c>&lt;KEY&gt;.cs</c>.
+    /// </summary>
+    public static IEnumerable<(string Key, string Value)> SettingKeyValues()
+    {
+        foreach (var key in SettingKeys())
+        {
+            foreach (var value in MdTestUtil.ValuesOf(key))
+            {
+                yield return (key, value);
+            }
+        }
     }
 
     /// <summary>
@@ -121,8 +129,25 @@ public static class ExampleSources
             "</configuration>" + Environment.NewLine);
         foreach (var key in keys)
         {
-            File.WriteAllText(Path.Combine(examplesDir, key + ".cs"),      AlignatorExamples.GetBefore(key));
-            File.WriteAllText(Path.Combine(examplesDir, key + ".cs.gold"), AlignatorExamples.GetAfter(key));
+            if (key.StartsWith("README_SHOWCASE_", StringComparison.Ordinal))
+            {
+                // Showcase pairs are plain KEY.cs / KEY.cs.gold.
+                File.WriteAllText(Path.Combine(examplesDir, key + ".cs"),      AlignatorExamples.GetBefore(key));
+                File.WriteAllText(Path.Combine(examplesDir, key + ".cs.gold"), AlignatorExamples.GetAfter(key));
+            }
+            else
+            {
+                // Setting keys expand to one test-data pair per value: KEY_value.cs (the shared
+                // before) and KEY_value.cs.gold (the per-value after resource KEY.value.cs.gold).
+                var before = AlignatorExamples.GetBefore(key);
+
+                foreach (var value in MdTestUtil.ValuesOf(key))
+                {
+                    var fileBase = key + "_" + value;
+                    File.WriteAllText(Path.Combine(examplesDir, fileBase + ".cs"),      before);
+                    File.WriteAllText(Path.Combine(examplesDir, fileBase + ".cs.gold"), AlignatorExamples.GetAfter(key, value));
+                }
+            }
         }
 
         return examplesDir;

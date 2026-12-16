@@ -25,128 +25,309 @@ public class ExampleFormattingTest : MaterializedExamplesTestBase
     protected override string              TempDirName => "Alignator.Tests.Examples";
 
     [Test]
+    [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), false)]
+    public void TestINT_ALIGN_INVOCATIONS_false()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), true)]
+    public void TestINT_ALIGN_INVOCATIONS_true()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ARGUMENTS_NAMED), false)]
+    public void TestALIGN_ARGUMENTS_NAMED_false()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ARGUMENTS_NAMED), true)]
-    public void TestALIGN_ARGUMENTS_NAMED()
+    public void TestALIGN_ARGUMENTS_NAMED_true()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS), AlignPosition.DoNotChange)]
+    public void TestALIGN_ATTRIBUTE_ARGUMENTS_do_not_change()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS), AlignPosition.SpaceBeforeComma)]
+    public void TestALIGN_ATTRIBUTE_ARGUMENTS_space_before_comma()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS), AlignPosition.SpaceAfterComma)]
-    public void TestALIGN_ATTRIBUTE_ARGUMENTS()
+    public void TestALIGN_ATTRIBUTE_ARGUMENTS_space_after_comma()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN), false)]
+    public void TestALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN_false()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN), true)]
-    public void TestALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN()
+    public void TestALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN_true()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS_FIRST), FirstArgumentPosition.DoNotChange)]
+    public void TestALIGN_ATTRIBUTE_ARGUMENTS_FIRST_do_not_change()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceBeforeParenthese)]
-    public void TestALIGN_ATTRIBUTE_ARGUMENTS_FIRST()
+    public void TestALIGN_ATTRIBUTE_ARGUMENTS_FIRST_space_before_parenthese()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceAfterParenthese)]
+    public void TestALIGN_ATTRIBUTE_ARGUMENTS_FIRST_space_after_parenthese()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES), false)]
+    public void TestALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES_false()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES), true)]
-    public void TestALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES()
+    public void TestALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES_true()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_COLLECTION_INITIALIZER_KEY_VALUES), AlignPosition.DoNotChange)]
+    public void TestALIGN_COLLECTION_INITIALIZER_KEY_VALUES_do_not_change()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_COLLECTION_INITIALIZER_KEY_VALUES), AlignPosition.SpaceBeforeComma)]
+    public void TestALIGN_COLLECTION_INITIALIZER_KEY_VALUES_space_before_comma()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_COLLECTION_INITIALIZER_KEY_VALUES), AlignPosition.SpaceAfterComma)]
-    public void TestALIGN_COLLECTION_INITIALIZER_KEY_VALUES()
+    public void TestALIGN_COLLECTION_INITIALIZER_KEY_VALUES_space_after_comma()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_CONSTRUCTOR_ARGUMENTS), AlignPosition.DoNotChange)]
+    public void TestALIGN_CONSTRUCTOR_ARGUMENTS_do_not_change()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_CONSTRUCTOR_ARGUMENTS), AlignPosition.SpaceBeforeComma)]
+    public void TestALIGN_CONSTRUCTOR_ARGUMENTS_space_before_comma()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_CONSTRUCTOR_ARGUMENTS), AlignPosition.SpaceAfterComma)]
-    public void TestALIGN_CONSTRUCTOR_ARGUMENTS()
+    public void TestALIGN_CONSTRUCTOR_ARGUMENTS_space_after_comma()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST), FirstArgumentPosition.DoNotChange)]
+    public void TestALIGN_CONSTRUCTOR_ARGUMENTS_FIRST_do_not_change()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceBeforeParenthese)]
-    public void TestALIGN_CONSTRUCTOR_ARGUMENTS_FIRST()
+    public void TestALIGN_CONSTRUCTOR_ARGUMENTS_FIRST_space_before_parenthese()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceAfterParenthese)]
+    public void TestALIGN_CONSTRUCTOR_ARGUMENTS_FIRST_space_after_parenthese()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS), AlignPosition.DoNotChange)]
+    public void TestALIGN_FUNCTION_ARGUMENTS_do_not_change()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS), AlignPosition.SpaceBeforeComma)]
+    public void TestALIGN_FUNCTION_ARGUMENTS_space_before_comma()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS), AlignPosition.SpaceAfterComma)]
-    public void TestALIGN_FUNCTION_ARGUMENTS()
+    public void TestALIGN_FUNCTION_ARGUMENTS_space_after_comma()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN), false)]
+    public void TestALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN_false()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN), true)]
-    public void TestALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN()
+    public void TestALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN_true()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_FIRST), FirstArgumentPosition.DoNotChange)]
+    public void TestALIGN_FUNCTION_ARGUMENTS_FIRST_do_not_change()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceBeforeParenthese)]
-    public void TestALIGN_FUNCTION_ARGUMENTS_FIRST()
+    public void TestALIGN_FUNCTION_ARGUMENTS_FIRST_space_before_parenthese()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceAfterParenthese)]
+    public void TestALIGN_FUNCTION_ARGUMENTS_FIRST_space_after_parenthese()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS), false)]
+    public void TestALIGN_OBJECT_INITIALIZER_ASSIGNMENTS_false()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS), true)]
-    public void TestALIGN_OBJECT_INITIALIZER_ASSIGNMENTS()
+    public void TestALIGN_OBJECT_INITIALIZER_ASSIGNMENTS_true()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES), false)]
+    public void TestALIGN_OBJECT_INITIALIZER_CLOSING_BRACES_false()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES), true)]
-    public void TestALIGN_OBJECT_INITIALIZER_CLOSING_BRACES()
+    public void TestALIGN_OBJECT_INITIALIZER_CLOSING_BRACES_true()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_OPENING_BRACES), OpeningBracePosition.DoNotChange)]
+    public void TestALIGN_OBJECT_INITIALIZER_OPENING_BRACES_do_not_change()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_OPENING_BRACES), OpeningBracePosition.SpaceBeforeBrace)]
-    public void TestALIGN_OBJECT_INITIALIZER_OPENING_BRACES()
+    public void TestALIGN_OBJECT_INITIALIZER_OPENING_BRACES_space_before_brace()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_OPENING_BRACES), OpeningBracePosition.SpaceAfterBrace)]
+    public void TestALIGN_OBJECT_INITIALIZER_OPENING_BRACES_space_after_brace()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED), false)]
+    public void TestALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED_false()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED), true)]
-    public void TestALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED()
+    public void TestALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED_true()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_PROPERTIES_WITH_ATTRIBUTES), false)]
+    public void TestALIGN_PROPERTIES_WITH_ATTRIBUTES_false()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_PROPERTIES_WITH_ATTRIBUTES), true)]
-    public void TestALIGN_PROPERTIES_WITH_ATTRIBUTES()
+    public void TestALIGN_PROPERTIES_WITH_ATTRIBUTES_true()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_WITH_EXPRESSION_ASSIGNMENTS), false)]
+    public void TestALIGN_WITH_EXPRESSION_ASSIGNMENTS_false()
     {
         DoNamedTest2();
     }
 
     [Test]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_WITH_EXPRESSION_ASSIGNMENTS), true)]
-    public void TestALIGN_WITH_EXPRESSION_ASSIGNMENTS()
-    {
-        DoNamedTest2();
-    }
-
-    // The built-in switch alone changes nothing - the example pair documents that
-    // no Alignator alignment takes effect without any Alignator setting enabled.
-    [Test]
-    public void TestINT_ALIGN_INVOCATIONS()
+    public void TestALIGN_WITH_EXPRESSION_ASSIGNMENTS_true()
     {
         DoNamedTest2();
     }

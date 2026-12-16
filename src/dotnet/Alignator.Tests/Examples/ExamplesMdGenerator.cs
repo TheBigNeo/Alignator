@@ -21,51 +21,91 @@ namespace TBN.Alignator.Tests.Examples;
 /// </summary>
 public static class ExamplesMdGenerator
 {
-    // The @formatter directive lines shown per README showcase scenario below.
-    // Only the built-in int_align_invocations switch is a real @formatter tag;
-    // the csharp_alignator_* keys are set via settings/.editorconfig.
-    // The matching restore lines are derived in CloseDirectives().
-    private static readonly Dictionary<string, string[]> ShowcaseDirectives = new()
+    // The settings each README showcase scenario demonstrates, as (key, value) pairs.
+    // The @formatter lines are rendered from the real .editorconfig keys and values
+    // (see DirectiveLine), so they can never drift from AlignatorSettingsKey.
+    private static readonly Dictionary<string, (string Key, object Value)[]> ShowcaseScenarioSettings = new()
     {
-        ["README_SHOWCASE_DEFAULT"]                  = new[] { "// @formatter:int_align_invocations true" },
-        ["README_SHOWCASE_SPACE_BEFORE_COMMA"]       = new[] { "// @formatter:csharp_alignator_align_function_arguments space_before_comma" },
-        ["README_SHOWCASE_FIRST_SPACE_BEFORE_PAREN"] = new[] { "// @formatter:csharp_alignator_align_function_arguments_first space_before_parenthese" },
-        ["README_SHOWCASE_FIRST_SPACE_AFTER_PAREN"]  = new[] { "// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese" },
-        ["README_SHOWCASE_COMBINED"] = new[]
+        ["README_SHOWCASE_DEFAULT"]                  = new[] { (ExampleSources.BuiltInSwitchKey, (object)true) },
+        ["README_SHOWCASE_SPACE_BEFORE_COMMA"]       = new[] { ("ALIGN_FUNCTION_ARGUMENTS", (object)AlignPosition.SpaceBeforeComma) },
+        ["README_SHOWCASE_FIRST_SPACE_BEFORE_PAREN"] = new[] { ("ALIGN_FUNCTION_ARGUMENTS_FIRST", (object)FirstArgumentPosition.SpaceBeforeParenthese) },
+        ["README_SHOWCASE_FIRST_SPACE_AFTER_PAREN"]  = new[] { ("ALIGN_FUNCTION_ARGUMENTS_FIRST", (object)FirstArgumentPosition.SpaceAfterParenthese) },
+        ["README_SHOWCASE_COMBINED"]                 = new[]
         {
-            "// @formatter:csharp_alignator_align_function_arguments space_before_comma",
-            "// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese",
+            ("ALIGN_FUNCTION_ARGUMENTS", (object)AlignPosition.SpaceBeforeComma),
+            ("ALIGN_FUNCTION_ARGUMENTS_FIRST", (object)FirstArgumentPosition.SpaceAfterParenthese),
         },
+    };
+
+    private static string DirectiveLine(string key, object value)
+    {
+        return "// @formatter:" + EditorConfigKeyOf(key) + " " + ValueText(value);
+    }
+
+    // Logical groups of the settings in documentation order - every settings key appears exactly once.
+    private static readonly (string Heading, string[] Keys)[] Groups =
+    {
+        ("Call-site argument lists", new[]
+        {
+            "ALIGN_ARGUMENTS_NAMED",
+            "ALIGN_ATTRIBUTE_ARGUMENTS", "ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN", "ALIGN_ATTRIBUTE_ARGUMENTS_FIRST",
+            "ALIGN_CONSTRUCTOR_ARGUMENTS", "ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST",
+            "ALIGN_FUNCTION_ARGUMENTS", "ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN", "ALIGN_FUNCTION_ARGUMENTS_FIRST",
+        }),
+        ("Collection and object initializers", new[]
+        {
+            "ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES", "ALIGN_COLLECTION_INITIALIZER_KEY_VALUES",
+            "ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS", "ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES",
+            "ALIGN_OBJECT_INITIALIZER_OPENING_BRACES", "ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED",
+        }),
+        ("Member declarations", new[]
+        {
+            "ALIGN_PROPERTIES_WITH_ATTRIBUTES",
+            "ALIGN_WITH_EXPRESSION_ASSIGNMENTS",
+        }),
     };
 
     public static string Generate()
     {
+        var grouped = Groups.SelectMany(group => group.Keys).ToList();
+        var missing = ExampleSources.SettingKeys()
+            .Where(key => key != ExampleSources.BuiltInSwitchKey && !grouped.Contains(key))
+            .ToList();
+
+        if (missing.Count > 0 || grouped.Distinct().Count() != grouped.Count)
+        {
+            throw new InvalidOperationException(
+                $"Groups must list every settings key exactly once - missing/duplicated: {string.Join(", ", missing)}");
+        }
+
         var sb = new StringBuilder();
 
         Line(sb, "# Alignator Examples");
         Line(sb, "");
-        Line(sb, "One before/after code example per Alignator setting, taken from the embedded resources");
-        Line(sb, "`TBN.Alignator.Examples.<KEY>.cs` (before) and `TBN.Alignator.Examples.<KEY>.cs.gold` (after)");
-        Line(sb, "in the Alignator assembly - the single source of truth shared by the settings page,");
-        Line(sb, "the tests and this document.");
+        Line(sb, "One before/after code example per Alignator setting, grouped by where the setting applies.");
         Line(sb, "");
-        Line(sb, "This file is generated - do not edit it by hand. To regenerate it from the embedded");
-        Line(sb, "resources, run the tests with the environment variable `ALIGNATOR_REGENERATE_EXAMPLES_MD=1`:");
-        Line(sb, "");
-        Line(sb, "    dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter \"FullyQualifiedName~ExamplesMdTest\"");
+        Line(sb, "<!--");
+        Line(sb, "  Generated file - do not edit by hand. The examples are the embedded resources");
+        Line(sb, "  TBN.Alignator.Examples.<KEY>.cs (before) / <KEY>.cs.gold (after) of the Alignator assembly -");
+        Line(sb, "  the single source of truth shared by the settings page, the tests and this document.");
+        Line(sb, "  Regenerate with ALIGNATOR_REGENERATE_EXAMPLES_MD=1:");
+        Line(sb, "  dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter \"FullyQualifiedName~ExamplesMdTest\"");
+        Line(sb, "-->");
         Line(sb, "");
 
-        var first = true;
+        // The built-in switch stands alone at the top - every Alignator alignment requires it.
+        Section(sb, "##", ExampleSources.BuiltInSwitchKey);
 
-        foreach (var key in ExampleSources.SettingKeysInDocumentationOrder())
+        foreach (var (heading, keys) in Groups)
         {
-            if (!first)
+            Line(sb, "");
+            Line(sb, "## " + heading);
+
+            foreach (var key in keys)
             {
                 Line(sb, "");
+                Section(sb, "###", key);
             }
-
-            first = false;
-            Section(sb, key);
         }
 
         Line(sb, "");
@@ -74,18 +114,19 @@ public static class ExamplesMdGenerator
         return sb.ToString();
     }
 
-    // The restore lines of a scenario: each open directive reversed and with ' restore' appended.
+    // The restore lines of a scenario: each open directive reversed, value replaced by 'restore'.
     // The DEFAULT scenario restores nothing itself - the single int_align_invocations restore
     // is rendered once after the last block.
     private static IEnumerable<string> CloseDirectives(string key)
     {
-        if (key == "README_SHOWCASE_DEFAULT")
-        {
-            return Array.Empty<string>();
-        }
+        if (key == "README_SHOWCASE_DEFAULT") return Array.Empty<string>();
 
-        // A "// @formatter:<key> <value>" line restores as "// @formatter:<key> restore".
-        return Enumerable.Reverse(ShowcaseDirectives[key]).Select(open => open.Substring(0, open.LastIndexOf(' ')) + " restore");
+        return OpenDirectives(key).Reverse().Select(open => open.Substring(0, open.LastIndexOf(' ')) + " restore");
+    }
+
+    private static IEnumerable<string> OpenDirectives(string key)
+    {
+        return ShowcaseScenarioSettings[key].Select(setting => DirectiveLine(setting.Key, setting.Value));
     }
 
     /// <summary>
@@ -121,7 +162,7 @@ public static class ExamplesMdGenerator
             // Label comment first, then the scenario's directive lines, then the code.
             Line(sb, bodyLines[0]);
 
-            foreach (var open in ShowcaseDirectives[key])
+            foreach (var open in OpenDirectives(key))
             {
                 Line(sb, open);
             }
@@ -143,22 +184,6 @@ public static class ExamplesMdGenerator
     }
 
     /// <summary>
-    ///     The .editorconfig key of an example key: the <see cref="EditorConfigEntryAliasAttribute"/>
-    ///     alias of the matching <see cref="AlignatorSettingsKey"/> field, or the built-in
-    ///     <c>int_align_invocations</c> switch for <see cref="ExampleSources.BuiltInSwitchKey"/>.
-    /// </summary>
-    public static string EditorConfigAlias(string key)
-    {
-        if (key == ExampleSources.BuiltInSwitchKey)
-        {
-            return "int_align_invocations";
-        }
-
-        return Field(key).GetCustomAttribute<EditorConfigEntryAliasAttribute>()?.Alias
-               ?? throw new InvalidOperationException($"Field '{key}' has no EditorConfigEntryAlias attribute.");
-    }
-
-    /// <summary>
     ///     The settings-UI text of an example key: the <see cref="SettingsEntryAttribute"/>
     ///     description of the matching <see cref="AlignatorSettingsKey"/> field, or a fixed
     ///     text for the built-in switch.
@@ -174,15 +199,28 @@ public static class ExamplesMdGenerator
                ?? throw new InvalidOperationException($"Field '{key}' has no SettingsEntry attribute.");
     }
 
-    private static void Section(StringBuilder sb, string key)
+    private static void Section(StringBuilder sb, string headingLevel, string key)
     {
-        Line(sb, "## " + key);
+        var defaultValue = DefaultValueOf(key);
+        var values       = ValuesOf(key);
+
+        Line(sb, headingLevel + " " + key);
         Line(sb, "");
-        Line(sb, "- .editorconfig key: `" + EditorConfigAlias(key) + "`");
-        Line(sb, "- Settings UI text: " + SettingsUiText(key));
+        Line(sb, "| | |");
+        Line(sb, "|---|---|");
+        Line(sb, "| Key | `" + key + "` |");
+        Line(sb, "| .editorconfig | `" + EditorConfigKeyOf(key) + " = " + defaultValue + "` |");
+        Line(sb, "| Settings UI | " + SettingsUiText(key) + " |");
+        Line(sb, "| Values | " + string.Join(" · ", values.Select(value => "`" + value + "`" + (value == defaultValue ? " (default)" : ""))) + " |");
         Line(sb, "");
-        CodeBlock(sb, "### Before", AlignatorExamples.GetBefore(key));
-        Line(sb, "");
-        CodeBlock(sb, "### After", AlignatorExamples.GetAfter(key));
+
+        // First the default value (the "before" look), then one after block per non-default value.
+        CodeBlock(sb, "**Before** (`" + defaultValue + "`, default)", AlignatorExamples.GetAfter(key, defaultValue));
+
+        foreach (var value in values.Where(value => value != defaultValue))
+        {
+            Line(sb, "");
+            CodeBlock(sb, "**After** (`" + value + "`)", AlignatorExamples.GetAfter(key, value));
+        }
     }
 }

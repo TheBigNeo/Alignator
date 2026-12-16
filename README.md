@@ -203,19 +203,19 @@ static void CallFunctions()
 }
 ```
 
-**After**
+**After** (`space_before_comma`)
 
 ```csharp
 static void CallFunctions()
 {
-  Caller.FeedDinosaurs("T-Rex",      "Raptor",        "Moros",         "Triceratops");
-  Caller.FeedDinosaurs("Ankylo",     "Tyrannosaurus", "Indominus rex", "Brachio");
-  Caller.TrackPack("Gallimimus",     "Indor",         "Carno",         "Spino");
-  Caller.FeedDinosaurs("Veloci",     "Baryo",         "Moso",          "Dilophosaurus");
-  Caller.CountHerdInPaddock("T-Rex", "Raptor",        "Moros",         "Triceratops");
-  Caller.FeedDinosaurs("Ankylo",     "Tyrannosaurus", "Indominus rex", "Brachio");
-  Caller.Scan("Gallimimus",          "Indor",         "Carno",         "Spino");
-  Caller.FeedDinosaurs("Veloci",     "Baryo",         "Moso",          "Dilophosaurus");
+  Caller.FeedDinosaurs("T-Rex"     , "Raptor"       , "Moros"        , "Triceratops");
+  Caller.FeedDinosaurs("Ankylo"    , "Tyrannosaurus", "Indominus rex", "Brachio");
+  Caller.TrackPack("Gallimimus"    , "Indor"        , "Carno"        , "Spino");
+  Caller.FeedDinosaurs("Veloci"    , "Baryo"        , "Moso"         , "Dilophosaurus");
+  Caller.CountHerdInPaddock("T-Rex", "Raptor"       , "Moros"        , "Triceratops");
+  Caller.FeedDinosaurs("Ankylo"    , "Tyrannosaurus", "Indominus rex", "Brachio");
+  Caller.Scan("Gallimimus"         , "Indor"        , "Carno"        , "Spino");
+  Caller.FeedDinosaurs("Veloci"    , "Baryo"        , "Moso"         , "Dilophosaurus");
 }
 ```
 
@@ -234,12 +234,12 @@ static void CallFunctions()
 public void MyTest(string name, string nickname) { }
 ```
 
-**After**
+**After** (`space_before_comma`)
 
 ```csharp
-[TestCase("Tyrannosaurus",      "Rex")]
-[TestCase("Velociraptor",       "Raptor")]
-[TestCase("Moros",              "Moros")]
+[TestCase("Tyrannosaurus"     , "Rex")]
+[TestCase("Velociraptor"      , "Raptor")]
+[TestCase("Moros"             , "Moros")]
 [TestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
 public void MyTest(string name, string nickname)
@@ -268,19 +268,19 @@ static void DinoFacts()
 }
 ```
 
-**After**
+**After** (`space_before_comma`)
 
 ```csharp
 static void DinoFacts()
 {
   Dictionary<string, string> indominusRexFacts = new()
   {
-    { "Name",      "Indominus Rex" },
-    { "Diet",      "Carnivore" },
-    { "Period",    "Cretaceous" },
-    { "Weight",    "8,000 kg" },
+    { "Name"     , "Indominus Rex" },
+    { "Diet"     , "Carnivore" },
+    { "Period"   , "Cretaceous" },
+    { "Weight"   , "8,000 kg" },
     { "Enclosure", "Paddock 11" },
-    { "Genome",    "T-Rex, Velociraptor, Cuttlefish, Tree Frog" },
+    { "Genome"   , "T-Rex, Velociraptor, Cuttlefish, Tree Frog" },
   };
 }
 ```

@@ -32,8 +32,6 @@ public static class DocsGenerator
 
     public const string ReadmeShowcaseTag = "readme-showcase";
 
-    // The full .editorconfig key prefix comes from [EditorConfigKey("csharp")] on AlignatorSettingsKey.
-    private const string EditorConfigKeyPrefix = "csharp_";
 
     // The example keys rendered into an 'examples' section (README.md):
     // function arguments, attributes and a collection initializer cover most settings.
@@ -55,18 +53,23 @@ public static class DocsGenerator
     /// <summary>
     ///     The generated content of a tagged section - without the surrounding tags and without a trailing newline.
     /// </summary>
+    private static readonly Dictionary<string, Func<string>> Renderers = new()
+    {
+        [SettingsTableTag]     = RenderSettingsTable,
+        [EditorConfigBlockTag] = RenderEditorConfigBlock,
+        [ExamplesTag]          = RenderExamples,
+        [ReadmeShowcaseTag]    = RenderReadmeShowcase,
+    };
+
     public static string RenderSection(string tag)
     {
-        switch (tag)
+        if (!Renderers.TryGetValue(tag, out var render))
         {
-            case SettingsTableTag: return RenderSettingsTable();
-            case EditorConfigBlockTag: return RenderEditorConfigBlock();
-            case ExamplesTag: return RenderExamples();
-            case ReadmeShowcaseTag: return RenderReadmeShowcase();
-            default:
-                throw new InvalidOperationException(
-                    $"Unknown alignator tag '{tag}' - supported tags: {string.Join(", ", SupportedTags())}.");
+            throw new InvalidOperationException(
+                $"Unknown alignator tag '{tag}' - supported tags: {string.Join(", ", SupportedTags())}.");
         }
+
+        return render();
     }
 
     /// <summary>
@@ -84,7 +87,7 @@ public static class DocsGenerator
             rows.Add(new[]
             {
                 "`" + key + "`",
-                "`" + FullEditorConfigKey(key) + "`",
+                "`" + EditorConfigKeyOf(key) + "`",
                 "`" + (isBuiltIn ? "bool" : TypeName(field!)) + "`",
                 "`" + DefaultValueText(key) + "`",
                 ExamplesMdGenerator.SettingsUiText(key),
@@ -103,11 +106,11 @@ public static class DocsGenerator
         Line(sb, "```ini");
         Line(sb, "[*.cs]");
         Line(sb, "# Built-in switch: required for every Alignator alignment");
-        Line(sb, FullEditorConfigKey(ExampleSources.BuiltInSwitchKey) + " = " + EditorConfigValueText(ExampleSources.BuiltInSwitchKey));
+        Line(sb, EditorConfigKeyOf(ExampleSources.BuiltInSwitchKey) + " = " + ValueText(DefaultValue(ExampleSources.BuiltInSwitchKey)));
         Line(sb, "");
         foreach (var key in ExampleSources.SettingKeys().Where(key => key != ExampleSources.BuiltInSwitchKey))
         {
-            Line(sb, FullEditorConfigKey(key) + " = " + EditorConfigValueText(key));
+            Line(sb, EditorConfigKeyOf(key) + " = " + ValueText(DefaultValue(key)));
         }
 
         Line(sb, "```");
@@ -132,11 +135,11 @@ public static class DocsGenerator
             first = false;
             Line(sb, "### " + ExamplesMdGenerator.SettingsUiText(key));
             Line(sb, "");
-            Line(sb, "> `" + FullEditorConfigKey(key) + "` (`" + key + "`)");
+            Line(sb, "> `" + EditorConfigKeyOf(key) + "` (`" + key + "`)");
             Line(sb, "");
             CodeBlock(sb, "**Before**", AlignatorExamples.GetBefore(key));
             Line(sb, "");
-            CodeBlock(sb, "**After**", AlignatorExamples.GetAfter(key));
+            CodeBlock(sb, "**After** (`" + DemonstratedValueOf(key) + "`)", AlignatorExamples.GetAfter(key, DemonstratedValueOf(key)));
         }
 
         return sb.ToString();
@@ -222,7 +225,8 @@ public static class DocsGenerator
             }
 
             openEnd += TagSuffix.Length;
-            var name       = markdown.Substring(openStart + TagPrefix.Length, openEnd - openStart - TagPrefix.Length - TagSuffix.Length);
+            var nameStart  = openStart + TagPrefix.Length;
+            var name       = markdown.Substring(nameStart, openEnd - nameStart - TagSuffix.Length);
             var closeTag   = CloseTagPrefix + name + TagSuffix;
             var closeStart = markdown.IndexOf(closeTag, openEnd, StringComparison.Ordinal);
 
@@ -269,16 +273,6 @@ public static class DocsGenerator
         return sb.ToString();
     }
 
-    private static string FullEditorConfigKey(string key)
-    {
-        if (key == ExampleSources.BuiltInSwitchKey)
-        {
-            return "int_align_invocations";
-        }
-
-        return EditorConfigKeyPrefix + ExamplesMdGenerator.EditorConfigAlias(key);
-    }
-
     // The C# keyword for the field type where one exists (bool, not Boolean).
     private static string TypeName(FieldInfo field)
     {
@@ -305,33 +299,6 @@ public static class DocsGenerator
             Enum e => e.ToString(),
             var v => v.ToString() ?? "",
         };
-    }
-
-    // The .editorconfig-style value: true/false for bool settings, snake_case for enums.
-    private static string EditorConfigValueText(string key)
-    {
-        return DefaultValue(key) switch
-        {
-            bool b => b ? "true" : "false",
-            Enum e => ToSnakeCase(e.ToString()),
-            var v => v.ToString() ?? "",
-        };
-    }
-
-    private static string ToSnakeCase(string name)
-    {
-        var sb = new StringBuilder();
-        foreach (var ch in name)
-        {
-            if (char.IsUpper(ch) && sb.Length > 0)
-            {
-                sb.Append('_');
-            }
-
-            sb.Append(char.ToLowerInvariant(ch));
-        }
-
-        return sb.ToString();
     }
 
     private static string RenderTable(string[] header, List<string[]> rows)

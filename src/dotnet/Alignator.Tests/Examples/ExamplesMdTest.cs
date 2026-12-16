@@ -48,14 +48,15 @@ public class ExamplesMdTest
 
         foreach (var key in ExampleSources.SettingKeysInDocumentationOrder())
         {
-            Assert.That(markdown, Does.Contain("## " + key),
+            var heading = key == ExampleSources.BuiltInSwitchKey ? "## " : "### ";
+            Assert.That(markdown, Does.Contain(heading + key),
                 $"Examples.md has no section for '{key}'");
 
-            Assert.That(markdown, Does.Contain(AlignatorExamples.GetBefore(key)),
-                $"Examples.md does not contain the 'before' example of '{key}'");
-
-            Assert.That(markdown, Does.Contain(AlignatorExamples.GetAfter(key)),
-                $"Examples.md does not contain the 'after' example of '{key}'");
+            foreach (var value in MdTestUtil.ValuesOf(key))
+            {
+                Assert.That(markdown, Does.Contain(AlignatorExamples.GetAfter(key, value)),
+                    $"Examples.md does not contain the '{value}' example of '{key}'");
+            }
         }
     }
 

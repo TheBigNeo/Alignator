@@ -1,5 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using JetBrains.Application.Settings;
+using JetBrains.ReSharper.Psi.EditorConfig;
 using System.Reflection;
 using System.Text;
 using NUnit.Framework;
@@ -62,5 +68,86 @@ public static class MdTestUtil
     public static void WriteTextNoBom(string path, string text)
     {
         File.WriteAllText(path, text, Utf8NoBom);
+    }
+
+    /// <summary>The .editorconfig alias of a settings key, from its [EditorConfigEntryAlias] attribute.</summary>
+    public static string EditorConfigAlias(string key)
+    {
+        return Field(key).GetCustomAttribute<EditorConfigEntryAliasAttribute>()?.Alias
+               ?? throw new InvalidOperationException($"Field '{key}' has no EditorConfigEntryAlias attribute.");
+    }
+
+    /// <summary>
+    ///     The full .editorconfig key (prefix from [EditorConfigKey] on <see cref="AlignatorSettingsKey"/>,
+    ///     e.g. <c>csharp_alignator_align_function_arguments</c>); the built-in switch keeps its platform key.
+    /// </summary>
+    public static string EditorConfigKeyOf(string key)
+    {
+        if (key == ExampleSources.BuiltInSwitchKey) return "int_align_invocations";
+
+        var prefix = typeof(AlignatorSettingsKey).GetCustomAttributesData()
+                         .FirstOrDefault(data => data.AttributeType.Name == "EditorConfigKeyAttribute")
+                         ?.ConstructorArguments.FirstOrDefault().Value as string
+                     ?? throw new InvalidOperationException($"{nameof(AlignatorSettingsKey)} has no EditorConfigKey attribute.");
+
+        return prefix + "_" + EditorConfigAlias(key);
+    }
+
+    /// <summary>The .editorconfig value text of a settings value: true/false for bool, snake_case for enums.</summary>
+    public static string ValueText(object value)
+    {
+        return value switch
+        {
+            bool b => b ? "true" : "false",
+            Enum e => ToSnakeCase(e.ToString()),
+            _      => value.ToString() ?? "",
+        };
+    }
+
+    /// <summary>The .editorconfig value text of a key's default, from its [SettingsEntry] default.</summary>
+    public static string DefaultValueOf(string key)
+    {
+        if (key == ExampleSources.BuiltInSwitchKey) return "false";
+
+        var defaultValue = Field(key).GetCustomAttribute<SettingsEntryAttribute>()?.DefaultValue
+                           ?? throw new InvalidOperationException($"Field '{key}' has no SettingsEntry attribute.");
+
+        return ValueText(defaultValue);
+    }
+
+    /// <summary>All valid values of a key as .editorconfig value texts, default first, declaration order after.</summary>
+    public static IReadOnlyList<string> ValuesOf(string key)
+    {
+        var fieldType = key == ExampleSources.BuiltInSwitchKey ? typeof(bool) : Field(key).FieldType;
+
+        var values = fieldType == typeof(bool)
+            ? new[] { "false", "true" }
+            : fieldType.IsEnum
+                ? Enum.GetValues(fieldType).Cast<object>().Select(ValueText).ToArray()
+                : throw new InvalidOperationException($"Field '{key}' is neither bool nor enum.");
+
+        var defaultValue = DefaultValueOf(key);
+        return values.OrderBy(value => value == defaultValue ? 0 : 1).ToArray();
+    }
+
+    /// <summary>The first non-default value of a key - the one the README example shows.</summary>
+    public static string DemonstratedValueOf(string key)
+    {
+        var defaultValue = DefaultValueOf(key);
+        return ValuesOf(key).First(value => value != defaultValue);
+    }
+
+    public static string ToSnakeCase(string name)
+    {
+        var sb = new StringBuilder();
+
+        foreach (var ch in name)
+        {
+            if (char.IsUpper(ch) && sb.Length > 0) sb.Append('_');
+
+            sb.Append(char.ToLowerInvariant(ch));
+        }
+
+        return sb.ToString();
     }
 }
