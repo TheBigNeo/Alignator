@@ -80,7 +80,7 @@ parts line up in columns, improving readability of dense code.
 | Namespace           | `TBN.Alignator`                         |
 | Target Framework    | .NET Framework 4.7.2 (`net472`)         |
 | ReSharper/Rider SDK | 2025.3.0.1                              |
-| Rider Platform      | 2025.3                                  |
+| Rider Platform      | 2026.3                                  |
 
 ## Implementation Details
 
@@ -264,10 +264,13 @@ csharp_alignator_align_with_expression_assignments = true
 ### Build Commands
 
 ```bash
-# Full build (compiles .NET, packages plugin zip + NuGet)
+# Full build (compiles .NET, runs tests, packages plugin zip + NuGet into output/)
+./gradlew testDotNet buildPlugin
+
+# Gradle assemble/check only (no .NET compile, no packaging)
 ./gradlew build
 
-# Build plugin zip only
+# Plugin zip + NuGet package into output/
 ./gradlew buildPlugin
 
 # Compile .NET only

@@ -4,7 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Draft PRs start no job (see the `if` on the job below); once ready, ready_for_review
+    # and every later synchronize run the workflow again.
+    types: [opened, reopened, synchronize, ready_for_review]
     branches: [main]
+  workflow_dispatch:
   schedule:
     # Weekly, Mondays 06:17 UTC
     - cron: "17 6 * * 1"
@@ -21,6 +25,8 @@ permissions:
 jobs:
   analyze:
     name: Analyze (CodeQL)
+    # A draft pull request starts no job (a skipped job costs nothing).
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: windows-latest
     steps:
       - name: Checkout
