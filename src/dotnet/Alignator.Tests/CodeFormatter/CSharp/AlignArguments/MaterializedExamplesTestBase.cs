@@ -21,7 +21,7 @@ namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 /// </summary>
 public abstract class MaterializedExamplesTestBase : CodeFormatterWithExplicitSettingsTestBase<CSharpLanguage>
 {
-    private string? myExamplesDir;
+    private string myExamplesDir;
 
     /// <summary>The example keys this fixture formats (one test method per key).</summary>
     protected abstract IEnumerable<string> ExampleKeys { get; }
