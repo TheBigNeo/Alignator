@@ -99,11 +99,12 @@ The `csharp_alignator_align_collection_initializer_key_values` setting uses `Ali
 ## Build and test
 
 ```bash
-./gradlew build          # compile + zip + nupkg → output/ (formatter tests run via testDotNet, also as part of publishPlugin)
-./gradlew buildPlugin    # zip only
-./gradlew compileDotNet  # .NET only
-./gradlew testDotNet     # formatter tests --warning-mode all
-./gradlew runIde         # Rider sandbox with the plugin
+./gradlew testDotNet buildPlugin  # .NET compile + formatter tests, zip + nupkg → output/
+./gradlew build                   # Gradle assemble/check only (no .NET compile, no packaging)
+./gradlew buildPlugin             # zip + nupkg → output/
+./gradlew compileDotNet           # .NET only
+./gradlew testDotNet              # formatter tests
+./gradlew runIde                  # Rider sandbox with the plugin
 dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj
 ```
 

@@ -4,8 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Draft PRs start no job (see the `if` on the job below); once ready, ready_for_review
+    # and every later synchronize run the workflow again.
+    types: [opened, reopened, synchronize, ready_for_review]
     branches: [main]
-
+  workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -18,6 +21,8 @@ jobs:
   build-and-test:
     # net472 + MSBuild (vswhere) + ReSharper SDK tests require Windows.
     # No secrets needed: fork PRs run without access to repo secrets anyway.
+    # A draft pull request starts no job (a skipped job costs nothing).
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: windows-latest
     steps:
       - name: Checkout
