@@ -126,8 +126,11 @@ public static class MdTestUtil
                 ? Enum.GetValues(fieldType).Cast<object>().Select(ValueText).ToArray()
                 : throw new InvalidOperationException($"Field '{key}' is neither bool nor enum.");
 
+        // Order: default first, then the space_after_* variants, then the rest in declaration order.
         var defaultValue = DefaultValueOf(key);
-        return values.OrderBy(value => value == defaultValue ? 0 : 1).ToArray();
+        return values
+            .OrderBy(value => value == defaultValue ? 0 : value.StartsWith("space_after", StringComparison.Ordinal) ? 1 : 2)
+            .ToArray();
     }
 
     /// <summary>The first non-default value of a key - the one the README example shows.</summary>

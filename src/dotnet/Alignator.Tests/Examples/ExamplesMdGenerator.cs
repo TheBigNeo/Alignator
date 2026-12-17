@@ -206,12 +206,11 @@ public static class ExamplesMdGenerator
 
         Line(sb, headingLevel + " " + key);
         Line(sb, "");
-        Line(sb, "| | |");
-        Line(sb, "|---|---|");
         Line(sb, "| Key | `" + key + "` |");
-        Line(sb, "| .editorconfig | `" + EditorConfigKeyOf(key) + " = " + defaultValue + "` |");
+        Line(sb, "|---|---|");
+        Line(sb, "| EditorConfig | `" + EditorConfigKeyOf(key) + "` |");
         Line(sb, "| Settings UI | " + SettingsUiText(key) + " |");
-        Line(sb, "| Values | " + string.Join(" · ", values.Select(value => "`" + value + "`" + (value == defaultValue ? " (default)" : ""))) + " |");
+        Line(sb, "| Values | " + string.Join(" · ", values.Select(value => "`" + value + "`")) + " |");
         Line(sb, "");
 
         // First the default value (the "before" look), then one after block per non-default value.
