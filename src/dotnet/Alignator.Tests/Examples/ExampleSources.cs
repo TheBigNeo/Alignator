@@ -54,12 +54,20 @@ public static class ExampleSources
     }
 
     /// <summary>
+    ///     The Alignator settings keys only - every public field of <see cref="AlignatorSettingsKey"/>
+    ///     (alphabetical), without the built-in switch.
+    /// </summary>
+    public static IEnumerable<string> AlignatorSettingKeys()
+    {
+        return SettingKeys().Where(key => key != BuiltInSwitchKey);
+    }
+
+    /// <summary>
     ///     The keys in documentation order: the built-in switch first, then the settings keys alphabetically.
     /// </summary>
     public static IEnumerable<string> SettingKeysInDocumentationOrder()
     {
-        return new[] { BuiltInSwitchKey }
-            .Concat(SettingKeys().Where(key => key != BuiltInSwitchKey));
+        return new[] { BuiltInSwitchKey }.Concat(AlignatorSettingKeys());
     }
 
     /// <summary>

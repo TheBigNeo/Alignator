@@ -12,8 +12,8 @@ For developers and AI agents working **on** Alignator. User-facing docs: [README
 
 #### Alignment rules
 
-- All alignment logic lives in [AlignArgumentsProviderBase.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignArgumentsProviderBase.cs) and its seven context subclasses (`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`, `NamedArgumentsProvider`, `CollectionInitializerArgumentsProvider`,
-  `ObjectInitializerArgumentsProvider`, `WithExpressionAssignmentsProvider`): each extends `CSharpFormatterInfoProviderPart` via the shared base; together they register 21 `IntAlignRule` rules with priority `100_000` (runs after standard formatting).
+- All alignment logic lives in [AlignArgumentsProviderBase.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignArgumentsProviderBase.cs) and its eight context subclasses (`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`, `NamedArgumentsProvider`, `CollectionInitializerArgumentsProvider`,
+  `ObjectInitializerArgumentsProvider`, `WithExpressionAssignmentsProvider`, `PropertyAttributesProvider`): each extends `CSharpFormatterInfoProviderPart` via the shared base; together they register the alignment rules with priority `100_000` (runs after standard formatting).
 - Rules require the built-in `int_align_invocations` switch (`CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS`) — no Alignator alignment without it.
   The settings page shows this switch at the top of the Alignator group.
 - Named-argument alignment takes precedence: comma and paren rules stand back for calls and attribute lists that use named arguments, so no line is padded twice.
@@ -62,8 +62,8 @@ The `csharp_alignator_align_collection_initializer_key_values` setting uses `Ali
 
 ## Alignator examples (docs/Examples.md)
 
-- Single source of truth: one pair `src/dotnet/Alignator/Examples/<KEY>.cs` (before) / `<KEY>.cs.gold` (after) per setting — `<KEY>` is the `AlignatorSettingsKey` field name, plus `INT_ALIGN_INVOCATIONS` for the built-in switch. The pairs are embedded as resources `TBN.Alignator.Examples.<KEY>.cs[.gold]` in the Alignator assembly (see the `EmbeddedResource` ItemGroup in `Alignator.csproj` / `Alignator.Rider.csproj`; the same folder is excluded from compilation, so no code may live there).
-- The same files are shared by the settings-page previews (`AlignatorSettingsSchema` loads them via [AlignatorExamples.cs](src/dotnet/Alignator/Helpers/AlignatorExamples.cs) `GetBefore`), the tests (`ExampleResourcesTest`, `ExampleFormattingTest`, `SettingsSchemaExamplesTest`) and the generated [docs/Examples.md](docs/Examples.md).
+- Single source of truth: one pair `src/dotnet/Alignator/Examples/<KEY>.cs` (before) / `<KEY>.cs.gold` (after) per setting — `<KEY>` is the `AlignatorSettingsKey` field name, plus `INT_ALIGN_INVOCATIONS` for the built-in switch. The pairs are embedded as resources `TBN.Alignator.Examples.<KEY>.cs[.gold]` in the Alignator assembly (see the `EmbeddedResource` ItemGroup in [Examples.props](src/dotnet/Alignator/Examples.props), imported by both `Alignator.csproj` and `Alignator.Rider.csproj`; the same folder is excluded from compilation, so no code may live there).
+- The same files are shared by the settings-page previews (`AlignatorSettingsSchema` loads them via [AlignatorExamples.cs](src/dotnet/Alignator/Helpers/AlignatorExamples.cs) `GetBefore`), the tests (`ExampleResourcesTest`, `ExampleFormattingTest`, `ShowcaseFormattingTest`, `SettingsSchemaExamplesTest`) and the generated [docs/Examples.md](docs/Examples.md).
 - Regenerate `docs/Examples.md` from the embedded resources:
 
   ```bash

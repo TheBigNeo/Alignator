@@ -68,15 +68,15 @@ public static class ExamplesMdGenerator
 
     public static string Generate()
     {
-        var grouped = Groups.SelectMany(group => group.Keys).ToList();
-        var missing = ExampleSources.SettingKeys()
-            .Where(key => key != ExampleSources.BuiltInSwitchKey && !grouped.Contains(key))
-            .ToList();
+        var grouped    = Groups.SelectMany(group => group.Keys).ToList();
+        var missing    = ExampleSources.AlignatorSettingKeys().Where(key => !grouped.Contains(key)).ToList();
+        var duplicated = grouped.GroupBy(key => key).Where(group => group.Count() > 1).Select(group => group.Key).ToList();
 
-        if (missing.Count > 0 || grouped.Distinct().Count() != grouped.Count)
+        if (missing.Count > 0 || duplicated.Count > 0)
         {
             throw new InvalidOperationException(
-                $"Groups must list every settings key exactly once - missing/duplicated: {string.Join(", ", missing)}");
+                "Groups must list every settings key exactly once - " +
+                $"missing: [{string.Join(", ", missing)}], duplicated: [{string.Join(", ", duplicated)}]");
         }
 
         var sb = new StringBuilder();

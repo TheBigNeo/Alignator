@@ -86,8 +86,8 @@ parts line up in columns, improving readability of dense code.
 
 ### Architecture
 
-The plugin hooks into the ReSharper C# code formatter via provider classes, one per context (`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`,`NamedArgumentsProvider`, `CollectionInitializerArgumentsProvider`, `ObjectInitializerArgumentsProvider`,`WithExpressionAssignmentsProvider`, `PropertyAttributesProvider`),
-all deriving from`AlignArgumentsProviderBase`, which extends `CSharpFormatterInfoProviderPart`.  
+The plugin hooks into the ReSharper C# code formatter via provider classes, one per context (`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`, `NamedArgumentsProvider`, `CollectionInitializerArgumentsProvider`, `ObjectInitializerArgumentsProvider`, `WithExpressionAssignmentsProvider`, `PropertyAttributesProvider`),
+all deriving from `AlignArgumentsProviderBase`, which extends `CSharpFormatterInfoProviderPart`.  
 The platform aggregates all parts (`IImmutableEnumerable<CSharpFormatterInfoProviderPart>`);
 together they register alignment rules with alignment priority `100_000` (high, runs after standard formatting),
 plus an indent rule (`PropertyAttributesProvider` - see "Properties with attributes" below).
@@ -307,7 +307,19 @@ precedence over NUnit's attributes there and never clash with the real test file
 in the test project because the test data contains unused `sortIndex` locals on purpose (they keep
 alignment groups apart).
 
-The test `.editorconfig` (`src/dotnet/Alignator.Tests/.editorconfig`) sets `indent_size = 2` for test data files and disables various ReSharper highlighting rules.
+### Shared examples
+
+`src/dotnet/Alignator/Examples/<KEY>.cs` (shared before) / `<KEY>.<value>.cs.gold` (per-value after) pairs - one per
+`AlignatorSettingsKey` field plus `INT_ALIGN_INVOCATIONS`, plus the `README_SHOWCASE_*` README scenarios -
+are embedded as resources (`Examples.props`, loaded via `Helpers/AlignatorExamples.cs`) and shared by the
+settings page, the gold tests (`MaterializedExamplesTestBase` materializes them into a temp dir:
+`ExampleFormattingTest`, `ShowcaseFormattingTest`) and the generated docs. The doc generators and their
+freshness tests live in `src/dotnet/Alignator.Tests/Examples/` (`ExamplesMdGenerator` → `docs/Examples.md`,
+`DocsGenerator` → the tagged sections in README.md/AGENTS.md; `ExamplesMdTest`, `DocsFreshnessTest`,
+`ExampleResourcesTest`, `SettingsSchemaExamplesTest`).
+
+The root `.editorconfig` section `Alignator.Tests and Examples` sets `indent_size = 2` and `generated_code = true`
+for test data and example files and disables various ReSharper highlighting rules there.
 
 ## Code Style
 
@@ -331,6 +343,10 @@ The test `.editorconfig` (`src/dotnet/Alignator.Tests/.editorconfig`) sets `inde
 | `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsKey.cs`             | Settings definitions with .editorconfig aliases                                         |
 | `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsSchema.cs`          | Settings UI page with live preview                                                      |
 | `src/dotnet/Alignator/Helpers/NodeHelpers.cs`                                       | `GetContainingBlockOffset` — scopes alignment to a block                                |
+| `src/dotnet/Alignator/Helpers/AlignatorExamples.cs`                                   | Loads the shared example resources embedded in the Alignator assembly                   |
+| `src/dotnet/Alignator/Examples/` + `Examples.props`                                     | The shared before/after example pairs (`<KEY>.cs` / `<KEY>.<value>.cs.gold`), embedded as resources |
+| `src/dotnet/Alignator.Tests/Examples/`                                               | Doc generators + freshness tests (`ExamplesMdGenerator`, `DocsGenerator`, `ExamplesMdTest`, `DocsFreshnessTest`, ...) |
+| `docs/Examples.md`                                                                   | Generated per-setting examples - regenerate with `ALIGNATOR_REGENERATE_EXAMPLES_MD=1`   |
 | `src/dotnet/Alignator/Alignator.csproj`, `Alignator.Rider.csproj`                   | Same sources, compiled with the `RESHARPER` and `RIDER` defines respectively            |
 | `protocol/`                                                                         | rd-gen protocol definitions (Kotlin/C# codegen), included as the `:protocol` subproject |
 | `src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/*FormattingTest.cs` | The formatter tests — one test class per context + `MixedContextsFormattingTest`        |
@@ -346,4 +362,7 @@ To add a new alignment mode:
    or the `OpeningBracePosition` enum (object initializer opening braces)
 2. Add a new method in the matching context provider's `Initialize()` following the existing pattern
 3. Add a new test in the matching context formatting test class with corresponding `.cs`/`.cs.gold` test data files in that context folder
-4. Update `AlignatorSettingsSchema.cs` if the new mode needs a settings UI entry
+4. Add the shared example pair(s) `src/dotnet/Alignator/Examples/<KEY>.cs` + one `<KEY>.<value>.cs.gold` per value,
+   and list `<KEY>` in a group of `ExamplesMdGenerator.Groups`; then regenerate the docs
+   (`ALIGNATOR_REGENERATE_EXAMPLES_MD=1` / `ALIGNATOR_REGENERATE_DOCS=1`, see DEVELOPERS.md)
+5. Add the `ItemFor` entry in `AlignatorSettingsSchema.cs` - the preview code loads via `AlignatorExamples.GetBefore`, never inline

@@ -33,9 +33,7 @@ public class AlignatorSettingsSchema : OthersPageSchemaPart
     {
     }
 
-
     protected override string PagePartName => "Alignator align arguments";
-
 
     protected override void DescribePart(SchemaBuilder builder)
     {
@@ -43,8 +41,7 @@ public class AlignatorSettingsSchema : OthersPageSchemaPart
         // That code is not inline here: every ItemFor loads the shared example resource
         // Examples/<KEY>.cs of its setting via AlignatorExamples.GetBefore -
         // the same embedded files that the tests and docs/Examples.md read -
-        // so the preview can never drift from them.
-        // It is used to demo the setting's effect.
+        // so the preview can never drift from them and only demos the setting's effect.
 
         builder
             // The built-in column-alignment engine switch:
@@ -125,11 +122,9 @@ public class AlignatorSettingsSchema : OthersPageSchemaPart
                 previewFixup: IntAlignFixup)
             ;
 
-
         // Don't call Build() here, it will complain.
         // Build() is called in the parent schema's Describe() method.
     }
-
 
     /// <summary>
     ///     Fixup applied before every preview of this page: keeps the user's line breaks

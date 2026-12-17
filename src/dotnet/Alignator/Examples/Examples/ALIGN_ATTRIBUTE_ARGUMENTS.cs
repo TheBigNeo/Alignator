@@ -1,6 +1,6 @@
-[TestCase("Tyrannosaurus", "Rex")]
-[TestCase("Velociraptor", "Raptor")]
+[TyrannosaurusTestCase("Tyrannosaurus", "Rex")]
+[RaptorTest("Velociraptor", "Raptor")]
 [TestCase("Moros", "Moros")]
-[TestCase("Pachycephalosaurus", "Pachy")]
+[PachycephalosaurusTestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
 public void RegisterDinosaur(string name, string nickname) { }

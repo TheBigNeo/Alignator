@@ -226,10 +226,10 @@ static void CallFunctions()
 **Before**
 
 ```csharp
-[TestCase("Tyrannosaurus", "Rex")]
-[TestCase("Velociraptor", "Raptor")]
+[TyrannosaurusTestCase("Tyrannosaurus", "Rex")]
+[RaptorTest("Velociraptor", "Raptor")]
 [TestCase("Moros", "Moros")]
-[TestCase("Pachycephalosaurus", "Pachy")]
+[PachycephalosaurusTestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
 public void RegisterDinosaur(string name, string nickname) { }
 ```
@@ -237,10 +237,10 @@ public void RegisterDinosaur(string name, string nickname) { }
 **After** (`space_after_comma`)
 
 ```csharp
-[TestCase("Tyrannosaurus",      "Rex")]
-[TestCase("Velociraptor",       "Raptor")]
-[TestCase("Moros",              "Moros")]
-[TestCase("Pachycephalosaurus", "Pachy")]
+[TyrannosaurusTestCase("Tyrannosaurus",           "Rex")]
+[RaptorTest("Velociraptor",                       "Raptor")]
+[TestCase("Moros",                                "Moros")]
+[PachycephalosaurusTestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
 public void RegisterDinosaur(string name, string nickname)
 {

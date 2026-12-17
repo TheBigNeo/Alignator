@@ -106,11 +106,11 @@ public static class DocsGenerator
         Line(sb, "```ini");
         Line(sb, "[*.cs]");
         Line(sb, "# Built-in switch: required for every Alignator alignment");
-        Line(sb, EditorConfigKeyOf(ExampleSources.BuiltInSwitchKey) + " = " + ValueText(DefaultValue(ExampleSources.BuiltInSwitchKey)));
+        Line(sb, EditorConfigKeyOf(ExampleSources.BuiltInSwitchKey) + " = " + DefaultValueOf(ExampleSources.BuiltInSwitchKey));
         Line(sb, "");
-        foreach (var key in ExampleSources.SettingKeys().Where(key => key != ExampleSources.BuiltInSwitchKey))
+        foreach (var key in ExampleSources.AlignatorSettingKeys())
         {
-            Line(sb, EditorConfigKeyOf(key) + " = " + ValueText(DefaultValue(key)));
+            Line(sb, EditorConfigKeyOf(key) + " = " + DefaultValueOf(key));
         }
 
         Line(sb, "```");
@@ -168,8 +168,7 @@ public static class DocsGenerator
         }
 
         Line(sb, "```");
-        // Drop the trailing newline - the caller (the tag block) adds it back.
-        sb.Length -= NewLine.Length;
+        TrimTrailingNewLine(sb);
         return sb.ToString();
     }
 
@@ -197,7 +196,7 @@ public static class DocsGenerator
             sb.Append(line).Append(NewLine);
         }
 
-        sb.Length -= NewLine.Length;
+        TrimTrailingNewLine(sb);
         return sb.ToString();
     }
 
@@ -279,26 +278,12 @@ public static class DocsGenerator
         return field.FieldType == typeof(bool) ? "bool" : field.FieldType.Name;
     }
 
-    private static object DefaultValue(string key)
-    {
-        if (key == ExampleSources.BuiltInSwitchKey)
-        {
-            return false;
-        }
-
-        return Field(key).GetCustomAttribute<SettingsEntryAttribute>()?.DefaultValue
-               ?? throw new InvalidOperationException($"Field '{key}' has no SettingsEntry attribute.");
-    }
-
-    // The .DotSettings-style default: the enum value name, or true/false for bool settings.
+    // The .DotSettings-style default shown in the settings table: the enum value name (DoNotChange),
+    // not the snake_case .editorconfig value text - bool defaults render as true/false via ValueText.
     private static string DefaultValueText(string key)
     {
-        return DefaultValue(key) switch
-        {
-            bool b => b ? "true" : "false",
-            Enum e => e.ToString(),
-            var v => v.ToString() ?? "",
-        };
+        var raw = RawDefaultValue(key);
+        return raw is Enum e ? e.ToString() : ValueText(raw);
     }
 
     private static string RenderTable(string[] header, List<string[]> rows)
@@ -327,8 +312,7 @@ public static class DocsGenerator
             AppendRow(sb, row, widths);
         }
 
-        // Drop the trailing newline - the caller (the tag block) adds it back.
-        sb.Length -= NewLine.Length;
+        TrimTrailingNewLine(sb);
         return sb.ToString();
     }
 

@@ -6,8 +6,6 @@ using System.Reflection;
 using System.Text;
 using JetBrains.Application.Settings;
 using JetBrains.ReSharper.Psi.EditorConfig;
-using System.Reflection;
-using System.Text;
 using NUnit.Framework;
 
 namespace TBN.Alignator.Tests.Examples;
@@ -27,6 +25,15 @@ public static class MdTestUtil
     public static void Line(StringBuilder sb, string text)
     {
         sb.Append(text).Append(NewLine);
+    }
+
+    /// <summary>
+    ///     Drops the trailing newline a <see cref="Line"/> call appended -
+    ///     the caller (a tag block) adds it back, so generated sections carry no trailing newline.
+    /// </summary>
+    public static void TrimTrailingNewLine(StringBuilder sb)
+    {
+        sb.Length -= NewLine.Length;
     }
 
     public static void CodeBlock(StringBuilder sb, string heading, string code)
@@ -104,15 +111,19 @@ public static class MdTestUtil
         };
     }
 
+    /// <summary>The raw [SettingsEntry] default value of a key (false for the built-in switch).</summary>
+    public static object RawDefaultValue(string key)
+    {
+        if (key == ExampleSources.BuiltInSwitchKey) return false;
+
+        return Field(key).GetCustomAttribute<SettingsEntryAttribute>()?.DefaultValue
+               ?? throw new InvalidOperationException($"Field '{key}' has no SettingsEntry attribute.");
+    }
+
     /// <summary>The .editorconfig value text of a key's default, from its [SettingsEntry] default.</summary>
     public static string DefaultValueOf(string key)
     {
-        if (key == ExampleSources.BuiltInSwitchKey) return "false";
-
-        var defaultValue = Field(key).GetCustomAttribute<SettingsEntryAttribute>()?.DefaultValue
-                           ?? throw new InvalidOperationException($"Field '{key}' has no SettingsEntry attribute.");
-
-        return ValueText(defaultValue);
+        return ValueText(RawDefaultValue(key));
     }
 
     /// <summary>All valid values of a key as .editorconfig value texts, default first, declaration order after.</summary>

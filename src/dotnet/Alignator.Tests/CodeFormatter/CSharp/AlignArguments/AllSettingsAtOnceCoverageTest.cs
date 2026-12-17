@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
+using TBN.Alignator.Tests.Examples;
 
 namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 
@@ -17,11 +18,7 @@ public class AllSettingsAtOnceCoverageTest
     [Test]
     public void TestAllSettingsAtOnce_SetsEveryAlignatorSettingsKey()
     {
-        var expectedKeys = typeof(AlignatorSettingsKey)
-            .GetFields(BindingFlags.Public | BindingFlags.Instance)
-            .Select(field => field.Name)
-            .OrderBy(name => name)
-            .ToList();
+        var expectedKeys = ExampleSources.AlignatorSettingKeys().ToList();
 
         var testMethod = typeof(MixedContextsFormattingTest)
             .GetMethod(nameof(MixedContextsFormattingTest.TestAllSettingsAtOnce),
@@ -40,7 +37,7 @@ public class AllSettingsAtOnceCoverageTest
 
         Assert.That(usedKeys, Is.EqualTo(expectedKeys),
             "TestAllSettingsAtOnce must set every AlignatorSettingsKey exactly once. " +
-            $"Missing: [{string.Join(", ",                  expectedKeys.Except(usedKeys))}]. " +
+            $"Missing: [{string.Join(", ", expectedKeys.Except(usedKeys))}]. " +
             $"Unexpected or duplicated: [{string.Join(", ", usedKeys.Except(expectedKeys))}]");
     }
 }
