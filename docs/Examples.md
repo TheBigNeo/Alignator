@@ -1,10 +1,11 @@
 # Alignator Examples
 
-One section per Alignator setting, in the layout of the JetBrains .editorconfig property
-pages - one example per value showing the formatted (after) code. Settings are grouped
-by where they apply (bold labels). Every Alignator alignment additionally requires the
-built-in ReSharper switch `int_align_invocations` - shown first. A showcase with
-@formatter directives closes the document.
+This page lists every Alignator setting.  
+For each value of a setting (`true` / `false`,`do_not_change`, `space_before_comma`, ...)
+there is one example showing the formatted result you can expect from it.
+
+> [!IMPORTANT]
+> Every Alignator setting requires that the built-in ReSharper switch `int_align_invocations` is set to `true`.
 
 <!--
   Generated file - do not edit by hand. The examples are the embedded resources
@@ -15,17 +16,21 @@ built-in ReSharper switch `int_align_invocations` - shown first. A showcase with
   dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter "FullyQualifiedName~ExamplesMdTest"
 -->
 
+## Rider/ReSharper
+
 ## Invocations of the same method
 
-### Property names:
+> Rider/ReSharper default setting
+
+#### Property names:
 
 `[resharper_]int_align_invocations`
 
-### Possible values:
+#### Possible values:
 
 `false` | `true`
 
-### Examples:
+#### Examples:
 
 `false` (default)
 
@@ -61,19 +66,19 @@ class DinosaurTests
 }
 ```
 
-**Call-site argument lists**
+## Call-site argument lists
 
-## Align argument names
+### Align argument names
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_arguments_named`
 
-### Possible values:
+#### Possible values:
 
 `false` | `true`
 
-### Examples:
+#### Examples:
 
 `false` (default)
 
@@ -119,17 +124,17 @@ static void CallFunctions()
 }
 ```
 
-## Align arguments in attribute
+### Align arguments in attribute
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_attribute_arguments`
 
-### Possible values:
+#### Possible values:
 
 `do_not_change` | `space_after_comma` | `space_before_comma`
 
-### Examples:
+#### Examples:
 
 `do_not_change` (default)
 
@@ -170,17 +175,17 @@ public void RegisterDinosaur(string name, string nickname)
 }
 ```
 
-## Align closing parenthesis in attribute
+### Align closing parenthesis in attribute
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_attribute_arguments_closing_paren`
 
-### Possible values:
+#### Possible values:
 
 `false` | `true`
 
-### Examples:
+#### Examples:
 
 `false` (default)
 
@@ -208,17 +213,17 @@ public void RegisterDinosaur(string name, string nickname)
 }
 ```
 
-## Align first argument in attribute
+### Align first argument in attribute
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_attribute_arguments_first`
 
-### Possible values:
+#### Possible values:
 
 `do_not_change` | `space_after_parenthese` | `space_before_parenthese`
 
-### Examples:
+#### Examples:
 
 `do_not_change` (default)
 
@@ -259,17 +264,17 @@ public void RegisterDinosaur(string name, string nickname)
 }
 ```
 
-## Align arguments in constructor
+### Align arguments in constructor
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_constructor_arguments`
 
-### Possible values:
+#### Possible values:
 
 `do_not_change` | `space_after_comma` | `space_before_comma`
 
-### Examples:
+#### Examples:
 
 `do_not_change` (default)
 
@@ -373,17 +378,17 @@ static void TargetType()
 }
 ```
 
-## Align first argument in constructor
+### Align first argument in constructor
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_constructor_arguments_first`
 
-### Possible values:
+#### Possible values:
 
 `do_not_change` | `space_after_parenthese` | `space_before_parenthese`
 
-### Examples:
+#### Examples:
 
 `do_not_change` (default)
 
@@ -424,17 +429,17 @@ static void DefinedType()
 }
 ```
 
-## Align argument in function
+### Align argument in function
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_function_arguments`
 
-### Possible values:
+#### Possible values:
 
 `do_not_change` | `space_after_comma` | `space_before_comma`
 
-### Examples:
+#### Examples:
 
 `do_not_change` (default)
 
@@ -484,17 +489,17 @@ static void CallFunctions()
 }
 ```
 
-## Align closing parenthesis in function
+### Align closing parenthesis in function
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_function_arguments_closing_paren`
 
-### Possible values:
+#### Possible values:
 
 `false` | `true`
 
-### Examples:
+#### Examples:
 
 `false` (default)
 
@@ -518,17 +523,17 @@ static void CallFunctions()
 }
 ```
 
-## Align first argument in function
+### Align first argument in function
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_function_arguments_first`
 
-### Possible values:
+#### Possible values:
 
 `do_not_change` | `space_after_parenthese` | `space_before_parenthese`
 
-### Examples:
+#### Examples:
 
 `do_not_change` (default)
 
@@ -563,20 +568,19 @@ static void CallFunctions()
 }
 ```
 
+## Collection and object initializers
 
-**Collection and object initializers**
+### Align closing braces in collection initializer
 
-## Align closing braces in collection initializer
-
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_collection_initializer_closing_braces`
 
-### Possible values:
+#### Possible values:
 
 `false` | `true`
 
-### Examples:
+#### Examples:
 
 `false` (default)
 
@@ -612,17 +616,17 @@ static void DinoFacts()
 }
 ```
 
-## Align key-values in collection initializer
+### Align key-values in collection initializer
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_collection_initializer_key_values`
 
-### Possible values:
+#### Possible values:
 
 `do_not_change` | `space_after_comma` | `space_before_comma`
 
-### Examples:
+#### Examples:
 
 `do_not_change` (default)
 
@@ -675,17 +679,17 @@ static void DinoFacts()
 }
 ```
 
-## Align assignments in object initializer
+### Align assignments in object initializer
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_object_initializer_assignments`
 
-### Possible values:
+#### Possible values:
 
 `false` | `true`
 
-### Examples:
+#### Examples:
 
 `false` (default)
 
@@ -715,17 +719,17 @@ static void Paddock()
 }
 ```
 
-## Align closing braces in object initializer
+### Align closing braces in object initializer
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_object_initializer_closing_braces`
 
-### Possible values:
+#### Possible values:
 
 `false` | `true`
 
-### Examples:
+#### Examples:
 
 `false` (default)
 
@@ -755,17 +759,17 @@ static void Paddock()
 }
 ```
 
-## Align opening braces in object initializer
+### Align opening braces in object initializer
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_object_initializer_opening_braces`
 
-### Possible values:
+#### Possible values:
 
 `do_not_change` | `space_after_brace` | `space_before_brace`
 
-### Examples:
+#### Examples:
 
 `do_not_change` (default)
 
@@ -809,17 +813,17 @@ static void Paddock()
 }
 ```
 
-## Align opening braces in declared object initializers
+### Align opening braces in declared object initializers
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_object_initializer_opening_braces_declared`
 
-### Possible values:
+#### Possible values:
 
 `false` | `true`
 
-### Examples:
+#### Examples:
 
 `false` (default)
 
@@ -855,20 +859,19 @@ class Paddock
 }
 ```
 
+## Member declarations
 
-**Member declarations**
+### Align properties with attributes
 
-## Align properties with attributes
-
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_properties_with_attributes`
 
-### Possible values:
+#### Possible values:
 
 `false` | `true`
 
-### Examples:
+#### Examples:
 
 `false` (default)
 
@@ -894,17 +897,17 @@ internal class Paddock
 }
 ```
 
-## Align assignments in with expression
+### Align assignments in with expression
 
-### Property names:
+#### Property names:
 
 `[resharper_]csharp_alignator_align_with_expression_assignments`
 
-### Possible values:
+#### Possible values:
 
 `false` | `true`
 
-### Examples:
+#### Examples:
 
 `false` (default)
 
