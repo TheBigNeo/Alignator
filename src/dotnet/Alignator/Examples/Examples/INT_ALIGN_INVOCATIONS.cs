@@ -1,6 +1,8 @@
-static void CallFunctions()
+[TestCase("Tyrannosaurus", "Rex")]
+[TestCase("Velociraptor", "Raptor")]
+[TestCase("Moros", "Moros")]
+[TestFixture]
+class DinosaurTests
 {
-  Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
-  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
-  Caller.FeedDinosaurs("Veloci", "Baryo", "Moso", "Dilophosaurus");
+  public void RegisterDinosaur(string name, string nickname) { }
 }

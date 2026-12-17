@@ -21,22 +21,30 @@ One before/after code example per Alignator setting, grouped by where the settin
 **Before** (`false`, default)
 
 ```csharp
-static void CallFunctions()
+[TestCase("Tyrannosaurus", "Rex")]
+[TestCase("Velociraptor", "Raptor")]
+[TestCase("Moros", "Moros")]
+[TestFixture]
+class DinosaurTests
 {
-  Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
-  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
-  Caller.FeedDinosaurs("Veloci", "Baryo", "Moso", "Dilophosaurus");
+  public void RegisterDinosaur(string name, string nickname)
+  {
+  }
 }
 ```
 
 **After** (`true`)
 
 ```csharp
-static void CallFunctions()
+[TestCase("Tyrannosaurus", "Rex")]
+[TestCase("Velociraptor",  "Raptor")]
+[TestCase("Moros",         "Moros")]
+[TestFixture]
+class DinosaurTests
 {
-  Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
-  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
-  Caller.FeedDinosaurs("Veloci", "Baryo", "Moso", "Dilophosaurus");
+  public void RegisterDinosaur(string name, string nickname)
+  {
+  }
 }
 ```
 
@@ -110,7 +118,7 @@ static void CallFunctions()
 [TestCase("Moros",              "Moros")]
 [TestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
-public void MyTest(string name, string nickname)
+public void RegisterDinosaur(string name, string nickname)
 {
 }
 ```
@@ -123,7 +131,7 @@ public void MyTest(string name, string nickname)
 [TestCase("Moros",              "Moros")]
 [TestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
-public void MyTest(string name, string nickname)
+public void RegisterDinosaur(string name, string nickname)
 {
 }
 ```
@@ -136,7 +144,7 @@ public void MyTest(string name, string nickname)
 [TestCase("Moros"             , "Moros")]
 [TestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
-public void MyTest(string name, string nickname)
+public void RegisterDinosaur(string name, string nickname)
 {
 }
 ```
@@ -157,7 +165,7 @@ public void MyTest(string name, string nickname)
 [TestCase("Moros",              "Moros")]
 [TestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
-public void MyTest(string name, string nickname)
+public void RegisterDinosaur(string name, string nickname)
 {
 }
 ```
@@ -170,7 +178,7 @@ public void MyTest(string name, string nickname)
 [TestCase("Moros",              "Moros" )]
 [TestCase("Pachycephalosaurus", "Pachy" )]
 [TestFixture]
-public void MyTest(string name, string nickname)
+public void RegisterDinosaur(string name, string nickname)
 {
 }
 ```
@@ -191,7 +199,7 @@ public void MyTest(string name, string nickname)
 [Test("Moros", "Moros")]
 [PachycephalosaurusTestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
-public void MyTest(string name, string nickname)
+public void RegisterDinosaur(string name, string nickname)
 {
 }
 ```
@@ -204,7 +212,7 @@ public void MyTest(string name, string nickname)
 [Test(                      "Moros", "Moros")]
 [PachycephalosaurusTestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
-public void MyTest(string name, string nickname)
+public void RegisterDinosaur(string name, string nickname)
 {
 }
 ```
@@ -217,7 +225,7 @@ public void MyTest(string name, string nickname)
 [Test                      ("Moros", "Moros")]
 [PachycephalosaurusTestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
-public void MyTest(string name, string nickname)
+public void RegisterDinosaur(string name, string nickname)
 {
 }
 ```

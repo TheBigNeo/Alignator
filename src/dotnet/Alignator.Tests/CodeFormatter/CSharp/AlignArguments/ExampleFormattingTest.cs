@@ -32,7 +32,8 @@ public class ExampleFormattingTest : MaterializedExamplesTestBase
     }
 
     [Test]
-    [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), true)]
+    [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS),   true)]
+    [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.ALLOW_FAR_ALIGNMENT),       true)]
     public void TestINT_ALIGN_INVOCATIONS_true()
     {
         DoNamedTest2();

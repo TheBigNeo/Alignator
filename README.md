@@ -231,7 +231,7 @@ static void CallFunctions()
 [TestCase("Moros", "Moros")]
 [TestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
-public void MyTest(string name, string nickname) { }
+public void RegisterDinosaur(string name, string nickname) { }
 ```
 
 **After** (`space_after_comma`)
@@ -242,7 +242,7 @@ public void MyTest(string name, string nickname) { }
 [TestCase("Moros",              "Moros")]
 [TestCase("Pachycephalosaurus", "Pachy")]
 [TestFixture]
-public void MyTest(string name, string nickname)
+public void RegisterDinosaur(string name, string nickname)
 {
 }
 ```
