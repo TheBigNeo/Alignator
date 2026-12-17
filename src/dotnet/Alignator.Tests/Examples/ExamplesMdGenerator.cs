@@ -83,11 +83,12 @@ public static class ExamplesMdGenerator
 
         Line(sb, "# Alignator Examples");
         Line(sb, "");
-        Line(sb, "One section per Alignator setting, in the layout of the JetBrains .editorconfig property");
-        Line(sb, "pages - one example per value showing the formatted (after) code. Settings are grouped");
-        Line(sb, "by where they apply (bold labels). Every Alignator alignment additionally requires the");
-        Line(sb, "built-in ReSharper switch `int_align_invocations` - shown first. A showcase with");
-        Line(sb, "@formatter directives closes the document.");
+        Line(sb, "This page lists every Alignator setting.  ");
+        Line(sb, "For each value of a setting (`true` / `false`,`do_not_change`, `space_before_comma`, ...)");
+        Line(sb, "there is one example showing the formatted result you can expect from it.");
+        Line(sb, "");
+        Line(sb, "> [!IMPORTANT]");
+        Line(sb, "> Every Alignator setting requires that the built-in ReSharper switch `int_align_invocations` is set to `true`.");
         Line(sb, "");
         Line(sb, "<!--");
         Line(sb, "  Generated file - do not edit by hand. The examples are the embedded resources");
@@ -99,19 +100,21 @@ public static class ExamplesMdGenerator
         Line(sb, "-->");
         Line(sb, "");
 
-        // The built-in switch stands alone at the top - every Alignator alignment requires it.
+        // The built-in switch gets its own group at the top - every Alignator alignment requires it.
+        Line(sb, "## Rider/ReSharper");
+        Line(sb, "");
         Section(sb, "##", ExampleSources.BuiltInSwitchKey);
+        Line(sb, "");
 
         foreach (var (heading, keys) in Groups)
         {
-            // The group label is bold text, not a heading - the '##' level belongs to the settings.
-            Line(sb, "");
-            Line(sb, "**" + heading + "**");
+            // Groups are '##' headings, the settings inside them '###'.
+            Line(sb, "## " + heading);
             Line(sb, "");
 
             foreach (var key in keys)
             {
-                Section(sb, "##", key);
+                Section(sb, "###", key);
                 Line(sb, "");
             }
         }
@@ -221,8 +224,8 @@ public static class ExamplesMdGenerator
         return SettingsUiText(key);
     }
 
-    // One section per setting, exactly in the layout of the JetBrains .editorconfig property
-    // pages: '## <UI name>', '### Property names:', '### Possible values:', '### Examples:' -
+    // One section per setting, in the layout of the JetBrains .editorconfig property pages:
+    // '<heading level> <UI name>', '#### Property names:', '#### Possible values:', '#### Examples:' -
     // then one labeled code block per value, the default marked at its example label only.
     private static void Section(StringBuilder sb, string headingLevel, string key)
     {
@@ -231,15 +234,23 @@ public static class ExamplesMdGenerator
 
         Line(sb, headingLevel + " " + UiNameOf(key));
         Line(sb, "");
-        Line(sb, "### Property names:");
+
+        // The built-in switch is a Rider/ReSharper default setting, not an Alignator one - say so.
+        if (key == ExampleSources.BuiltInSwitchKey)
+        {
+            Line(sb, "> Rider/ReSharper default setting");
+            Line(sb, "");
+        }
+
+        Line(sb, "#### Property names:");
         Line(sb, "");
         Line(sb, "`[resharper_]" + EditorConfigKeyOf(key) + "`");
         Line(sb, "");
-        Line(sb, "### Possible values:");
+        Line(sb, "#### Possible values:");
         Line(sb, "");
         Line(sb, string.Join(" | ", values.Select(value => "`" + value + "`")));
         Line(sb, "");
-        Line(sb, "### Examples:");
+        Line(sb, "#### Examples:");
         Line(sb, "");
 
         // One labeled code block per value, default first - the default is marked here only.

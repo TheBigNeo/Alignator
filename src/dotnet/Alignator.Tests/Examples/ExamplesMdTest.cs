@@ -48,7 +48,9 @@ public class ExamplesMdTest
 
         foreach (var key in ExampleSources.SettingKeysInDocumentationOrder())
         {
-            var heading = "## " + ExamplesMdGenerator.UiNameOf(key);
+            // The built-in switch sits in its own '##' group - every Alignator setting is '###'.
+            var headingLevel = key == ExampleSources.BuiltInSwitchKey ? "##" : "###";
+            var heading = headingLevel + " " + ExamplesMdGenerator.UiNameOf(key);
             Assert.That(markdown, Does.Contain(heading),
                 $"Examples.md has no section for '{key}' (heading '{heading}')");
 
