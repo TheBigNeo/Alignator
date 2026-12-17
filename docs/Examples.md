@@ -1,64 +1,81 @@
 # Alignator Examples
 
-One before/after code example per Alignator setting, grouped by where the setting applies.
+One section per Alignator setting, in the layout of the JetBrains .editorconfig property
+pages - one example per value showing the formatted (after) code. Settings are grouped
+by where they apply (bold labels). Every Alignator alignment additionally requires the
+built-in ReSharper switch `int_align_invocations` - shown first. A showcase with
+@formatter directives closes the document.
 
 <!--
   Generated file - do not edit by hand. The examples are the embedded resources
-  TBN.Alignator.Examples.<KEY>.cs (before) / <KEY>.cs.gold (after) of the Alignator assembly -
-  the single source of truth shared by the settings page, the tests and this document.
+  TBN.Alignator.Examples.<KEY>.cs (shared before) / <KEY>.<value>.cs.gold (per-value after)
+  of the Alignator assembly - the single source of truth shared by the settings page,
+  the tests and this document.
   Regenerate with ALIGNATOR_REGENERATE_EXAMPLES_MD=1:
   dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter "FullyQualifiedName~ExamplesMdTest"
 -->
 
-## INT_ALIGN_INVOCATIONS
+## Invocations of the same method
 
-| Key | `INT_ALIGN_INVOCATIONS` |
-|---|---|
-| EditorConfig | `int_align_invocations` |
-| Settings UI | Align invocations (built-in ReSharper switch - required for every Alignator alignment) |
-| Values | `false` · `true` |
+### Property names:
 
-**Before** (`false`, default)
+`[resharper_]int_align_invocations`
+
+### Possible values:
+
+`false` | `true`
+
+### Examples:
+
+`false` (default)
 
 ```csharp
-[TestCase("Tyrannosaurus", "Rex")]
-[TestCase("Velociraptor", "Raptor")]
-[TestCase("Moros", "Moros")]
-[TestFixture]
 class DinosaurTests
 {
-  public void RegisterDinosaur(string name, string nickname)
+  [TestCase("T-Rex", 8000)]
+  [TestCase("Velociraptor", 150)]
+  [TestCase(DangerLevel.Extreme, 4)]
+  public void RegisterDinosaur(object name, int weight)
   {
+    Caller.FeedDinosaurs("T-Rex", 8000);
+    Caller.FeedDinosaurs("Velociraptor", 150);
+    Caller.FeedDinosaurs(DangerLevel.Extreme, 4);
   }
 }
 ```
 
-**After** (`true`)
+`true`
 
 ```csharp
-[TestCase("Tyrannosaurus", "Rex")]
-[TestCase("Velociraptor",  "Raptor")]
-[TestCase("Moros",         "Moros")]
-[TestFixture]
 class DinosaurTests
 {
-  public void RegisterDinosaur(string name, string nickname)
+  [TestCase("T-Rex",             8000)]
+  [TestCase("Velociraptor",      150)]
+  [TestCase(DangerLevel.Extreme, 4)]
+  public void RegisterDinosaur(object name, int weight)
   {
+    Caller.FeedDinosaurs("T-Rex",             8000);
+    Caller.FeedDinosaurs("Velociraptor",      150);
+    Caller.FeedDinosaurs(DangerLevel.Extreme, 4);
   }
 }
 ```
 
-## Call-site argument lists
+**Call-site argument lists**
 
-### ALIGN_ARGUMENTS_NAMED
+## Align argument names
 
-| Key | `ALIGN_ARGUMENTS_NAMED` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_arguments_named` |
-| Settings UI | Align argument names |
-| Values | `false` · `true` |
+### Property names:
 
-**Before** (`false`, default)
+`[resharper_]csharp_alignator_align_arguments_named`
+
+### Possible values:
+
+`false` | `true`
+
+### Examples:
+
+`false` (default)
 
 ```csharp
 static void CallFunctions()
@@ -80,7 +97,7 @@ static void CallFunctions()
 }
 ```
 
-**After** (`true`)
+`true`
 
 ```csharp
 static void CallFunctions()
@@ -102,28 +119,19 @@ static void CallFunctions()
 }
 ```
 
-### ALIGN_ATTRIBUTE_ARGUMENTS
+## Align arguments in attribute
 
-| Key | `ALIGN_ATTRIBUTE_ARGUMENTS` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_attribute_arguments` |
-| Settings UI | Align arguments in attribute |
-| Values | `do_not_change` · `space_after_comma` · `space_before_comma` |
+### Property names:
 
-**Before** (`do_not_change`, default)
+`[resharper_]csharp_alignator_align_attribute_arguments`
 
-```csharp
-[TestCase("Tyrannosaurus",      "Rex")]
-[TestCase("Velociraptor",       "Raptor")]
-[TestCase("Moros",              "Moros")]
-[TestCase("Pachycephalosaurus", "Pachy")]
-[TestFixture]
-public void RegisterDinosaur(string name, string nickname)
-{
-}
-```
+### Possible values:
 
-**After** (`space_after_comma`)
+`do_not_change` | `space_after_comma` | `space_before_comma`
+
+### Examples:
+
+`do_not_change` (default)
 
 ```csharp
 [TestCase("Tyrannosaurus",      "Rex")]
@@ -136,7 +144,20 @@ public void RegisterDinosaur(string name, string nickname)
 }
 ```
 
-**After** (`space_before_comma`)
+`space_after_comma`
+
+```csharp
+[TestCase("Tyrannosaurus",      "Rex")]
+[TestCase("Velociraptor",       "Raptor")]
+[TestCase("Moros",              "Moros")]
+[TestCase("Pachycephalosaurus", "Pachy")]
+[TestFixture]
+public void RegisterDinosaur(string name, string nickname)
+{
+}
+```
+
+`space_before_comma`
 
 ```csharp
 [TestCase("Tyrannosaurus"     , "Rex")]
@@ -149,15 +170,19 @@ public void RegisterDinosaur(string name, string nickname)
 }
 ```
 
-### ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN
+## Align closing parenthesis in attribute
 
-| Key | `ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_attribute_arguments_closing_paren` |
-| Settings UI | Align closing parenthesis in attribute |
-| Values | `false` · `true` |
+### Property names:
 
-**Before** (`false`, default)
+`[resharper_]csharp_alignator_align_attribute_arguments_closing_paren`
+
+### Possible values:
+
+`false` | `true`
+
+### Examples:
+
+`false` (default)
 
 ```csharp
 [TestCase("Tyrannosaurus",      "Rex")]
@@ -170,7 +195,7 @@ public void RegisterDinosaur(string name, string nickname)
 }
 ```
 
-**After** (`true`)
+`true`
 
 ```csharp
 [TestCase("Tyrannosaurus",      "Rex"   )]
@@ -183,15 +208,19 @@ public void RegisterDinosaur(string name, string nickname)
 }
 ```
 
-### ALIGN_ATTRIBUTE_ARGUMENTS_FIRST
+## Align first argument in attribute
 
-| Key | `ALIGN_ATTRIBUTE_ARGUMENTS_FIRST` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_attribute_arguments_first` |
-| Settings UI | Align first argument in attribute |
-| Values | `do_not_change` · `space_after_parenthese` · `space_before_parenthese` |
+### Property names:
 
-**Before** (`do_not_change`, default)
+`[resharper_]csharp_alignator_align_attribute_arguments_first`
+
+### Possible values:
+
+`do_not_change` | `space_after_parenthese` | `space_before_parenthese`
+
+### Examples:
+
+`do_not_change` (default)
 
 ```csharp
 [TyrannosaurusTestCase("Tyrannosaurus", "Rex")]
@@ -204,7 +233,7 @@ public void RegisterDinosaur(string name, string nickname)
 }
 ```
 
-**After** (`space_after_parenthese`)
+`space_after_parenthese`
 
 ```csharp
 [TyrannosaurusTestCase(     "Tyrannosaurus", "Rex")]
@@ -217,7 +246,7 @@ public void RegisterDinosaur(string name, string nickname)
 }
 ```
 
-**After** (`space_before_parenthese`)
+`space_before_parenthese`
 
 ```csharp
 [TyrannosaurusTestCase     ("Tyrannosaurus", "Rex")]
@@ -230,15 +259,19 @@ public void RegisterDinosaur(string name, string nickname)
 }
 ```
 
-### ALIGN_CONSTRUCTOR_ARGUMENTS
+## Align arguments in constructor
 
-| Key | `ALIGN_CONSTRUCTOR_ARGUMENTS` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_constructor_arguments` |
-| Settings UI | Align arguments in constructor |
-| Values | `do_not_change` · `space_after_comma` · `space_before_comma` |
+### Property names:
 
-**Before** (`do_not_change`, default)
+`[resharper_]csharp_alignator_align_constructor_arguments`
+
+### Possible values:
+
+`do_not_change` | `space_after_comma` | `space_before_comma`
+
+### Examples:
+
+`do_not_change` (default)
 
 ```csharp
 static void DefinedType()
@@ -272,7 +305,7 @@ static void TargetType()
 }
 ```
 
-**After** (`space_after_comma`)
+`space_after_comma`
 
 ```csharp
 static void DefinedType()
@@ -306,7 +339,7 @@ static void TargetType()
 }
 ```
 
-**After** (`space_before_comma`)
+`space_before_comma`
 
 ```csharp
 static void DefinedType()
@@ -340,15 +373,19 @@ static void TargetType()
 }
 ```
 
-### ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST
+## Align first argument in constructor
 
-| Key | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_constructor_arguments_first` |
-| Settings UI | Align first argument in constructor |
-| Values | `do_not_change` · `space_after_parenthese` · `space_before_parenthese` |
+### Property names:
 
-**Before** (`do_not_change`, default)
+`[resharper_]csharp_alignator_align_constructor_arguments_first`
+
+### Possible values:
+
+`do_not_change` | `space_after_parenthese` | `space_before_parenthese`
+
+### Examples:
+
+`do_not_change` (default)
 
 ```csharp
 static void DefinedType()
@@ -361,7 +398,7 @@ static void DefinedType()
 }
 ```
 
-**After** (`space_after_parenthese`)
+`space_after_parenthese`
 
 ```csharp
 static void DefinedType()
@@ -374,7 +411,7 @@ static void DefinedType()
 }
 ```
 
-**After** (`space_before_parenthese`)
+`space_before_parenthese`
 
 ```csharp
 static void DefinedType()
@@ -387,15 +424,19 @@ static void DefinedType()
 }
 ```
 
-### ALIGN_FUNCTION_ARGUMENTS
+## Align argument in function
 
-| Key | `ALIGN_FUNCTION_ARGUMENTS` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_function_arguments` |
-| Settings UI | Align argument in function |
-| Values | `do_not_change` · `space_after_comma` · `space_before_comma` |
+### Property names:
 
-**Before** (`do_not_change`, default)
+`[resharper_]csharp_alignator_align_function_arguments`
+
+### Possible values:
+
+`do_not_change` | `space_after_comma` | `space_before_comma`
+
+### Examples:
+
+`do_not_change` (default)
 
 ```csharp
 static void CallFunctions()
@@ -411,7 +452,7 @@ static void CallFunctions()
 }
 ```
 
-**After** (`space_after_comma`)
+`space_after_comma`
 
 ```csharp
 static void CallFunctions()
@@ -427,7 +468,7 @@ static void CallFunctions()
 }
 ```
 
-**After** (`space_before_comma`)
+`space_before_comma`
 
 ```csharp
 static void CallFunctions()
@@ -443,15 +484,19 @@ static void CallFunctions()
 }
 ```
 
-### ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN
+## Align closing parenthesis in function
 
-| Key | `ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_function_arguments_closing_paren` |
-| Settings UI | Align closing parenthesis in function |
-| Values | `false` · `true` |
+### Property names:
 
-**Before** (`false`, default)
+`[resharper_]csharp_alignator_align_function_arguments_closing_paren`
+
+### Possible values:
+
+`false` | `true`
+
+### Examples:
+
+`false` (default)
 
 ```csharp
 static void CallFunctions()
@@ -462,7 +507,7 @@ static void CallFunctions()
 }
 ```
 
-**After** (`true`)
+`true`
 
 ```csharp
 static void CallFunctions()
@@ -473,15 +518,19 @@ static void CallFunctions()
 }
 ```
 
-### ALIGN_FUNCTION_ARGUMENTS_FIRST
+## Align first argument in function
 
-| Key | `ALIGN_FUNCTION_ARGUMENTS_FIRST` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_function_arguments_first` |
-| Settings UI | Align first argument in function |
-| Values | `do_not_change` · `space_after_parenthese` · `space_before_parenthese` |
+### Property names:
 
-**Before** (`do_not_change`, default)
+`[resharper_]csharp_alignator_align_function_arguments_first`
+
+### Possible values:
+
+`do_not_change` | `space_after_parenthese` | `space_before_parenthese`
+
+### Examples:
+
+`do_not_change` (default)
 
 ```csharp
 static void CallFunctions()
@@ -492,7 +541,7 @@ static void CallFunctions()
 }
 ```
 
-**After** (`space_after_parenthese`)
+`space_after_parenthese`
 
 ```csharp
 static void CallFunctions()
@@ -503,7 +552,7 @@ static void CallFunctions()
 }
 ```
 
-**After** (`space_before_parenthese`)
+`space_before_parenthese`
 
 ```csharp
 static void CallFunctions()
@@ -514,17 +563,22 @@ static void CallFunctions()
 }
 ```
 
-## Collection and object initializers
 
-### ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES
+**Collection and object initializers**
 
-| Key | `ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_collection_initializer_closing_braces` |
-| Settings UI | Align closing braces in collection initializer |
-| Values | `false` · `true` |
+## Align closing braces in collection initializer
 
-**Before** (`false`, default)
+### Property names:
+
+`[resharper_]csharp_alignator_align_collection_initializer_closing_braces`
+
+### Possible values:
+
+`false` | `true`
+
+### Examples:
+
+`false` (default)
 
 ```csharp
 static void DinoFacts()
@@ -541,7 +595,7 @@ static void DinoFacts()
 }
 ```
 
-**After** (`true`)
+`true`
 
 ```csharp
 static void DinoFacts()
@@ -558,15 +612,19 @@ static void DinoFacts()
 }
 ```
 
-### ALIGN_COLLECTION_INITIALIZER_KEY_VALUES
+## Align key-values in collection initializer
 
-| Key | `ALIGN_COLLECTION_INITIALIZER_KEY_VALUES` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_collection_initializer_key_values` |
-| Settings UI | Align key-values in collection initializer |
-| Values | `do_not_change` · `space_after_comma` · `space_before_comma` |
+### Property names:
 
-**Before** (`do_not_change`, default)
+`[resharper_]csharp_alignator_align_collection_initializer_key_values`
+
+### Possible values:
+
+`do_not_change` | `space_after_comma` | `space_before_comma`
+
+### Examples:
+
+`do_not_change` (default)
 
 ```csharp
 static void DinoFacts()
@@ -583,7 +641,7 @@ static void DinoFacts()
 }
 ```
 
-**After** (`space_after_comma`)
+`space_after_comma`
 
 ```csharp
 static void DinoFacts()
@@ -600,7 +658,7 @@ static void DinoFacts()
 }
 ```
 
-**After** (`space_before_comma`)
+`space_before_comma`
 
 ```csharp
 static void DinoFacts()
@@ -617,15 +675,19 @@ static void DinoFacts()
 }
 ```
 
-### ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS
+## Align assignments in object initializer
 
-| Key | `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_object_initializer_assignments` |
-| Settings UI | Align assignments in object initializer |
-| Values | `false` · `true` |
+### Property names:
 
-**Before** (`false`, default)
+`[resharper_]csharp_alignator_align_object_initializer_assignments`
+
+### Possible values:
+
+`false` | `true`
+
+### Examples:
+
+`false` (default)
 
 ```csharp
 static void Paddock()
@@ -639,7 +701,7 @@ static void Paddock()
 }
 ```
 
-**After** (`true`)
+`true`
 
 ```csharp
 static void Paddock()
@@ -653,15 +715,19 @@ static void Paddock()
 }
 ```
 
-### ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES
+## Align closing braces in object initializer
 
-| Key | `ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_object_initializer_closing_braces` |
-| Settings UI | Align closing braces in object initializer |
-| Values | `false` · `true` |
+### Property names:
 
-**Before** (`false`, default)
+`[resharper_]csharp_alignator_align_object_initializer_closing_braces`
+
+### Possible values:
+
+`false` | `true`
+
+### Examples:
+
+`false` (default)
 
 ```csharp
 static void Paddock()
@@ -675,7 +741,7 @@ static void Paddock()
 }
 ```
 
-**After** (`true`)
+`true`
 
 ```csharp
 static void Paddock()
@@ -689,15 +755,19 @@ static void Paddock()
 }
 ```
 
-### ALIGN_OBJECT_INITIALIZER_OPENING_BRACES
+## Align opening braces in object initializer
 
-| Key | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_object_initializer_opening_braces` |
-| Settings UI | Align opening braces in object initializer |
-| Values | `do_not_change` · `space_after_brace` · `space_before_brace` |
+### Property names:
 
-**Before** (`do_not_change`, default)
+`[resharper_]csharp_alignator_align_object_initializer_opening_braces`
+
+### Possible values:
+
+`do_not_change` | `space_after_brace` | `space_before_brace`
+
+### Examples:
+
+`do_not_change` (default)
 
 ```csharp
 static void Paddock()
@@ -711,7 +781,7 @@ static void Paddock()
 }
 ```
 
-**After** (`space_after_brace`)
+`space_after_brace`
 
 ```csharp
 static void Paddock()
@@ -725,7 +795,7 @@ static void Paddock()
 }
 ```
 
-**After** (`space_before_brace`)
+`space_before_brace`
 
 ```csharp
 static void Paddock()
@@ -739,15 +809,19 @@ static void Paddock()
 }
 ```
 
-### ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED
+## Align opening braces in declared object initializers
 
-| Key | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_object_initializer_opening_braces_declared` |
-| Settings UI | Align opening braces in declared object initializers |
-| Values | `false` · `true` |
+### Property names:
 
-**Before** (`false`, default)
+`[resharper_]csharp_alignator_align_object_initializer_opening_braces_declared`
+
+### Possible values:
+
+`false` | `true`
+
+### Examples:
+
+`false` (default)
 
 ```csharp
 static void Paddock()
@@ -764,7 +838,7 @@ class Paddock
 }
 ```
 
-**After** (`true`)
+`true`
 
 ```csharp
 static void Paddock()
@@ -781,17 +855,22 @@ class Paddock
 }
 ```
 
-## Member declarations
 
-### ALIGN_PROPERTIES_WITH_ATTRIBUTES
+**Member declarations**
 
-| Key | `ALIGN_PROPERTIES_WITH_ATTRIBUTES` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_properties_with_attributes` |
-| Settings UI | Align properties with attributes |
-| Values | `false` · `true` |
+## Align properties with attributes
 
-**Before** (`false`, default)
+### Property names:
+
+`[resharper_]csharp_alignator_align_properties_with_attributes`
+
+### Possible values:
+
+`false` | `true`
+
+### Examples:
+
+`false` (default)
 
 ```csharp
 internal class Paddock
@@ -803,7 +882,7 @@ internal class Paddock
 }
 ```
 
-**After** (`true`)
+`true`
 
 ```csharp
 internal class Paddock
@@ -815,15 +894,19 @@ internal class Paddock
 }
 ```
 
-### ALIGN_WITH_EXPRESSION_ASSIGNMENTS
+## Align assignments in with expression
 
-| Key | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS` |
-|---|---|
-| EditorConfig | `csharp_alignator_align_with_expression_assignments` |
-| Settings UI | Align assignments in with expression |
-| Values | `false` · `true` |
+### Property names:
 
-**Before** (`false`, default)
+`[resharper_]csharp_alignator_align_with_expression_assignments`
+
+### Possible values:
+
+`false` | `true`
+
+### Examples:
+
+`false` (default)
 
 ```csharp
 static void IndominusRex()
@@ -840,7 +923,7 @@ static void IndominusRex()
 }
 ```
 
-**After** (`true`)
+`true`
 
 ```csharp
 static void IndominusRex()

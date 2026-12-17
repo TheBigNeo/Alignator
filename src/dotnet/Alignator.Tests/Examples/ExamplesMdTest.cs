@@ -8,7 +8,7 @@ namespace TBN.Alignator.Tests.Examples;
 /// <summary>
 ///     Freshness test for <c>docs/Examples.md</c>:
 ///     the generated document must exist, must contain a section with every example key
-///     and every before/after code block, and must be byte-identical to the output of
+///     and every per-value example code block, and must be byte-identical to the output of
 ///     <see cref="ExamplesMdGenerator"/>.
 /// </summary>
 [TestFixture]
@@ -48,9 +48,12 @@ public class ExamplesMdTest
 
         foreach (var key in ExampleSources.SettingKeysInDocumentationOrder())
         {
-            var heading = key == ExampleSources.BuiltInSwitchKey ? "## " : "### ";
-            Assert.That(markdown, Does.Contain(heading + key),
-                $"Examples.md has no section for '{key}'");
+            var heading = "## " + ExamplesMdGenerator.UiNameOf(key);
+            Assert.That(markdown, Does.Contain(heading),
+                $"Examples.md has no section for '{key}' (heading '{heading}')");
+
+            Assert.That(markdown, Does.Contain("`[resharper_]" + MdTestUtil.EditorConfigKeyOf(key) + "`"),
+                $"Examples.md has no property-names line for '{key}'");
 
             foreach (var value in MdTestUtil.ValuesOf(key))
             {

@@ -13,11 +13,12 @@ namespace TBN.Alignator.Tests.Examples;
 /// <summary>
 ///     Renders <c>docs/Examples.md</c>: one section per example key -
 ///     the built-in <c>INT_ALIGN_INVOCATIONS</c> switch first, then every public field of
-///     <see cref="AlignatorSettingsKey"/> alphabetically - with the key name, its .editorconfig
-///     alias (<see cref="EditorConfigEntryAliasAttribute"/>) and its settings-UI text
-///     (<see cref="SettingsEntryAttribute"/>), followed by the before/after example loaded from
-///     the embedded <c>TBN.Alignator.Examples.&lt;KEY&gt;.cs</c> / <c>.cs.gold</c> resources of the
-///     Alignator assembly, so the document always mirrors the single source of truth.
+///     <see cref="AlignatorSettingsKey"/> in logical groups - in the layout of the JetBrains
+///     .editorconfig property pages: the settings-UI name as heading, then the property names
+///     (the .editorconfig key, <see cref="EditorConfigEntryAliasAttribute"/>), the possible values
+///     and one example per value (the formatted after code) loaded from the embedded
+///     <c>TBN.Alignator.Examples.&lt;KEY&gt;.cs</c> (shared before) / <c>&lt;KEY&gt;.&lt;value&gt;.cs.gold</c>
+///     resources of the Alignator assembly, so the document always mirrors the single source of truth.
 /// </summary>
 public static class ExamplesMdGenerator
 {
@@ -82,12 +83,17 @@ public static class ExamplesMdGenerator
 
         Line(sb, "# Alignator Examples");
         Line(sb, "");
-        Line(sb, "One before/after code example per Alignator setting, grouped by where the setting applies.");
+        Line(sb, "One section per Alignator setting, in the layout of the JetBrains .editorconfig property");
+        Line(sb, "pages - one example per value showing the formatted (after) code. Settings are grouped");
+        Line(sb, "by where they apply (bold labels). Every Alignator alignment additionally requires the");
+        Line(sb, "built-in ReSharper switch `int_align_invocations` - shown first. A showcase with");
+        Line(sb, "@formatter directives closes the document.");
         Line(sb, "");
         Line(sb, "<!--");
         Line(sb, "  Generated file - do not edit by hand. The examples are the embedded resources");
-        Line(sb, "  TBN.Alignator.Examples.<KEY>.cs (before) / <KEY>.cs.gold (after) of the Alignator assembly -");
-        Line(sb, "  the single source of truth shared by the settings page, the tests and this document.");
+        Line(sb, "  TBN.Alignator.Examples.<KEY>.cs (shared before) / <KEY>.<value>.cs.gold (per-value after)");
+        Line(sb, "  of the Alignator assembly - the single source of truth shared by the settings page,");
+        Line(sb, "  the tests and this document.");
         Line(sb, "  Regenerate with ALIGNATOR_REGENERATE_EXAMPLES_MD=1:");
         Line(sb, "  dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter \"FullyQualifiedName~ExamplesMdTest\"");
         Line(sb, "-->");
@@ -98,17 +104,18 @@ public static class ExamplesMdGenerator
 
         foreach (var (heading, keys) in Groups)
         {
+            // The group label is bold text, not a heading - the '##' level belongs to the settings.
             Line(sb, "");
-            Line(sb, "## " + heading);
+            Line(sb, "**" + heading + "**");
+            Line(sb, "");
 
             foreach (var key in keys)
             {
+                Section(sb, "##", key);
                 Line(sb, "");
-                Section(sb, "###", key);
             }
         }
 
-        Line(sb, "");
         Showcase(sb);
 
         return sb.ToString();
@@ -199,27 +206,54 @@ public static class ExamplesMdGenerator
                ?? throw new InvalidOperationException($"Field '{key}' has no SettingsEntry attribute.");
     }
 
+    /// <summary>
+    ///     The settings-UI name used as a section heading - the same name the Rider settings UI
+    ///     shows for the property: the real Rider name of the built-in switch
+    ///     ("Invocations of the same method"), the <see cref="SettingsEntryAttribute"/> description otherwise.
+    /// </summary>
+    public static string UiNameOf(string key)
+    {
+        if (key == ExampleSources.BuiltInSwitchKey)
+        {
+            return "Invocations of the same method";
+        }
+
+        return SettingsUiText(key);
+    }
+
+    // One section per setting, exactly in the layout of the JetBrains .editorconfig property
+    // pages: '## <UI name>', '### Property names:', '### Possible values:', '### Examples:' -
+    // then one labeled code block per value, the default marked at its example label only.
     private static void Section(StringBuilder sb, string headingLevel, string key)
     {
         var defaultValue = DefaultValueOf(key);
         var values       = ValuesOf(key);
 
-        Line(sb, headingLevel + " " + key);
+        Line(sb, headingLevel + " " + UiNameOf(key));
         Line(sb, "");
-        Line(sb, "| Key | `" + key + "` |");
-        Line(sb, "|---|---|");
-        Line(sb, "| EditorConfig | `" + EditorConfigKeyOf(key) + "` |");
-        Line(sb, "| Settings UI | " + SettingsUiText(key) + " |");
-        Line(sb, "| Values | " + string.Join(" · ", values.Select(value => "`" + value + "`")) + " |");
+        Line(sb, "### Property names:");
+        Line(sb, "");
+        Line(sb, "`[resharper_]" + EditorConfigKeyOf(key) + "`");
+        Line(sb, "");
+        Line(sb, "### Possible values:");
+        Line(sb, "");
+        Line(sb, string.Join(" | ", values.Select(value => "`" + value + "`")));
+        Line(sb, "");
+        Line(sb, "### Examples:");
         Line(sb, "");
 
-        // First the default value (the "before" look), then one after block per non-default value.
-        CodeBlock(sb, "**Before** (`" + defaultValue + "`, default)", AlignatorExamples.GetAfter(key, defaultValue));
+        // One labeled code block per value, default first - the default is marked here only.
+        var first = true;
 
-        foreach (var value in values.Where(value => value != defaultValue))
+        foreach (var value in values)
         {
-            Line(sb, "");
-            CodeBlock(sb, "**After** (`" + value + "`)", AlignatorExamples.GetAfter(key, value));
+            if (!first)
+            {
+                Line(sb, "");
+            }
+
+            first = false;
+            CodeBlock(sb, "`" + value + "`" + (value == defaultValue ? " (default)" : ""), AlignatorExamples.GetAfter(key, value));
         }
     }
 }
