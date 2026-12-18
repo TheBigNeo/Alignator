@@ -1,13 +1,77 @@
 [*.cs]
-insert_final_newline                              = true
-indent_style                                      = space
-indent_size                                       = 4
-max_line_length                                   = 400
+insert_final_newline                                     = true
+indent_style                                             = space
+indent_size                                              = 4
+max_line_length                                          = 400
+
+# Code Formatting
+int_align_variables                                      = true
+int_align_assignments                                    = true
+int_align_invocations                                    = true
+
+# ReSharper properties
+resharper_braces_for_ifelse                              = required
+resharper_braces_for_for                                 = required
+resharper_braces_for_foreach                             = required
+resharper_braces_for_while                               = required
+resharper_braces_for_dowhile                             = required
+resharper_braces_for_using                               = required
+resharper_braces_for_lock                                = required
+resharper_braces_for_fixed                               = required
+resharper_place_simple_embedded_statement_on_same_line   = never
+resharper_place_simple_embedded_block_on_same_line       = false
+resharper_trailing_comma_in_multiline_lists              = true
+resharper_static_members_qualify_members                 = none
+resharper_arguments_literal                              = named
+resharper_instance_members_qualify_declared_in           = base_class
+resharper_int_align_fields                               = true
+resharper_int_align_properties                           = true
+resharper_place_expr_property_on_single_line             = true
+
+resharper_xmldoc_indent_text                             = one_indent
+resharper_xmldoc_space_before_self_closing               = false
+
+# Microsoft .NET properties
+csharp_preferred_modifier_order                          = file, public, protected, override, internal, new, private, abstract, virtual, closed, sealed, readonly, static, safe, extern, unsafe, volatile, async, required:suggestion
 
 
-int_align_variables                               = true
-resharper_int_align_assignments                   = true
-resharper_int_align_invocations                   = true
+# Inspection
+resharper_class_can_be_sealed_global_highlighting        = warning
+resharper_class_can_be_sealed_local_highlighting         = warning
+resharper_convert_to_primary_constructor_highlighting    = none
+resharper_loop_can_be_converted_to_query_highlighting    = none
+resharper_enforce_do_while_statement_braces_highlighting = suggestion
+resharper_enforce_fixed_statement_braces_highlighting    = suggestion
+resharper_enforce_foreach_statement_braces_highlighting  = suggestion
+resharper_enforce_for_statement_braces_highlighting      = suggestion
+resharper_enforce_if_statement_braces_highlighting       = suggestion
+resharper_enforce_lock_statement_braces_highlighting     = suggestion
+resharper_enforce_using_statement_braces_highlighting    = suggestion
+resharper_enforce_while_statement_braces_highlighting    = suggestion
 
-resharper_class_can_be_sealed_global_highlighting = warning
-resharper_class_can_be_sealed_local_highlighting  = warning
+
+######################################
+#### Alignator.Tests and Examples ####
+######################################
+
+# Test data and example files are before/after snippets (gold-comparison tests).
+# Treat them as generated: Rider must not reformat or inspect them,
+# a code cleanup would change the pairs and break the tests.
+[{src/dotnet/Alignator.Tests/test/data/CodeFormatter/CSharp/**.{cs,cs.gold},src/dotnet/Alignator/Examples/**.{cs,cs.gold}}]
+indent_size                                            = 2
+int_align_variables                                    = false
+generated_code                                         = true
+
+resharper_inconsistent_naming_highlighting             = none
+resharper_arrange_type_member_modifiers_highlighting   = none
+resharper_unused_type_global_highlighting              = none
+resharper_unused_member_local_highlighting             = none
+resharper_unused_variable_highlighting                 = none
+resharper_class_can_be_sealed_global_highlighting      = none
+
+# ReSharper properties
+resharper_align_multiline_array_and_object_initializer = false
+resharper_allow_far_alignment                          = false
+resharper_csharp_align_multiline_argument              = false
+
+

@@ -12,9 +12,8 @@ For developers and AI agents working **on** Alignator. User-facing docs: [README
 
 #### Alignment rules
 
-- All alignment logic lives in [AlignArgumentsProviderBase.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignArgumentsProviderBase.cs) and its seven context subclasses
-  (`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`, `NamedArgumentsProvider`, `CollectionInitializerArgumentsProvider`,
-  `ObjectInitializerArgumentsProvider`, `WithExpressionAssignmentsProvider`): each extends `CSharpFormatterInfoProviderPart` via the shared base; together they register 21 `IntAlignRule` rules with priority `100_000` (runs after standard formatting).
+- All alignment logic lives in [AlignArgumentsProviderBase.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignArgumentsProviderBase.cs) and its eight context subclasses (`ConstructorArgumentsProvider`, `FunctionArgumentsProvider`, `AttributeArgumentsProvider`, `NamedArgumentsProvider`, `CollectionInitializerArgumentsProvider`,
+  `ObjectInitializerArgumentsProvider`, `WithExpressionAssignmentsProvider`, `PropertyAttributesProvider`): each extends `CSharpFormatterInfoProviderPart` via the shared base; together they register the alignment rules with priority `100_000` (runs after standard formatting).
 - Rules require the built-in `int_align_invocations` switch (`CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS`) — no Alignator alignment without it.
   The settings page shows this switch at the top of the Alignator group.
 - Named-argument alignment takes precedence: comma and paren rules stand back for calls and attribute lists that use named arguments, so no line is padded twice.
@@ -30,27 +29,9 @@ For developers and AI agents working **on** Alignator. User-facing docs: [README
 - [AlignatorSettingsKey.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsKey.cs) — 16 entries with `[EditorConfigEntryAlias]` → `csharp_alignator_*` keys.
 - UI: [AlignatorSettingsSchema.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsSchema.cs) ("Alignator align arguments" page part, live previews).
 
-| Name (Setting UI)                                            | Type                    | `.editorconfig` key                                            | Enum Value                                      |
-|--------------------------------------------------------------|-------------------------|----------------------------------------------------------------|-------------------------------------------------|
-| Align invocation arguments in columns *(built-in, required)* | `bool`                  | `int_align_invocations`                                        | `CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS` |
-| Align arguments in constructor                               | `AlignPosition`         | `csharp_alignator_align_constructor_arguments`                 | `ALIGN_CONSTRUCTOR_ARGUMENTS`                   |
-| Align argument in function                                   | `AlignPosition`         | `csharp_alignator_align_function_arguments`                    | `ALIGN_FUNCTION_ARGUMENTS`                      |
-| Align arguments in attribute                                 | `AlignPosition`         | `csharp_alignator_align_attribute_arguments`                   | `ALIGN_ATTRIBUTE_ARGUMENTS`                     |
-| Align first argument in constructor                          | `FirstArgumentPosition` | `csharp_alignator_align_constructor_arguments_first`           | `ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST`             |
-| Align first argument in function                             | `FirstArgumentPosition` | `csharp_alignator_align_function_arguments_first`              | `ALIGN_FUNCTION_ARGUMENTS_FIRST`                |
-| Align first argument in attribute                            | `FirstArgumentPosition` | `csharp_alignator_align_attribute_arguments_first`             | `ALIGN_ATTRIBUTE_ARGUMENTS_FIRST`               |
-| Align closing parenthesis in attribute                       | `bool`                  | `csharp_alignator_align_attribute_arguments_closing_paren`     | `ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN`       |
-| Align closing parenthesis in function                        | `bool`                  | `csharp_alignator_align_function_arguments_closing_paren`      | `ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN`        |
-| Align argument names                                         | `bool`                  | `csharp_alignator_align_arguments_named`                       | `ALIGN_ARGUMENTS_NAMED`                         |
-| Align key-values in collection initializer                   | `AlignPosition`         | `csharp_alignator_align_collection_initializer_key_values`     | `ALIGN_COLLECTION_INITIALIZER_KEY_VALUES`       |
-| Align closing braces in collection initializer               | `bool`                  | `csharp_alignator_align_collection_initializer_closing_braces` | `ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES`   |
-| Align opening braces in object initializer                  | `OpeningBracePosition`   | `csharp_alignator_align_object_initializer_opening_braces`    | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES`       |
-| Align opening braces in declared object initializers        | `bool`                  | `csharp_alignator_align_object_initializer_opening_braces_declared` | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED` |
-| Align assignments in object initializer                     | `bool`                  | `csharp_alignator_align_object_initializer_assignments`      | `ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS`          |
-| Align closing braces in object initializer                  | `bool`                  | `csharp_alignator_align_object_initializer_closing_braces`   | `ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES`       |
-| Align assignments in with expression                         | `bool`                  | `csharp_alignator_align_with_expression_assignments`           | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`             |
-
-- **Enum Value** is the settings key used in code — `INT_*` fields on `AlignatorSettingsKey`, the built-in switch on `CSharpFormatSettingsKey`.
+The full settings table — UI text, type, `.editorconfig` key, settings-store key, default — lives in
+[AGENTS.md](AGENTS.md#configuration) as a generated, test-verified section (`DocsFreshnessTest`),
+and [docs/Examples.md](docs/Examples.md) lists every key next to its before/after example.
 
 ##### `AlignPosition` (arguments after the first)
 
@@ -70,8 +51,7 @@ For developers and AI agents working **on** Alignator. User-facing docs: [README
 
 The first-argument settings are independent of the comma settings: both can be enabled at the same time —
 the first-argument setting pads the parenthesis gap, the comma setting pads the comma gaps.
-The `csharp_alignator_align_collection_initializer_key_values` setting uses `AlignPosition` only
-(dictionary-style entries have no parentheses).
+The `csharp_alignator_align_collection_initializer_key_values` setting uses `AlignPosition` only (dictionary-style entries have no parentheses).
 
 ##### `bool`
 
@@ -80,21 +60,41 @@ The `csharp_alignator_align_collection_initializer_key_values` setting uses `Ali
 | `True`       | `true`          |
 | `False`      | `false`         |
 
+## Alignator examples (docs/Examples.md)
+
+- Single source of truth: one pair `src/dotnet/Alignator/Examples/<KEY>.cs` (before) / `<KEY>.cs.gold` (after) per setting — `<KEY>` is the `AlignatorSettingsKey` field name, plus `INT_ALIGN_INVOCATIONS` for the built-in switch. The pairs are embedded as resources `TBN.Alignator.Examples.<KEY>.cs[.gold]` in the Alignator assembly (see the `EmbeddedResource` ItemGroup in [Examples.props](src/dotnet/Alignator/Examples.props), imported by both `Alignator.csproj` and `Alignator.Rider.csproj`; the same folder is excluded from compilation, so no code may live there).
+- The same files are shared by the settings-page previews (`AlignatorSettingsSchema` loads them via [AlignatorExamples.cs](src/dotnet/Alignator/Helpers/AlignatorExamples.cs) `GetBefore`), the tests (`ExampleResourcesTest`, `ExampleFormattingTest`, `ShowcaseFormattingTest`, `SettingsSchemaExamplesTest`) and the generated [docs/Examples.md](docs/Examples.md).
+- Regenerate `docs/Examples.md` from the embedded resources:
+
+  ```bash
+  ALIGNATOR_REGENERATE_EXAMPLES_MD=1 dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter "FullyQualifiedName~ExamplesMdTest"
+  ```
+- The generated sections in the other Markdown files (the README.md `examples` section, the AGENTS.md
+  `settings-table` and `editorconfig-block`) are marked with hidden `<!-- alignator:... -->` tags and
+  verified byte-identical by `DocsFreshnessTest` (`DocsGenerator` renders them from the same sources).
+  Regenerate them with:
+
+  ```bash
+  ALIGNATOR_REGENERATE_DOCS=1 dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter "FullyQualifiedName~DocsFreshnessTest"
+  ```
+
+- Keep Jurassic Park dinosaur names in the examples (see [AGENTS.md](AGENTS.md)).
+
 ## Where to find what
 
-| Topic                                         | Where                                                                                                                                            |
-|-----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-| .NET solution (plugin + tests)                | [Alignator.sln](Alignator.sln)                                                                                                                   |
-| Gradle build (`buildPlugin`, `publishPlugin`) | [build.gradle.kts](build.gradle.kts)                                                                                                             |
-| Plugin version, SDK version                   | [gradle.properties](gradle.properties)                                                                                                           |
-| `SdkVersion` (sync with `ProductVersion`)     | [src/dotnet/Plugin.props](src/dotnet/Plugin.props)                                                                                               |
-| Rider plugin descriptor                       | [src/rider/main/resources/META-INF/plugin.xml](src/rider/main/resources/META-INF/plugin.xml)                                                     |
-| Release notes source                          | [CHANGELOG.md](CHANGELOG.md)                                                                                                                     |
-| .NET-only pack/publish via MSBuild            | [publishPlugin.ps1](publishPlugin.ps1), [buildPlugin.ps1](buildPlugin.ps1)                                                                       |
-| Workflow rules for implementation tasks       | [docs/PlanRules.md](docs/PlanRules.md)                                                                                                           |
-| AI agent rules (incl. dinosaur names)         | [AGENTS.md](AGENTS.md)                                                                                                                           |
+| Topic                                         | Where                                                                                                                                                                              |
+|-----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| .NET solution (plugin + tests)                | [Alignator.sln](Alignator.sln)                                                                                                                                                     |
+| Gradle build (`buildPlugin`, `publishPlugin`) | [build.gradle.kts](build.gradle.kts)                                                                                                                                               |
+| Plugin version, SDK version                   | [gradle.properties](gradle.properties)                                                                                                                                             |
+| `SdkVersion` (sync with `ProductVersion`)     | [src/dotnet/Plugin.props](src/dotnet/Plugin.props)                                                                                                                                 |
+| Rider plugin descriptor                       | [src/rider/main/resources/META-INF/plugin.xml](src/rider/main/resources/META-INF/plugin.xml)                                                                                       |
+| Release notes source                          | [CHANGELOG.md](CHANGELOG.md)                                                                                                                                                       |
+| .NET-only pack/publish via MSBuild            | [publishPlugin.ps1](publishPlugin.ps1), [buildPlugin.ps1](buildPlugin.ps1)                                                                                                         |
+| Workflow rules for implementation tasks       | [docs/PlanRules.md](docs/PlanRules.md)                                                                                                                                             |
+| AI agent rules (incl. dinosaur names)         | [AGENTS.md](AGENTS.md)                                                                                                                                                             |
 | Formatter tests                               | [Formatting tests](src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/) — one test class per context + `MixedContextsFormattingTest` + `AllSettingsAtOnceCoverageTest` |
-| Test data (`.cs` / `.cs.gold` pairs)          | [test/data](src/dotnet/Alignator.Tests/test/data/CodeFormatter/CSharp/AlignArguments/)                                                           |
+| Test data (`.cs` / `.cs.gold` pairs)          | [test/data](src/dotnet/Alignator.Tests/test/data/CodeFormatter/CSharp/AlignArguments/)                                                                                             |
 
 ## Build and test
 
