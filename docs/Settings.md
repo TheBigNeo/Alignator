@@ -67,16 +67,16 @@ csharp_alignator_align_with_expression_assignments                = false
 ```ini
 [*.cs]
 # Built-in switch: required for every Alignator alignment
-int_align_invocations                                     = true
+int_align_invocations                                    = true
 
-csharp_alignator_align_constructor_arguments              = space_after_comma
-csharp_alignator_align_function_arguments                 = space_after_comma
-csharp_alignator_align_collection_initializer_key_values  = space_after_comma
-csharp_alignator_align_object_initializer_assignments     = true
-csharp_alignator_align_object_initializer_closing_braces  = true
-csharp_alignator_align_object_initializer_opening_braces  = space_after_brace
-csharp_alignator_align_properties_with_attributes         = true
-csharp_alignator_align_with_expression_assignments        = true
+csharp_alignator_align_constructor_arguments             = space_after_comma
+csharp_alignator_align_function_arguments                = space_after_comma
+csharp_alignator_align_collection_initializer_key_values = space_after_comma
+csharp_alignator_align_object_initializer_assignments    = true
+csharp_alignator_align_object_initializer_closing_braces = true
+csharp_alignator_align_object_initializer_opening_braces = space_after_brace
+csharp_alignator_align_properties_with_attributes        = true
+csharp_alignator_align_with_expression_assignments       = true
 ```
 
 <!-- /alignator:editorconfig-recommended -->
