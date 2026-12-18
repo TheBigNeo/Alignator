@@ -32,6 +32,71 @@ public static class ExampleSources
         "README_SHOWCASE_SPACE_BEFORE_COMMA",
     };
 
+    // Combined examples: plain KEY.cs / KEY.cs.gold pairs (like the showcase pairs) that show one
+    // setting combined with another - rendered into docs/Examples.md as '#### Combined:' blocks
+    // after the matching setting's section, and gold-tested in ExampleFormattingTest.
+    public const string CombinedKeyPrefix = "COMBINED_";
+
+    private static readonly string[] CombinedKeyNames =
+    {
+        "COMBINED_CONSTRUCTOR_ARGUMENTS_FIRST",
+        "COMBINED_FUNCTION_ARGUMENTS_FIRST",
+        "COMBINED_OBJECT_INITIALIZER_CLOSING_BRACES",
+        "COMBINED_OBJECT_INITIALIZER_OPENING_BRACES",
+    };
+
+    /// <summary>
+    ///     The combined example keys in display order.
+    /// </summary>
+    public static IEnumerable<string> CombinedKeys()
+    {
+        return CombinedKeyNames;
+    }
+
+    /// <summary>
+    ///     The settings key a combined example is rendered after in docs/Examples.md
+    ///     (COMBINED_CONSTRUCTOR_ARGUMENTS_FIRST renders after ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST).
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, string> CombinedToSettingKey =
+        new Dictionary<string, string>
+        {
+            ["COMBINED_CONSTRUCTOR_ARGUMENTS_FIRST"]        = "ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST",
+            ["COMBINED_FUNCTION_ARGUMENTS_FIRST"]           = "ALIGN_FUNCTION_ARGUMENTS_FIRST",
+            ["COMBINED_OBJECT_INITIALIZER_CLOSING_BRACES"]   = "ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES",
+            ["COMBINED_OBJECT_INITIALIZER_OPENING_BRACES"]   = "ALIGN_OBJECT_INITIALIZER_OPENING_BRACES",
+        };
+
+    /// <summary>
+    ///     The settings each combined example enables, as (key, value) pairs - the same pairs the
+    ///     ExampleFormattingTest sets via [TestSetting] and docs/Examples.md shows in the
+    ///     '#### Combined:' settings fence, so test and docs can never drift apart.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, (string Key, object Value)[]> CombinedScenarioSettings =
+        new Dictionary<string, (string, object)[]>
+        {
+            ["COMBINED_CONSTRUCTOR_ARGUMENTS_FIRST"] = new[]
+            {
+                ("ALIGN_CONSTRUCTOR_ARGUMENTS",       (object)AlignPosition.SpaceAfterComma),
+                ("ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST", (object)FirstArgumentPosition.SpaceAfterParenthese),
+            },
+            ["COMBINED_FUNCTION_ARGUMENTS_FIRST"] = new[]
+            {
+                ("ALIGN_FUNCTION_ARGUMENTS",      (object)AlignPosition.SpaceAfterComma),
+                ("ALIGN_FUNCTION_ARGUMENTS_FIRST", (object)FirstArgumentPosition.SpaceAfterParenthese),
+            },
+            ["COMBINED_OBJECT_INITIALIZER_CLOSING_BRACES"] = new[]
+            {
+                ("ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES", (object)true),
+                ("ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS",    (object)true),
+            },
+            ["COMBINED_OBJECT_INITIALIZER_OPENING_BRACES"] = new[]
+            {
+                ("ALIGN_OBJECT_INITIALIZER_OPENING_BRACES", (object)OpeningBracePosition.SpaceAfterBrace),
+                ("ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS",    (object)true),
+                ("ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES", (object)true),
+            },
+        };
+
     /// <summary>
     ///     The README showcase example keys in display order.
     /// </summary>
@@ -142,6 +207,12 @@ public static class ExampleSources
                 // Showcase pairs are plain KEY.cs / KEY.cs.gold; every scenario formats the
                 // same shared 'before' (SharedShowcaseBeforeKey), only the gold differs.
                 File.WriteAllText(Path.Combine(examplesDir, key + ".cs"),      AlignatorExamples.GetBefore(SharedShowcaseBeforeKey));
+                File.WriteAllText(Path.Combine(examplesDir, key + ".cs.gold"), AlignatorExamples.GetAfter(key));
+            }
+            else if (key.StartsWith(CombinedKeyPrefix, StringComparison.Ordinal))
+            {
+                // Combined pairs are plain KEY.cs / KEY.cs.gold with their own 'before'.
+                File.WriteAllText(Path.Combine(examplesDir, key + ".cs"),      AlignatorExamples.GetBefore(key));
                 File.WriteAllText(Path.Combine(examplesDir, key + ".cs.gold"), AlignatorExamples.GetAfter(key));
             }
             else

@@ -24,9 +24,9 @@ namespace TBN.Alignator.Tests.Examples;
 /// </summary>
 public static class DocsGenerator
 {
-    public const string TagPrefix            = "<!-- alignator:";
-    public const string CloseTagPrefix       = "<!-- /alignator:";
-    public const string TagSuffix            = " -->";
+    public const string TagPrefix                  = "<!-- alignator:";
+    public const string CloseTagPrefix             = "<!-- /alignator:";
+    public const string TagSuffix                  = " -->";
     public const string SettingsTableTag           = "settings-table";
     public const string EditorConfigBlockTag       = "editorconfig-block";
     public const string EditorConfigRecommendedTag = "editorconfig-recommended";
@@ -118,45 +118,78 @@ public static class DocsGenerator
     }
 
     /// <summary>
-    ///     The .editorconfig block of one profile, every key in documentation order:
-    ///     <c>defaults</c> renders each key's default value; <c>recommended</c> and <c>all</c>
-    ///     render every Alignator setting enabled (bool keys <c>true</c>, enum keys their
-    ///     <c>space_after_*</c> value) plus the built-in switch on.
-    ///     The recommendation currently equals 'everything on' - when the recommended set
-    ///     changes, adjust <see cref="ProfileValueOf"/> for the recommended profile only.
+    ///     The recommended .editorconfig profile: an explicit subset of keys with their recommended
+    ///     values - keys not listed keep their default (<c>do_not_change</c> / <c>false</c>).
+    ///     Rendered into the 'editorconfig-recommended' section of docs/Settings.md.
+    /// </summary>
+    private static readonly (string Key, string Value)[] RecommendedProfile =
+    {
+        (ExampleSources.BuiltInSwitchKey, "true"),
+        ("ALIGN_CONSTRUCTOR_ARGUMENTS", "space_after_comma"),
+        ("ALIGN_FUNCTION_ARGUMENTS", "space_after_comma"),
+        ("ALIGN_COLLECTION_INITIALIZER_KEY_VALUES", "space_after_comma"),
+        ("ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS", "true"),
+        ("ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES", "true"),
+        ("ALIGN_OBJECT_INITIALIZER_OPENING_BRACES", "space_after_brace"),
+        ("ALIGN_PROPERTIES_WITH_ATTRIBUTES", "true"),
+        ("ALIGN_WITH_EXPRESSION_ASSIGNMENTS", "true"),
+    };
+
+    /// <summary>
+    ///     The .editorconfig block of one profile, keys in documentation order with the '=' column
+    ///     aligned: <c>defaults</c> renders every key's default value; <c>recommended</c> renders
+    ///     the <see cref="RecommendedProfile"/> subset; <c>all</c> renders every Alignator setting
+    ///     enabled (bool keys <c>true</c>, enum keys their <c>space_after_*</c> value) plus the
+    ///     built-in switch on.
     /// </summary>
     public static string RenderEditorConfigBlock(string profile)
     {
+        IEnumerable<(string Key, string Value)> entries;
+        switch (profile)
+        {
+            case EditorConfigProfile.Defaults:
+                entries = new[] { (ExampleSources.BuiltInSwitchKey, DefaultValueOf(ExampleSources.BuiltInSwitchKey)) }
+                    .Concat(ExampleSources.AlignatorSettingKeys().Select(key => (key, DefaultValueOf(key))));
+                break;
+            case EditorConfigProfile.Recommended:
+                entries = RecommendedProfile;
+                break;
+            default:
+                entries = new[] { (ExampleSources.BuiltInSwitchKey, "true") }
+                    .Concat(ExampleSources.AlignatorSettingKeys().Select(key => (key, AllOnValueOf(key))));
+                break;
+        }
+
+        var rows  = entries.Select(entry => (EditorConfigKeyOf(entry.Key), entry.Value)).ToList();
+        var width = rows.Max(row => row.Item1.Length);
+
         var sb = new StringBuilder();
         Line(sb, "```ini");
         Line(sb, "[*.cs]");
         Line(sb, "# Built-in switch: required for every Alignator alignment");
-        Line(sb, EditorConfigKeyOf(ExampleSources.BuiltInSwitchKey) + " = " + ProfileValueOf(ExampleSources.BuiltInSwitchKey, profile));
-        Line(sb, "");
-        foreach (var key in ExampleSources.AlignatorSettingKeys())
+        for (var i = 0; i < rows.Count; i++)
         {
-            Line(sb, EditorConfigKeyOf(key) + " = " + ProfileValueOf(key, profile));
+            if (i == 1)
+            {
+                Line(sb, "");
+            }
+
+            Line(sb, rows[i].Item1.PadRight(width) + " = " + rows[i].Item2);
         }
 
         Line(sb, "```");
         return sb.ToString();
     }
 
-    private static string ProfileValueOf(string key, string profile)
+    // The 'everything on' value of a key: true for bool, the space_after_* variant for enums.
+    private static string AllOnValueOf(string key)
     {
-        if (profile == EditorConfigProfile.Defaults)
-        {
-            return DefaultValueOf(key);
-        }
-
-        // recommended and all: everything on.
         var raw = RawDefaultValue(key);
         if (raw is bool)
         {
             return "true";
         }
 
-        // Enum keys: the space_after_* value - the variant that pads after the delimiter.
         return ValuesOf(key).First(value => value.StartsWith("space_after", StringComparison.Ordinal));
     }
 
@@ -186,7 +219,7 @@ public static class DocsGenerator
         var gold  = AlignatorExamples.GetAfter(key);
         var lines = gold.Replace("\r\n", "\n").Split('\n');
         // Drop trailing empty entries (a trailing newline in the resource).
-        var last = lines.Length - 1;
+        var last  = lines.Length - 1;
         while (last >= 0 && lines[last].Length == 0)
         {
             last--;
@@ -247,11 +280,11 @@ public static class DocsGenerator
                 throw new InvalidOperationException($"Missing '{closeTag}' for the '{TagPrefix}{name}{TagSuffix}' tag at offset {openStart}.");
             }
 
-            var closeEnd = closeStart + closeTag.Length;
+            var closeEnd     = closeStart + closeTag.Length;
             // The content spans from the end of the open tag's line to the start of the close tag's line.
             var contentStart = SkipNewLine(markdown, openEnd);
             // An empty section (tags on adjacent lines) has no newline of its own before the close tag.
-            var contentEnd = Math.Max(TrimNewLineBefore(markdown, closeStart), contentStart);
+            var contentEnd   = Math.Max(TrimNewLineBefore(markdown, closeStart), contentStart);
 
             sections.Add(new Section(
                 name,

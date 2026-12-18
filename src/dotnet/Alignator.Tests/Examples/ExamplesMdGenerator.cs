@@ -80,6 +80,22 @@ public static class ExamplesMdGenerator
         ["README_SHOWCASE_SPACE_BEFORE_COMMA"] = "Alignator: space_before_comma, all settings on",
     };
 
+    // Optional per-setting info callouts rendered as '[!NOTE]' blocks after '#### Possible values:'.
+    // Any settings key can get one - add an entry here; keys without an entry render none.
+    private static readonly Dictionary<string, string[]> InfoCallouts = new()
+    {
+        ["ALIGN_CONSTRUCTOR_ARGUMENTS"] = new[]
+        {
+            "Unlike the built-in ReSharper `int_align_invocations` option, Alignator also aligns arguments across *different* classes.",
+            "To also align the first argument (the gap around the opening parenthesis), see [Align first argument in constructor](#align-first-argument-in-constructor).",
+        },
+        ["ALIGN_FUNCTION_ARGUMENTS"] = new[]
+        {
+            "Unlike the built-in ReSharper `int_align_invocations` option, Alignator also aligns across *different* methods.",
+            "To also align the first argument (the gap around the opening parenthesis), see [Align first argument in function](#align-first-argument-in-function).",
+        },
+    };
+
     private static string DirectiveLine(string key, object value)
     {
         return "// @formatter:" + EditorConfigKeyOf(key) + " " + ValueText(value);
@@ -93,11 +109,11 @@ public static class ExamplesMdGenerator
             "ALIGN_ARGUMENTS_NAMED",
             "ALIGN_ATTRIBUTE_ARGUMENTS", "ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN", "ALIGN_ATTRIBUTE_ARGUMENTS_FIRST",
             "ALIGN_CONSTRUCTOR_ARGUMENTS", "ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST",
-            "ALIGN_FUNCTION_ARGUMENTS", "ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN", "ALIGN_FUNCTION_ARGUMENTS_FIRST",
+            "ALIGN_FUNCTION_ARGUMENTS", "ALIGN_FUNCTION_ARGUMENTS_FIRST", "ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN",
         }),
         ("Collection and object initializers", new[]
         {
-            "ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES", "ALIGN_COLLECTION_INITIALIZER_KEY_VALUES",
+            "ALIGN_COLLECTION_INITIALIZER_KEY_VALUES", "ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES",
             "ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS", "ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES",
             "ALIGN_OBJECT_INITIALIZER_OPENING_BRACES", "ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED",
         }),
@@ -290,6 +306,22 @@ public static class ExamplesMdGenerator
         Line(sb, "");
         Line(sb, string.Join(" | ", values.Select(value => "`" + value + "`")));
         Line(sb, "");
+
+        // Optional per-setting info callouts - one '[!NOTE]' block per entry.
+        if (InfoCallouts.TryGetValue(key, out var callouts))
+        {
+            foreach (var callout in callouts)
+            {
+                Line(sb, "> [!NOTE]");
+                foreach (var calloutLine in callout.Replace("\r\n", "\n").Split('\n'))
+                {
+                    Line(sb, "> " + calloutLine);
+                }
+
+                Line(sb, "");
+            }
+        }
+
         Line(sb, "#### Examples:");
         Line(sb, "");
 
@@ -305,6 +337,32 @@ public static class ExamplesMdGenerator
 
             first = false;
             CodeBlock(sb, "`" + value + "`" + (value == defaultValue ? " (default)" : ""), AlignatorExamples.GetAfter(key, value));
+        }
+
+        // A combined example (this setting together with another) renders after the value blocks.
+        var combinedKey = ExampleSources.CombinedToSettingKey.FirstOrDefault(pair => pair.Value == key).Key;
+        if (combinedKey != null)
+        {
+            Line(sb, "");
+            Line(sb, "#### Combined:");
+            Line(sb, "");
+            Line(sb, "```");
+            foreach (var (settingKey, settingValue) in ExampleSources.CombinedScenarioSettings[combinedKey])
+            {
+                Line(sb, EditorConfigKeyOf(settingKey) + " = " + ValueText(settingValue));
+            }
+
+            Line(sb, "```");
+            Line(sb, "");
+            Line(sb, "```csharp");
+            var combined = AlignatorExamples.GetAfter(combinedKey);
+            sb.Append(combined);
+            if (!combined.EndsWith("\n"))
+            {
+                sb.Append(NewLine);
+            }
+
+            Line(sb, "```");
         }
     }
 }

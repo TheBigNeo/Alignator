@@ -4,6 +4,16 @@ indent_style                                             = space
 indent_size                                              = 4
 max_line_length                                          = 400
 
+# Alignator
+csharp_alignator_align_constructor_arguments             = space_after_comma
+csharp_alignator_align_function_arguments                = space_after_comma
+csharp_alignator_align_collection_initializer_key_values = space_after_comma
+csharp_alignator_align_object_initializer_assignments    = true
+csharp_alignator_align_object_initializer_closing_braces = true
+csharp_alignator_align_object_initializer_opening_braces = space_after_brace
+csharp_alignator_align_properties_with_attributes        = true
+csharp_alignator_align_with_expression_assignments       = true
+
 # Code Formatting
 int_align_variables                                      = true
 int_align_assignments                                    = true
@@ -61,6 +71,25 @@ resharper_enforce_while_statement_braces_highlighting    = suggestion
 indent_size                                            = 2
 int_align_variables                                    = false
 generated_code                                         = true
+
+# Turn all Alignator settings off
+csharp_alignator_align_arguments_named                            = false
+csharp_alignator_align_attribute_arguments                        = do_not_change
+csharp_alignator_align_attribute_arguments_closing_paren          = false
+csharp_alignator_align_attribute_arguments_first                  = do_not_change
+csharp_alignator_align_collection_initializer_closing_braces      = false
+csharp_alignator_align_collection_initializer_key_values          = do_not_change
+csharp_alignator_align_constructor_arguments                      = do_not_change
+csharp_alignator_align_constructor_arguments_first                = do_not_change
+csharp_alignator_align_function_arguments                         = do_not_change
+csharp_alignator_align_function_arguments_closing_paren           = false
+csharp_alignator_align_function_arguments_first                   = do_not_change
+csharp_alignator_align_object_initializer_assignments             = false
+csharp_alignator_align_object_initializer_closing_braces          = false
+csharp_alignator_align_object_initializer_opening_braces          = do_not_change
+csharp_alignator_align_object_initializer_opening_braces_declared = false
+csharp_alignator_align_properties_with_attributes                 = false
+csharp_alignator_align_with_expression_assignments                = false
 
 resharper_inconsistent_naming_highlighting             = none
 resharper_arrange_type_member_modifiers_highlighting   = none

@@ -26,6 +26,28 @@ public class ExampleResourcesTest
         Assert.That(AlignatorExamples.GetAfter(key),  Is.Not.Empty, $"'after' example of '{key}' is empty");
     }
 
+    [TestCaseSource(typeof(ExampleSources), nameof(ExampleSources.CombinedKeys))]
+    public void TestCombinedResourcesExist(string key)
+    {
+        Assert.DoesNotThrow(() => AlignatorExamples.GetBefore(key), $"Missing 'before' example for '{key}'");
+        Assert.DoesNotThrow(() => AlignatorExamples.GetAfter(key),  $"Missing 'after' example for '{key}'");
+        Assert.That(AlignatorExamples.GetBefore(key), Is.Not.Empty, $"'before' example of '{key}' is empty");
+        Assert.That(AlignatorExamples.GetAfter(key),  Is.Not.Empty, $"'after' example of '{key}' is empty");
+    }
+
+    [Test]
+    public void TestCombinedKeysMapToSettingKeys()
+    {
+        // Every combined key must render after an existing setting section in docs/Examples.md.
+        foreach (var pair in ExampleSources.CombinedToSettingKey)
+        {
+            Assert.That(ExampleSources.SettingKeys(), Does.Contain(pair.Value),
+                $"Combined key '{pair.Key}' maps to unknown setting key '{pair.Value}'");
+            Assert.That(ExampleSources.CombinedScenarioSettings.Keys, Does.Contain(pair.Key),
+                $"Combined key '{pair.Key}' has no scenario settings");
+        }
+    }
+
     [Test]
     public void TestShowcaseBeforeFilesAreIdentical()
     {

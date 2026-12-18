@@ -280,10 +280,6 @@ public void RegisterDinosaur(string name, string nickname)
 > [!NOTE]
 > Unlike the built-in ReSharper `int_align_invocations` option, Alignator also aligns arguments across *different* classes.
 
-> [!NOTE]
-> To also align the first argument (the gap around the opening parenthesis),
-> see [Align first argument in constructor](#align-first-argument-in-constructor).
-
 #### Examples:
 
 `do_not_change` (default)
@@ -294,14 +290,12 @@ static void DefinedType()
   var sortIndex = 1;
 
   var tRex = new Tyrannosaurus("T-Rex", "Carnivore", 8000, true, Diet.Carnivore, "Jurassic Park");
+  var blue = new Tyrannosaurus("Blue",  "Carnivore", 150,  true, Diet.Carnivore, "Jurassic World");
+  var echo = new Tyrannosaurus("Echo",  "Carnivore", 120,  true, Diet.Carnivore, null);
   var moros = new Moros("Moros", "Carnivore", 70, true, Diet.Carnivore, null);
   var raptor = new Velociraptor("Raptor", "Carnivore", 150, true, Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
-  var trike = new Triceratops("Triceratops", "Herbi", 9000, false, Diet.Herbi) { Height = 3 };
+  var trike = new Triceratops("Trike", "Herbi", 9000, false, Diet.Herbi, null) { Height = 3 };
   var ankylo = new Brachiosaurus("Ankylo", "Herbi", 6000, false, 250) { Description = "Armored" };
-  var brachio = new Tyrannosaurus("Brachio", "Herbi", 30000, false) { Description = "Long neck" };
-  var galli = new Velociraptor("Gallimimus", "Omnivore", 200, true, 4444);
-  var spino = new Triceratops("Spino", "Carnivore", 7000, true, Diet.Carnivore, null);
-  var diloph = new Brachiosaurus("Dilophosaurus", "Carnivore", 500, true, Diet.Carnivore, null);
 }
 
 static void TargetType()
@@ -309,14 +303,12 @@ static void TargetType()
   var sortIndex = 1;
 
   Tyrannosaurus tRex = new("T-Rex", "Carnivore", 8000, true, Diet.Carnivore, "Jurassic Park");
+  Tyrannosaurus blue = new("Blue", "Carnivore", 150, true, Diet.Carnivore, "Jurassic World");
+  Tyrannosaurus echo = new("Echo", "Carnivore", 120, true, Diet.Carnivore, null);
   Moros moros = new("Moros", "Carnivore", 70, true, Diet.Carnivore, null);
   Velociraptor raptor = new("Raptor", "Carnivore", 150, true, Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
-  Triceratops trike = new("Triceratops", "Herbi", 9000, false, Diet.Herbi) { Height = 3 };
+  Triceratops trike = new("Trike", "Herbi", 9000, false, Diet.Herbi, null) { Height = 3 };
   Brachiosaurus ankylo = new("Ankylo", "Herbi", 6000, false, 250) { Description = "Armored" };
-  Tyrannosaurus brachio = new("Brachio", "Herbi", 30000, false) { Description = "Long neck" };
-  Velociraptor galli = new("Gallimimus", "Omnivore", 200, true, 4444);
-  Triceratops spino = new("Spino", "Carnivore", 7000, true, Diet.Carnivore, null);
-  Brachiosaurus diloph = new("Dilophosaurus", "Carnivore", 500, true, Diet.Carnivore, null);
 }
 ```
 
@@ -327,26 +319,26 @@ static void DefinedType()
 {
   var sortIndex = 1;
 
-  var tRex = new Tyrannosaurus("T-Rex",  "Carnivore", 8000, true,  Diet.Carnivore, "Jurassic Park");
-  var blue = new Tyrannosaurus("Blue",   "Carnivore", 150,  true,  Diet.Carnivore, "Jurassic World");
-  var echo = new Tyrannosaurus("Echo",   "Carnivore", 120,  true,  Diet.Carnivore, null);
-  var moros = new Moros("Moros",          "Carnivore", 70,   true,  Diet.Carnivore, null);
+  var tRex = new Tyrannosaurus("T-Rex",    "Carnivore", 8000, true,  Diet.Carnivore, "Jurassic Park");
+  var blue = new Tyrannosaurus("Blue",     "Carnivore", 150,  true,  Diet.Carnivore, "Jurassic World");
+  var echo = new Tyrannosaurus("Echo",     "Carnivore", 120,  true,  Diet.Carnivore, null);
+  var moros = new Moros("Moros",           "Carnivore", 70,   true,  Diet.Carnivore, null);
   var raptor = new Velociraptor("Raptor",  "Carnivore", 150,  true,  Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
   var trike = new Triceratops("Trike",     "Herbi",     9000, false, Diet.Herbi,     null) { Height = 3 };
-  var ankylo = new Brachiosaurus("Ankylo", "Herbi",    6000, false, 250,            null) { Description = "Armored" };
+  var ankylo = new Brachiosaurus("Ankylo", "Herbi",     6000, false, 250) { Description = "Armored" };
 }
 
 static void TargetType()
 {
   var sortIndex = 1;
 
-  Tyrannosaurus tRex = new("T-Rex",  "Carnivore", 8000, true,  Diet.Carnivore, "Jurassic Park");
-  Tyrannosaurus blue = new("Blue",  "Carnivore", 150,  true,  Diet.Carnivore, "Jurassic World");
-  Tyrannosaurus echo = new("Echo",  "Carnivore", 120,  true,  Diet.Carnivore, null);
-  Moros moros = new("Moros",        "Carnivore", 70,   true,  Diet.Carnivore, null);
-  Velociraptor raptor = new("Raptor", "Carnivore", 150, true,  Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
-  Triceratops trike = new("Trike",   "Herbi",     9000, false, Diet.Herbi,     null) { Height = 3 };
-  Brachiosaurus ankylo = new("Ankylo", "Herbi",   6000, false, 250,           null) { Description = "Armored" };
+  Tyrannosaurus tRex = new("T-Rex",    "Carnivore", 8000, true,  Diet.Carnivore, "Jurassic Park");
+  Tyrannosaurus blue = new("Blue",     "Carnivore", 150,  true,  Diet.Carnivore, "Jurassic World");
+  Tyrannosaurus echo = new("Echo",     "Carnivore", 120,  true,  Diet.Carnivore, null);
+  Moros moros = new("Moros",           "Carnivore", 70,   true,  Diet.Carnivore, null);
+  Velociraptor raptor = new("Raptor",  "Carnivore", 150,  true,  Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
+  Triceratops trike = new("Trike",     "Herbi",     9000, false, Diet.Herbi,     null) { Height = 3 };
+  Brachiosaurus ankylo = new("Ankylo", "Herbi",     6000, false, 250) { Description = "Armored" };
 }
 ```
 
@@ -357,30 +349,26 @@ static void DefinedType()
 {
   var sortIndex = 1;
 
-  var tRex = new Tyrannosaurus("T-Rex"          , "Carnivore", 8000 , true , Diet.Carnivore, "Jurassic Park");
-  var moros = new Moros("Moros"                 , "Carnivore", 70   , true , Diet.Carnivore, null);
-  var raptor = new Velociraptor("Raptor"        , "Carnivore", 150  , true , Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
-  var trike = new Triceratops("Triceratops"     , "Herbi"    , 9000 , false, Diet.Herbi) { Height = 3 };
-  var ankylo = new Brachiosaurus("Ankylo"       , "Herbi"    , 6000 , false, 250) { Description = "Armored" };
-  var brachio = new Tyrannosaurus("Brachio"     , "Herbi"    , 30000, false) { Description = "Long neck" };
-  var galli = new Velociraptor("Gallimimus"     , "Omnivore" , 200  , true, 4444);
-  var spino = new Triceratops("Spino"           , "Carnivore", 7000 , true, Diet.Carnivore, null);
-  var diloph = new Brachiosaurus("Dilophosaurus", "Carnivore", 500  , true, Diet.Carnivore, null);
+  var tRex = new Tyrannosaurus("T-Rex"   , "Carnivore", 8000, true , Diet.Carnivore, "Jurassic Park");
+  var blue = new Tyrannosaurus("Blue"    , "Carnivore", 150 , true , Diet.Carnivore, "Jurassic World");
+  var echo = new Tyrannosaurus("Echo"    , "Carnivore", 120 , true , Diet.Carnivore, null);
+  var moros = new Moros("Moros"          , "Carnivore", 70  , true , Diet.Carnivore, null);
+  var raptor = new Velociraptor("Raptor" , "Carnivore", 150 , true , Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
+  var trike = new Triceratops("Trike"    , "Herbi"    , 9000, false, Diet.Herbi    , null) { Height = 3 };
+  var ankylo = new Brachiosaurus("Ankylo", "Herbi"    , 6000, false, 250) { Description = "Armored" };
 }
 
 static void TargetType()
 {
   var sortIndex = 1;
 
-  Tyrannosaurus tRex = new("T-Rex"          , "Carnivore", 8000 , true , Diet.Carnivore, "Jurassic Park");
-  Moros moros = new("Moros"                 , "Carnivore", 70   , true , Diet.Carnivore, null);
-  Velociraptor raptor = new("Raptor"        , "Carnivore", 150  , true , Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
-  Triceratops trike = new("Triceratops"     , "Herbi"    , 9000 , false, Diet.Herbi) { Height = 3 };
-  Brachiosaurus ankylo = new("Ankylo"       , "Herbi"    , 6000 , false, 250) { Description = "Armored" };
-  Tyrannosaurus brachio = new("Brachio"     , "Herbi"    , 30000, false) { Description = "Long neck" };
-  Velociraptor galli = new("Gallimimus"     , "Omnivore" , 200  , true, 4444);
-  Triceratops spino = new("Spino"           , "Carnivore", 7000 , true, Diet.Carnivore, null);
-  Brachiosaurus diloph = new("Dilophosaurus", "Carnivore", 500  , true, Diet.Carnivore, null);
+  Tyrannosaurus tRex = new("T-Rex"   , "Carnivore", 8000, true , Diet.Carnivore, "Jurassic Park");
+  Tyrannosaurus blue = new("Blue"    , "Carnivore", 150 , true , Diet.Carnivore, "Jurassic World");
+  Tyrannosaurus echo = new("Echo"    , "Carnivore", 120 , true , Diet.Carnivore, null);
+  Moros moros = new("Moros"          , "Carnivore", 70  , true , Diet.Carnivore, null);
+  Velociraptor raptor = new("Raptor" , "Carnivore", 150 , true , Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
+  Triceratops trike = new("Trike"    , "Herbi"    , 9000, false, Diet.Herbi    , null) { Height = 3 };
+  Brachiosaurus ankylo = new("Ankylo", "Herbi"    , 6000, false, 250) { Description = "Armored" };
 }
 ```
 
@@ -438,25 +426,25 @@ static void DefinedType()
 #### Combined:
 
 ```
-csharp_alignator_align_constructor_arguments       = space_after_comma
+csharp_alignator_align_constructor_arguments = space_after_comma
 csharp_alignator_align_constructor_arguments_first = space_after_parenthese
 ```
 
 ```csharp
 static void DefinedType()
 {
-  var tRex = new Tyrannosaurus( "T-Rex",         "Carnivore", 8000, true, Diet.Carnivore, "Jurassic Park");
+  var tRex = new Tyrannosaurus(  "T-Rex",         "Carnivore", 8000, true, Diet.Carnivore, "Jurassic Park");
   var moros = new Moros(         "Moros",         "Carnivore", 70,   true, Diet.Carnivore, null);
   var raptor = new Velociraptor( "Raptor",        "Carnivore", 150,  true, Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
-  var diloph = new Brachiosaurus( "Dilophosaurus", "Carnivore", 500, true, Diet.Carnivore, null);
+  var diloph = new Brachiosaurus("Dilophosaurus", "Carnivore", 500,  true, Diet.Carnivore, null);
 }
 
 static void TargetType()
 {
-  Tyrannosaurus tRex = new( "T-Rex",         "Carnivore", 8000, true, Diet.Carnivore, "Jurassic Park");
+  Tyrannosaurus tRex = new(  "T-Rex",         "Carnivore", 8000, true, Diet.Carnivore, "Jurassic Park");
   Moros moros = new(         "Moros",         "Carnivore", 70,   true, Diet.Carnivore, null);
   Velociraptor raptor = new( "Raptor",        "Carnivore", 150,  true, Diet.Carnivore, "Jurassic Park 2 - The Lost World") { Height = 2 };
-  Brachiosaurus diloph = new( "Dilophosaurus", "Carnivore", 500, true, Diet.Carnivore, null);
+  Brachiosaurus diloph = new("Dilophosaurus", "Carnivore", 500,  true, Diet.Carnivore, null);
 }
 ```
 
@@ -474,8 +462,7 @@ static void TargetType()
 > Unlike the built-in ReSharper `int_align_invocations` option, Alignator also aligns across *different* methods.
 
 > [!NOTE]
-> To also align the first argument (the gap around the opening parenthesis),
-> see [Align first argument in function](#align-first-argument-in-function).
+> To also align the first argument (the gap around the opening parenthesis), see [Align first argument in function](#align-first-argument-in-function).
 
 #### Examples:
 
@@ -485,7 +472,6 @@ static void TargetType()
 static void CallFunctions()
 {
   Caller.FeedDinosaurs("T-Rex",  "Raptor",        "Moros",         "Triceratops");
-  Caller.FeedDinosaurs("Ankylo", "Tyrannosaurus", "Indominus rex", "Brachio");
   Caller.FeedDinosaurs("Ankylo", "Tyrannosaurus", "Indominus rex", "Brachio");
   Caller.TrackPack("Gallimimus", "Indor", "Carno", "Spino");
   Caller.FeedDinosaurs("Veloci", "Baryo", "Moso", "Dilophosaurus");
@@ -503,7 +489,6 @@ static void CallFunctions()
 {
   Caller.FeedDinosaurs("T-Rex",      "Raptor",        "Moros",         "Triceratops");
   Caller.FeedDinosaurs("Ankylo",     "Tyrannosaurus", "Indominus rex", "Brachio");
-  Caller.FeedDinosaurs("Ankylo",     "Tyrannosaurus", "Indominus rex", "Brachio");
   Caller.TrackPack("Gallimimus",     "Indor",         "Carno",         "Spino");
   Caller.FeedDinosaurs("Veloci",     "Baryo",         "Moso",          "Dilophosaurus");
   Caller.CountHerdInPaddock("T-Rex", "Raptor",        "Moros",         "Triceratops");
@@ -519,7 +504,6 @@ static void CallFunctions()
 static void CallFunctions()
 {
   Caller.FeedDinosaurs("T-Rex"     , "Raptor"       , "Moros"        , "Triceratops");
-  Caller.FeedDinosaurs("Ankylo"    , "Tyrannosaurus", "Indominus rex", "Brachio");
   Caller.FeedDinosaurs("Ankylo"    , "Tyrannosaurus", "Indominus rex", "Brachio");
   Caller.TrackPack("Gallimimus"    , "Indor"        , "Carno"        , "Spino");
   Caller.FeedDinosaurs("Veloci"    , "Baryo"        , "Moso"         , "Dilophosaurus");
@@ -578,7 +562,7 @@ static void CallFunctions()
 #### Combined:
 
 ```
-csharp_alignator_align_function_arguments       = space_after_comma
+csharp_alignator_align_function_arguments = space_after_comma
 csharp_alignator_align_function_arguments_first = space_after_parenthese
 ```
 
@@ -820,7 +804,7 @@ static void Paddock()
 
 ```
 csharp_alignator_align_object_initializer_closing_braces = true
-csharp_alignator_align_object_initializer_assignments    = true
+csharp_alignator_align_object_initializer_assignments = true
 ```
 
 ```csharp
@@ -828,9 +812,9 @@ static void Paddock()
 {
   Tyrannosaurus[] paddock =
   [
-    new Tyrannosaurus("T-Rex") { Height      = 2, Description = "Alpha"         },
-    new Tyrannosaurus("Velociraptor") { Height      = 1, Description = "Beta"    },
-    new Tyrannosaurus("Indominus Rex") { Height      = 4, Description = "Hybrid" },
+    new Tyrannosaurus("T-Rex") { Height         = 2                         },
+    new Tyrannosaurus("Velociraptor") { Height  = 1, Description = "Beta"   },
+    new Tyrannosaurus("Indominus Rex") { Height = 4, Description = "Hybrid" },
   ];
 }
 ```
@@ -893,7 +877,7 @@ static void Paddock()
 
 ```
 csharp_alignator_align_object_initializer_opening_braces = space_after_brace
-csharp_alignator_align_object_initializer_assignments    = true
+csharp_alignator_align_object_initializer_assignments = true
 csharp_alignator_align_object_initializer_closing_braces = true
 ```
 
@@ -902,9 +886,9 @@ static void Paddock()
 {
   Tyrannosaurus[] paddock =
   [
-    new Tyrannosaurus("T-Rex")         {          Height      = 2, Description = "Alpha"  },
-    new Tyrannosaurus("Velociraptor")  {          Height      = 1, Description = "Beta"   },
-    new Tyrannosaurus("Indominus Rex") {          Height      = 4, Description = "Hybrid" },
+    new Tyrannosaurus("T-Rex") {         Height = 2, Description = "Alpha"  },
+    new Tyrannosaurus("Velociraptor") {  Height = 1, Description = "Beta"   },
+    new Tyrannosaurus("Indominus Rex") { Height = 4, Description = "Hybrid" },
   ];
 }
 ```
@@ -926,15 +910,15 @@ static void Paddock()
 ```csharp
 static void Paddock()
 {
-  Velociraptor raptor = new("Raptor", "Carnivore", 150, true, Diet.Carnivore, "Jurassic Park") { Height = 2, Weight = 150 };
-  Triceratops trike = new("Triceratops", "Herbi", 9000, false, Diet.Herbi, null) { Height = 3, Weight = 9000 };
+  Velociraptor raptor = new("Raptor", "Carnivore", 150, true, Diet.Carnivore, "Jurassic Park") { Height = 2 };
+  Triceratops trike = new("Triceratops", "Herbi", 9000, false, Diet.Herbi, null) { Height = 3 };
 }
 
 class Paddock
 {
-  private Velociraptor _raptor = new Velociraptor("Raptor", "Carnivore", 150) { Height = 2, Weight = 150 };
-  private Triceratops _trike = new Triceratops("Triceratops", "Herbi", 9000) { Height = 3, Weight = 9000 };
-  public Tyrannosaurus TRex { get; } = new Tyrannosaurus("T-Rex", "Carnivore", 8000) { Height = 5, Weight = 8000 };
+  private Velociraptor _raptor = new Velociraptor("Raptor", "Carnivore", 150) { Height = 2 };
+  private Triceratops _trike = new Triceratops("Triceratops", "Herbi", 9000) { Height = 3 };
+  public Tyrannosaurus TRex { get; } = new Tyrannosaurus("T-Rex", "Carnivore", 8000) { Height = 5 };
 }
 ```
 
@@ -943,15 +927,15 @@ class Paddock
 ```csharp
 static void Paddock()
 {
-  Velociraptor raptor = new("Raptor", "Carnivore", 150, true, Diet.Carnivore, "Jurassic Park") { Height = 2, Weight = 150 };
-  Triceratops trike = new("Triceratops", "Herbi", 9000, false, Diet.Herbi, null)               { Height = 3, Weight = 9000 };
+  Velociraptor raptor = new("Raptor", "Carnivore", 150, true, Diet.Carnivore, "Jurassic Park") { Height = 2 };
+  Triceratops trike = new("Triceratops", "Herbi", 9000, false, Diet.Herbi, null)               { Height = 3 };
 }
 
 class Paddock
 {
-  private Velociraptor _raptor = new Velociraptor("Raptor", "Carnivore", 150)        { Height = 2, Weight = 150 };
-  private Triceratops _trike = new Triceratops("Triceratops", "Herbi", 9000)         { Height = 3, Weight = 9000 };
-  public Tyrannosaurus TRex { get; } = new Tyrannosaurus("T-Rex", "Carnivore", 8000) { Height = 5, Weight = 8000 };
+  private Velociraptor _raptor = new Velociraptor("Raptor", "Carnivore", 150)        { Height = 2 };
+  private Triceratops _trike = new Triceratops("Triceratops", "Herbi", 9000)         { Height = 3 };
+  public Tyrannosaurus TRex { get; } = new Tyrannosaurus("T-Rex", "Carnivore", 8000) { Height = 5 };
 }
 ```
 

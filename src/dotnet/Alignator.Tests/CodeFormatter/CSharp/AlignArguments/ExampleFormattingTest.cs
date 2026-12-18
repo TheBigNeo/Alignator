@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using JetBrains.ReSharper.Psi.CSharp.CodeStyle.FormatSettings;
 using JetBrains.ReSharper.TestFramework;
 using NUnit.Framework;
@@ -21,8 +22,45 @@ namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), true)]
 public class ExampleFormattingTest : MaterializedExamplesTestBase
 {
-    protected override IEnumerable<string> ExampleKeys => ExampleSources.SettingKeys();
+    protected override IEnumerable<string> ExampleKeys => ExampleSources.SettingKeys().Concat(ExampleSources.CombinedKeys());
     protected override string              TempDirName => "Alignator.Tests.Examples";
+
+    // Combined examples: the setting together with another one - one test per COMBINED_* pair,
+    // with the same settings docs/Examples.md lists in its '#### Combined:' fence
+    // (see ExampleSources.CombinedScenarioSettings, so test and docs cannot drift apart).
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_CONSTRUCTOR_ARGUMENTS),       AlignPosition.SpaceAfterComma)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceAfterParenthese)]
+    public void TestCOMBINED_CONSTRUCTOR_ARGUMENTS_FIRST()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS),      AlignPosition.SpaceAfterComma)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_FUNCTION_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceAfterParenthese)]
+    public void TestCOMBINED_FUNCTION_ARGUMENTS_FIRST()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES), true)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS),    true)]
+    public void TestCOMBINED_OBJECT_INITIALIZER_CLOSING_BRACES()
+    {
+        DoNamedTest2();
+    }
+
+    [Test]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_OPENING_BRACES), OpeningBracePosition.SpaceAfterBrace)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS),    true)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES),  true)]
+    public void TestCOMBINED_OBJECT_INITIALIZER_OPENING_BRACES()
+    {
+        DoNamedTest2();
+    }
 
     [Test]
     [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), false)]
