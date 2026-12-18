@@ -20,16 +20,16 @@ public static class ExampleSources
 {
     public const string BuiltInSwitchKey = "INT_ALIGN_INVOCATIONS";
 
-    // The README showcase scenarios in display order - one pair per scenario,
-    // rendered into the 'readme-showcase' section of README.md and the showcase
-    // section of docs/Examples.md (there with @formatter directive lines).
+    // The README showcase scenarios in display order - one gold per scenario.
+    // All scenarios share the single 'before' of SharedShowcaseBeforeKey, so the three
+    // README blocks can never drift apart (guarded by ExampleResourcesTest).
+    public const string SharedShowcaseBeforeKey = "README_SHOWCASE_DEFAULT";
+
     private static readonly string[] ShowcaseKeyNames =
     {
         "README_SHOWCASE_DEFAULT",
+        "README_SHOWCASE_SPACE_AFTER_COMMA",
         "README_SHOWCASE_SPACE_BEFORE_COMMA",
-        "README_SHOWCASE_FIRST_SPACE_BEFORE_PAREN",
-        "README_SHOWCASE_FIRST_SPACE_AFTER_PAREN",
-        "README_SHOWCASE_COMBINED",
     };
 
     /// <summary>
@@ -139,8 +139,9 @@ public static class ExampleSources
         {
             if (key.StartsWith("README_SHOWCASE_", StringComparison.Ordinal))
             {
-                // Showcase pairs are plain KEY.cs / KEY.cs.gold.
-                File.WriteAllText(Path.Combine(examplesDir, key + ".cs"),      AlignatorExamples.GetBefore(key));
+                // Showcase pairs are plain KEY.cs / KEY.cs.gold; every scenario formats the
+                // same shared 'before' (SharedShowcaseBeforeKey), only the gold differs.
+                File.WriteAllText(Path.Combine(examplesDir, key + ".cs"),      AlignatorExamples.GetBefore(SharedShowcaseBeforeKey));
                 File.WriteAllText(Path.Combine(examplesDir, key + ".cs.gold"), AlignatorExamples.GetAfter(key));
             }
             else

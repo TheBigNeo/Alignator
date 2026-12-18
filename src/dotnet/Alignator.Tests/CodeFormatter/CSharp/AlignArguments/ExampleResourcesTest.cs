@@ -26,6 +26,20 @@ public class ExampleResourcesTest
         Assert.That(AlignatorExamples.GetAfter(key),  Is.Not.Empty, $"'after' example of '{key}' is empty");
     }
 
+    [Test]
+    public void TestShowcaseBeforeFilesAreIdentical()
+    {
+        // All README showcase scenarios format the same 'before' - the per-key .cs resources
+        // must be identical copies of the shared one, so the documented blocks never drift apart.
+        var shared = AlignatorExamples.GetBefore(ExampleSources.SharedShowcaseBeforeKey);
+        foreach (var key in ExampleSources.ShowcaseKeys())
+        {
+            Assert.That(AlignatorExamples.GetBefore(key), Is.EqualTo(shared),
+                $"The 'before' example of '{key}' differs from '{ExampleSources.SharedShowcaseBeforeKey}.cs' - " +
+                "all showcase scenarios must share one 'before' file.");
+        }
+    }
+
     [TestCaseSource(typeof(ExampleSources), nameof(ExampleSources.SettingKeyValues))]
     public void TestSettingValueResourcesExist((string Key, string Value) pair)
     {

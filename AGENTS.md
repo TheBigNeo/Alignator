@@ -229,8 +229,8 @@ and verified byte-identical by `DocsFreshnessTest` — regenerate with `ALIGNATO
 | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`                | `csharp_alignator_align_with_expression_assignments`                | `bool`                  | `false`       | Align assignments in with expression                                                   |
 <!-- /alignator:settings-table -->
 
-**.editorconfig** configuration: see the generated example block in
-[README.md](README.md#configuration-via-editorconfig) (hidden `alignator:` tags,
+**.editorconfig** configuration: see the generated blocks in
+[docs/Settings.md](docs/Settings.md) (hidden `alignator:` tags,
 verified byte-identical by `DocsFreshnessTest`).
 
 **UI Location:** Settings → Code Editing → C# → Code Style → Others → Alignator align arguments
@@ -315,7 +315,7 @@ are embedded as resources (`Examples.props`, loaded via `Helpers/AlignatorExampl
 settings page, the gold tests (`MaterializedExamplesTestBase` materializes them into a temp dir:
 `ExampleFormattingTest`, `ShowcaseFormattingTest`) and the generated docs. The doc generators and their
 freshness tests live in `src/dotnet/Alignator.Tests/Examples/` (`ExamplesMdGenerator` → `docs/Examples.md`,
-`DocsGenerator` → the tagged sections in README.md/AGENTS.md; `ExamplesMdTest`, `DocsFreshnessTest`,
+`DocsGenerator` → the tagged sections in README.md/docs/Settings.md/AGENTS.md; `ExamplesMdTest`, `DocsFreshnessTest`,
 `ExampleResourcesTest`, `SettingsSchemaExamplesTest`).
 
 The root `.editorconfig` section `Alignator.Tests and Examples` sets `indent_size = 2` and `generated_code = true`
@@ -347,6 +347,7 @@ for test data and example files and disables various ReSharper highlighting rule
 | `src/dotnet/Alignator/Examples/` + `Examples.props`                                     | The shared before/after example pairs (`<KEY>.cs` / `<KEY>.<value>.cs.gold`), embedded as resources |
 | `src/dotnet/Alignator.Tests/Examples/`                                               | Doc generators + freshness tests (`ExamplesMdGenerator`, `DocsGenerator`, `ExamplesMdTest`, `DocsFreshnessTest`, ...) |
 | `docs/Examples.md`                                                                   | Generated per-setting examples - regenerate with `ALIGNATOR_REGENERATE_EXAMPLES_MD=1`   |
+| `docs/Settings.md`                                                                   | Generated settings table + .editorconfig blocks - regenerate with `ALIGNATOR_REGENERATE_DOCS=1` |
 | `src/dotnet/Alignator/Alignator.csproj`, `Alignator.Rider.csproj`                   | Same sources, compiled with the `RESHARPER` and `RIDER` defines respectively            |
 | `protocol/`                                                                         | rd-gen protocol definitions (Kotlin/C# codegen), included as the `:protocol` subproject |
 | `src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/*FormattingTest.cs` | The formatter tests — one test class per context + `MixedContextsFormattingTest`        |

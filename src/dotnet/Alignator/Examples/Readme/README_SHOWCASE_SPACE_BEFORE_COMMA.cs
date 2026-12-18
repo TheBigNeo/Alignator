@@ -1,7 +1,40 @@
-static void ShowcaseSpaceBeforeComma()
+[TyrannosaurusTestCase("Tyrannosaurus", "Rex")]
+[RaptorTest("Velociraptor", "Raptor")]
+static void MixedShowcase()
 {
-  // AlignPosition = SpaceBeforeComma
+  // Function calls
   Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
-  Caller.CountHerdInPaddock("Gallimimus", "Indor", "Carno", "Spino");
-  Caller.FeedDinosaurs("Ankylo", "Tyrannosaurus", "Indominus rex", "Brachio");
+  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
+
+  // Constructor calls
+  Tyrannosaurus tRex = new("T-Rex", "Carnivore", 8000, true);
+  Velociraptor raptor = new("Raptor", "Carnivore", 150, true);
+
+  // Named arguments
+  Caller.FeedDinosaurs(rex: "T-Rex",
+    raptor: "Blue",
+    spino: "Spino");
+
+  // Dictionary-style entries
+  Dictionary<string, string> facts = new()
+  {
+    {"Name", "Indominus Rex"},
+    {"Diet", "Carnivore"},
+    {"Period", "Cretaceous"},
+  };
+
+  // Object initializers in a collection
+  Tyrannosaurus[] paddock =
+  [
+    new Tyrannosaurus("T-Rex") { Height = 2, Diet = "Carnivore" },
+    new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
+  ];
+
+  // With expression
+  DinosaurRecord indominus = trex with
+  {
+    Name = "Indominus Rex",
+    Diet = "Carnivore",
+    PaddockNumber = 11,
+  };
 }

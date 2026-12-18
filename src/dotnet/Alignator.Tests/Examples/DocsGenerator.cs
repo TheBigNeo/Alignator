@@ -14,7 +14,8 @@ namespace TBN.Alignator.Tests.Examples;
 ///     <br/>
 ///     A generated section is marked with hidden HTML comment tags on their own lines,
 ///     e.g. <c>&lt;!-- alignator:settings-table --&gt;</c> ... <c>&lt;!-- /alignator:settings-table --&gt;</c>
-///     (supported tags: <c>settings-table</c>, <c>editorconfig-block</c>, <c>examples</c>, <c>readme-showcase</c>).
+///     (supported tags: <c>settings-table</c>, <c>editorconfig-block</c>, <c>editorconfig-recommended</c>,
+///     <c>editorconfig-all</c>, and one <c>readme-showcase-*</c> tag per README showcase scenario).
 ///     <br/>
 ///     The content between the tags is generated from the code - reflection over the public fields of
 ///     <see cref="AlignatorSettingsKey"/> (key name, .editorconfig alias, settings-UI text, type, default value)
@@ -26,28 +27,33 @@ public static class DocsGenerator
     public const string TagPrefix            = "<!-- alignator:";
     public const string CloseTagPrefix       = "<!-- /alignator:";
     public const string TagSuffix            = " -->";
-    public const string SettingsTableTag     = "settings-table";
-    public const string EditorConfigBlockTag = "editorconfig-block";
-    public const string ExamplesTag          = "examples";
+    public const string SettingsTableTag           = "settings-table";
+    public const string EditorConfigBlockTag       = "editorconfig-block";
+    public const string EditorConfigRecommendedTag = "editorconfig-recommended";
+    public const string EditorConfigAllTag         = "editorconfig-all";
 
-    public const string ReadmeShowcaseTag = "readme-showcase";
+    // One 'readme-showcase-<suffix>' tag per README showcase scenario, each rendering the
+    // fenced code block of the matching README_SHOWCASE_* example key's gold file.
+    public const string ReadmeShowcaseTagPrefix = "readme-showcase-";
 
-
-    // The example keys rendered into an 'examples' section (README.md):
-    // function arguments, attributes and a collection initializer cover most settings.
-    public static readonly string[] ExamplesTagKeys =
-    {
-        "ALIGN_FUNCTION_ARGUMENTS",
-        "ALIGN_ATTRIBUTE_ARGUMENTS",
-        "ALIGN_COLLECTION_INITIALIZER_KEY_VALUES",
-    };
+    public static readonly IReadOnlyDictionary<string, string> ReadmeShowcaseTags =
+        new Dictionary<string, string>
+        {
+            ["readme-showcase-default"]      = "README_SHOWCASE_DEFAULT",
+            ["readme-showcase-after-comma"]  = "README_SHOWCASE_SPACE_AFTER_COMMA",
+            ["readme-showcase-before-comma"] = "README_SHOWCASE_SPACE_BEFORE_COMMA",
+        };
 
     public static IEnumerable<string> SupportedTags()
     {
         yield return SettingsTableTag;
         yield return EditorConfigBlockTag;
-        yield return ExamplesTag;
-        yield return ReadmeShowcaseTag;
+        yield return EditorConfigRecommendedTag;
+        yield return EditorConfigAllTag;
+        foreach (var tag in ReadmeShowcaseTags.Keys)
+        {
+            yield return tag;
+        }
     }
 
     /// <summary>
@@ -55,21 +61,27 @@ public static class DocsGenerator
     /// </summary>
     private static readonly Dictionary<string, Func<string>> Renderers = new()
     {
-        [SettingsTableTag]     = RenderSettingsTable,
-        [EditorConfigBlockTag] = RenderEditorConfigBlock,
-        [ExamplesTag]          = RenderExamples,
-        [ReadmeShowcaseTag]    = RenderReadmeShowcase,
+        [SettingsTableTag]           = RenderSettingsTable,
+        [EditorConfigBlockTag]       = () => RenderEditorConfigBlock(EditorConfigProfile.Defaults),
+        [EditorConfigRecommendedTag] = () => RenderEditorConfigBlock(EditorConfigProfile.Recommended),
+        [EditorConfigAllTag]         = () => RenderEditorConfigBlock(EditorConfigProfile.All),
     };
 
     public static string RenderSection(string tag)
     {
-        if (!Renderers.TryGetValue(tag, out var render))
+        if (Renderers.TryGetValue(tag, out var render))
         {
-            throw new InvalidOperationException(
-                $"Unknown alignator tag '{tag}' - supported tags: {string.Join(", ", SupportedTags())}.");
+            return render();
         }
 
-        return render();
+        if (tag.StartsWith(ReadmeShowcaseTagPrefix, StringComparison.Ordinal)
+            && ReadmeShowcaseTags.TryGetValue(tag, out var showcaseKey))
+        {
+            return RenderReadmeShowcaseBlock(showcaseKey);
+        }
+
+        throw new InvalidOperationException(
+            $"Unknown alignator tag '{tag}' - supported tags: {string.Join(", ", SupportedTags())}.");
     }
 
     /// <summary>
@@ -97,103 +109,104 @@ public static class DocsGenerator
         return RenderTable(new[] { "Setting", ".editorconfig key", "Type", "Default", "Settings UI text" }, rows);
     }
 
+    // The .editorconfig profiles rendered into the editorconfig-* sections of docs/Settings.md.
+    private static class EditorConfigProfile
+    {
+        public const string Defaults    = "defaults";
+        public const string Recommended = "recommended";
+        public const string All         = "all";
+    }
+
     /// <summary>
-    ///     The .editorconfig block: every key with its default value, in documentation order.
+    ///     The .editorconfig block of one profile, every key in documentation order:
+    ///     <c>defaults</c> renders each key's default value; <c>recommended</c> and <c>all</c>
+    ///     render every Alignator setting enabled (bool keys <c>true</c>, enum keys their
+    ///     <c>space_after_*</c> value) plus the built-in switch on.
+    ///     The recommendation currently equals 'everything on' - when the recommended set
+    ///     changes, adjust <see cref="ProfileValueOf"/> for the recommended profile only.
     /// </summary>
-    public static string RenderEditorConfigBlock()
+    public static string RenderEditorConfigBlock(string profile)
     {
         var sb = new StringBuilder();
         Line(sb, "```ini");
         Line(sb, "[*.cs]");
         Line(sb, "# Built-in switch: required for every Alignator alignment");
-        Line(sb, EditorConfigKeyOf(ExampleSources.BuiltInSwitchKey) + " = " + DefaultValueOf(ExampleSources.BuiltInSwitchKey));
+        Line(sb, EditorConfigKeyOf(ExampleSources.BuiltInSwitchKey) + " = " + ProfileValueOf(ExampleSources.BuiltInSwitchKey, profile));
         Line(sb, "");
         foreach (var key in ExampleSources.AlignatorSettingKeys())
         {
-            Line(sb, EditorConfigKeyOf(key) + " = " + DefaultValueOf(key));
+            Line(sb, EditorConfigKeyOf(key) + " = " + ProfileValueOf(key, profile));
         }
 
         Line(sb, "```");
         return sb.ToString();
     }
 
-    /// <summary>
-    ///     The 'examples' section: one before/after pair per key of <see cref="ExamplesTagKeys"/>,
-    ///     rendered from the embedded example resources.
-    /// </summary>
-    public static string RenderExamples()
+    private static string ProfileValueOf(string key, string profile)
     {
-        var sb    = new StringBuilder();
-        var first = true;
-        foreach (var key in ExamplesTagKeys)
+        if (profile == EditorConfigProfile.Defaults)
         {
-            if (!first)
-            {
-                Line(sb, "");
-            }
-
-            first = false;
-            Line(sb, "### " + ExamplesMdGenerator.SettingsUiText(key));
-            Line(sb, "");
-            Line(sb, "> `" + EditorConfigKeyOf(key) + "` (`" + key + "`)");
-            Line(sb, "");
-            CodeBlock(sb, "**Before**", AlignatorExamples.GetBefore(key));
-            Line(sb, "");
-            CodeBlock(sb, "**After** (`" + DemonstratedValueOf(key) + "`)", AlignatorExamples.GetAfter(key, DemonstratedValueOf(key)));
+            return DefaultValueOf(key);
         }
 
-        return sb.ToString();
+        // recommended and all: everything on.
+        var raw = RawDefaultValue(key);
+        if (raw is bool)
+        {
+            return "true";
+        }
+
+        // Enum keys: the space_after_* value - the variant that pads after the delimiter.
+        return ValuesOf(key).First(value => value.StartsWith("space_after", StringComparison.Ordinal));
     }
 
     /// <summary>
-    ///     The 'readme-showcase' section of README.md: the showcase scenarios as one csharp code block,
-    ///     rendered from the gold files of the <c>README_SHOWCASE_*</c> example pairs - so the
+    ///     The fenced csharp code block of one README showcase scenario ('readme-showcase-*' tag),
+    ///     rendered from the gold file of the matching <c>README_SHOWCASE_*</c> example pair - so the
     ///     documented block is always exactly what the formatter produces (verified by the
     ///     ShowcaseFormattingTest gold comparisons).
     /// </summary>
-    public static string RenderReadmeShowcase()
+    public static string RenderReadmeShowcaseBlock(string showcaseKey)
     {
-        var sb    = new StringBuilder();
-        var first = true;
+        var sb = new StringBuilder();
         Line(sb, "```csharp");
-        foreach (var key in ExampleSources.ShowcaseKeys())
-        {
-            if (!first)
-            {
-                Line(sb, "");
-            }
-
-            first = false;
-            sb.Append(ShowcaseBody(key)).Append(NewLine);
-        }
-
+        sb.Append(ShowcaseBody(showcaseKey)).Append(NewLine);
         Line(sb, "```");
         TrimTrailingNewLine(sb);
         return sb.ToString();
     }
 
     /// <summary>
-    ///     The body of a showcase example - the gold file without the surrounding method wrapper,
-    ///     dedented by one level - as rendered into the Markdown code blocks.
+    ///     The body of a showcase example - the gold file without the closing brace of the wrapping
+    ///     <c>static void ...() { ... }</c> method (attributes above the method stay in) - as rendered
+    ///     into the Markdown code blocks.
     /// </summary>
     public static string ShowcaseBody(string key)
     {
         var gold  = AlignatorExamples.GetAfter(key);
         var lines = gold.Replace("\r\n", "\n").Split('\n');
-        // The resources wrap the example in 'static void ...() { ... }'; the docs show only the body.
+        // Drop trailing empty entries (a trailing newline in the resource).
+        var last = lines.Length - 1;
+        while (last >= 0 && lines[last].Length == 0)
+        {
+            last--;
+        }
+
+        Array.Resize(ref lines, last + 1);
+        // The resources wrap the example in 'static void ...() { ... }' (optionally with attribute
+        // lines above the method); the docs show everything but the closing brace.
         // Guard the wrapper shape explicitly - a gold file that breaks it must fail loudly here,
         // not render silently wrong into the Markdown.
-        if (lines.Length < 4 || !lines[0].StartsWith("static void ") || lines[1] != "{" || lines[lines.Length - 1] != "}")
+        if (lines.Length < 4 || lines[lines.Length - 1] != "}" || !lines.Any(line => line.StartsWith("static void ")))
         {
             throw new InvalidOperationException(
                 $"Showcase example '{key}' does not have the expected 'static void ...() {{ ... }}' wrapper.");
         }
 
         var sb = new StringBuilder();
-        for (var i = 2; i < lines.Length - 1; i++)
+        for (var i = 0; i < lines.Length - 1; i++)
         {
-            var line = lines[i].StartsWith("  ") ? lines[i].Substring(2) : lines[i];
-            sb.Append(line).Append(NewLine);
+            sb.Append(lines[i]).Append(NewLine);
         }
 
         TrimTrailingNewLine(sb);

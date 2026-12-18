@@ -54,23 +54,27 @@ public class DocsFreshnessTest
         Assert.That(File.Exists(readme), Is.True, $"Missing '{readme}'");
         Assert.That(DocsGenerator.ParseSections(MdTestUtil.ReadTextNoBom(readme)).Count, Is.GreaterThan(0),
             $"no alignator sections found in README.md - mark the generated sections with hidden tags on their own lines " +
-            $"('{DocsGenerator.TagPrefix}examples{DocsGenerator.TagSuffix}' ... '{DocsGenerator.CloseTagPrefix}examples{DocsGenerator.TagSuffix}')");
+            $"('{DocsGenerator.TagPrefix}readme-showcase-default{DocsGenerator.TagSuffix}' ... '{DocsGenerator.CloseTagPrefix}readme-showcase-default{DocsGenerator.TagSuffix}')");
     }
 
     [Test]
-    public void TestReadmeShowcaseSectionMatchesGoldFiles()
+    public void TestReadmeShowcaseSectionsMatchGoldFiles()
     {
         var readme   = Path.Combine(MdTestUtil.RepoRootFromTestDirectory(), "README.md");
         var sections = DocsGenerator.ParseSections(MdTestUtil.ReadTextNoBom(readme));
-        var showcase = sections.FirstOrDefault(section => section.Name == DocsGenerator.ReadmeShowcaseTag);
-        Assert.That(showcase, Is.Not.Null,
-            $"README.md has no '{DocsGenerator.ReadmeShowcaseTag}' section - mark the showcase code block with hidden tags");
-        // The showcase block must be exactly the gold files of the README_SHOWCASE_* pairs -
-        // the same resources the ShowcaseFormattingTest gold comparisons verify.
-        foreach (var key in ExampleSources.ShowcaseKeys())
+
+        // Every 'readme-showcase-*' tag must exist in README.md and contain exactly the gold
+        // content of its README_SHOWCASE_* pair - the same resources the ShowcaseFormattingTest
+        // gold comparisons verify.
+        foreach (var pair in DocsGenerator.ReadmeShowcaseTags)
         {
-            Assert.That(showcase!.Content, Does.Contain(DocsGenerator.ShowcaseBody(key)),
-                $"README.md '{DocsGenerator.ReadmeShowcaseTag}' section does not contain the gold content of '{key}'");
+            var tag  = pair.Key;
+            var key  = pair.Value;
+            var section = sections.FirstOrDefault(candidate => candidate.Name == tag);
+            Assert.That(section, Is.Not.Null,
+                $"README.md has no '{tag}' section - mark the showcase code block with hidden tags");
+            Assert.That(section!.Content, Is.EqualTo(DocsGenerator.RenderSection(tag)),
+                $"README.md '{tag}' section does not match the gold content of '{key}'");
         }
     }
 
