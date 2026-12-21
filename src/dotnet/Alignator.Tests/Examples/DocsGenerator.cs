@@ -98,7 +98,6 @@ public static class DocsGenerator
             var field     = isBuiltIn ? null : Field(key);
             rows.Add(new[]
             {
-                "`" + key + "`",
                 "`" + EditorConfigKeyOf(key) + "`",
                 "`" + (isBuiltIn ? "bool" : TypeName(field!)) + "`",
                 "`" + DefaultValueText(key) + "`",
@@ -106,7 +105,7 @@ public static class DocsGenerator
             });
         }
 
-        return RenderTable(new[] { "Setting", ".editorconfig key", "Type", "Default", "Settings UI text" }, rows);
+        return RenderTable(new[] { "Editorconfig key", "Type", "Default", "Settings UI text" }, rows);
     }
 
     // The .editorconfig profiles rendered into the editorconfig-* sections of docs/Settings.md.
