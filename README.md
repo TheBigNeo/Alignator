@@ -181,7 +181,7 @@ Examples for every setting and value: [docs/Examples.md](docs/Examples.md).
 > it is the same value as in ReSharper's own formatting settings,  
 > so changing it in either place updates the single stored value.
 
-The full settings table (settings-store key, .editorconfig key, type, default, settings-UI text)
+The full settings table (.editorconfig key, type, default, settings-UI text)
 and ready-to-paste `.editorconfig` blocks (defaults / recommended / everything on) live in
 [docs/Settings.md](docs/Settings.md) — generated from the code and verified by a unit test,
 so they can never go stale.
