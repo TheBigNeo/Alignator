@@ -1020,206 +1020,66 @@ static void IndominusRex()
 }
 ```
 
-## Showcase (with @formatter directives)
+## Showcase
 
-The README showcase as one block, each scenario labeled with its settings as `// @formatter:`
-comment lines. Only the built-in `int_align_invocations` switch is a real `@formatter:` tag -
-the `csharp_alignator_*` keys are set via the settings or .editorconfig. The code shown is the
-gold (after) content of the `README_SHOWCASE_*` pairs, verified by the ShowcaseFormattingTest
-gold comparisons.
+One mixed example with all recommended settings on - first the recommended
+`.editorconfig` block, then the resulting code (gold-verified by `ShowcaseFormattingTest`).
+
+```ini
+[*.cs]
+# Built-in switch: required for every Alignator alignment
+int_align_invocations                                    = true
+
+csharp_alignator_align_constructor_arguments             = space_after_comma
+csharp_alignator_align_function_arguments                = space_after_comma
+csharp_alignator_align_collection_initializer_key_values = space_after_comma
+csharp_alignator_align_object_initializer_assignments    = true
+csharp_alignator_align_object_initializer_closing_braces = true
+csharp_alignator_align_object_initializer_opening_braces = space_after_brace
+csharp_alignator_align_properties_with_attributes        = true
+csharp_alignator_align_with_expression_assignments       = true
+```
 
 ```csharp
-// Default Rider/ReSharper
-// @formatter:int_align_invocations true
 [TyrannosaurusTestCase("Tyrannosaurus", "Rex")]
 [RaptorTest("Velociraptor", "Raptor")]
 static void MixedShowcase()
 {
-  // Function calls
-  Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
-  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
+    // Function calls
+    Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
+    Caller.FeedDinosaurs("Indominus Rex", "Raptor", "Moros", "Triceratops");
+    Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
 
-  // Constructor calls
-  Tyrannosaurus tRex = new("T-Rex", "Carnivore", 8000, true);
-  Velociraptor raptor = new("Raptor", "Carnivore", 150, true);
+    // Constructor calls
+    Tyrannosaurus tRex = new("T-Rex", "Carnivore", 8000, true);
+    Velociraptor raptor = new("Raptor", "Carnivore", 150, true);
 
-  // Named arguments
-  Caller.FeedDinosaurs(rex: "T-Rex",
-    raptor: "Blue",
-    spino: "Spino");
+    // Named arguments
+    Caller.FeedDinosaurs(rex: "T-Rex",
+        raptor: "Blue",
+        spino: "Spino");
 
-  // Dictionary-style entries
-  Dictionary<string, string> facts = new()
-  {
-    { "Name", "Indominus Rex" },
-    { "Diet", "Carnivore" },
-    { "Period", "Cretaceous" },
-  };
+    // Dictionary-style entries
+    Dictionary<string, string> facts = new()
+    {
+        { "Name", "Indominus Rex" },
+        { "Diet", "Carnivore" },
+        { "Period", "Cretaceous" },
+    };
 
-  // Object initializers in a collection
-  Tyrannosaurus[] paddock =
-  [
-    new Tyrannosaurus("T-Rex") { Height = 2, Diet = "Carnivore" },
-    new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
-  ];
+    // Object initializers in a collection
+    Tyrannosaurus[] paddock =
+    [
+        new Tyrannosaurus("T-Rex") { Height = 2, Diet = "Carnivore" },
+        new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
+    ];
 
-  // With expression
-  DinosaurRecord indominus = trex with
-  {
-    Name = "Indominus Rex",
-    Diet = "Carnivore",
-    PaddockNumber = 11,
-  };
-
-// Alignator: space_after_comma, all settings on
-// @formatter:int_align_invocations true
-// @formatter:csharp_alignator_align_constructor_arguments space_after_comma
-// @formatter:csharp_alignator_align_constructor_arguments_first space_after_parenthese
-// @formatter:csharp_alignator_align_function_arguments space_after_comma
-// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese
-// @formatter:csharp_alignator_align_attribute_arguments space_after_comma
-// @formatter:csharp_alignator_align_attribute_arguments_first space_after_parenthese
-// @formatter:csharp_alignator_align_collection_initializer_key_values space_after_comma
-// @formatter:csharp_alignator_align_arguments_named true
-// @formatter:csharp_alignator_align_function_arguments_closing_paren true
-// @formatter:csharp_alignator_align_attribute_arguments_closing_paren true
-// @formatter:csharp_alignator_align_collection_initializer_closing_braces true
-// @formatter:csharp_alignator_align_object_initializer_assignments true
-// @formatter:csharp_alignator_align_object_initializer_closing_braces true
-// @formatter:csharp_alignator_align_object_initializer_opening_braces space_after_brace
-// @formatter:csharp_alignator_align_object_initializer_opening_braces_declared true
-// @formatter:csharp_alignator_align_with_expression_assignments true
-[TyrannosaurusTestCase("Tyrannosaurus", "Rex"   )]
-[RaptorTest(           "Velociraptor",  "Raptor")]
-static void MixedShowcase()
-{
-  // Function calls
-  Caller.FeedDinosaurs(                "T-Rex",      "Raptor", "Moros", "Triceratops");
-  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor",  "Carno", "Spino"      );
-
-  // Constructor calls
-  Tyrannosaurus tRex = new( "T-Rex",  "Carnivore", 8000, true);
-  Velociraptor raptor = new("Raptor", "Carnivore", 150,  true);
-
-  // Named arguments
-  Caller.FeedDinosaurs(rex: "T-Rex",
-    raptor:                 "Blue",
-    spino:                  "Spino");
-
-  // Dictionary-style entries
-  Dictionary<string, string> facts = new()
-  {
-    { "Name",   "Indominus Rex" },
-    { "Diet",   "Carnivore"     },
-    { "Period", "Cretaceous"    },
-  };
-
-  // Object initializers in a collection
-  Tyrannosaurus[] paddock =
-  [
-    new Tyrannosaurus("T-Rex") {         Height = 2, Diet = "Carnivore" },
-    new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
-  ];
-
-  // With expression
-  DinosaurRecord indominus = trex with
-  {
-    Name          = "Indominus Rex",
-    Diet          = "Carnivore",
-    PaddockNumber = 11,
-  };
-// @formatter:csharp_alignator_align_with_expression_assignments restore
-// @formatter:csharp_alignator_align_object_initializer_opening_braces_declared restore
-// @formatter:csharp_alignator_align_object_initializer_opening_braces restore
-// @formatter:csharp_alignator_align_object_initializer_closing_braces restore
-// @formatter:csharp_alignator_align_object_initializer_assignments restore
-// @formatter:csharp_alignator_align_collection_initializer_closing_braces restore
-// @formatter:csharp_alignator_align_attribute_arguments_closing_paren restore
-// @formatter:csharp_alignator_align_function_arguments_closing_paren restore
-// @formatter:csharp_alignator_align_arguments_named restore
-// @formatter:csharp_alignator_align_collection_initializer_key_values restore
-// @formatter:csharp_alignator_align_attribute_arguments_first restore
-// @formatter:csharp_alignator_align_attribute_arguments restore
-// @formatter:csharp_alignator_align_function_arguments_first restore
-// @formatter:csharp_alignator_align_function_arguments restore
-// @formatter:csharp_alignator_align_constructor_arguments_first restore
-// @formatter:csharp_alignator_align_constructor_arguments restore
-// @formatter:int_align_invocations restore
-
-// Alignator: space_before_comma, all settings on
-// @formatter:int_align_invocations true
-// @formatter:csharp_alignator_align_constructor_arguments space_before_comma
-// @formatter:csharp_alignator_align_constructor_arguments_first space_after_parenthese
-// @formatter:csharp_alignator_align_function_arguments space_before_comma
-// @formatter:csharp_alignator_align_function_arguments_first space_after_parenthese
-// @formatter:csharp_alignator_align_attribute_arguments space_before_comma
-// @formatter:csharp_alignator_align_attribute_arguments_first space_after_parenthese
-// @formatter:csharp_alignator_align_collection_initializer_key_values space_before_comma
-// @formatter:csharp_alignator_align_arguments_named true
-// @formatter:csharp_alignator_align_function_arguments_closing_paren true
-// @formatter:csharp_alignator_align_attribute_arguments_closing_paren true
-// @formatter:csharp_alignator_align_collection_initializer_closing_braces true
-// @formatter:csharp_alignator_align_object_initializer_assignments true
-// @formatter:csharp_alignator_align_object_initializer_closing_braces true
-// @formatter:csharp_alignator_align_object_initializer_opening_braces space_before_brace
-// @formatter:csharp_alignator_align_object_initializer_opening_braces_declared true
-// @formatter:csharp_alignator_align_with_expression_assignments true
-[TyrannosaurusTestCase("Tyrannosaurus", "Rex"   )]
-[RaptorTest(           "Velociraptor" , "Raptor")]
-static void MixedShowcase()
-{
-  // Function calls
-  Caller.FeedDinosaurs(                "T-Rex"     , "Raptor", "Moros", "Triceratops");
-  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor" , "Carno", "Spino"      );
-
-  // Constructor calls
-  Tyrannosaurus tRex = new( "T-Rex" , "Carnivore", 8000, true);
-  Velociraptor raptor = new("Raptor", "Carnivore", 150 , true);
-
-  // Named arguments
-  Caller.FeedDinosaurs(rex: "T-Rex",
-    raptor:                 "Blue",
-    spino:                  "Spino");
-
-  // Dictionary-style entries
-  Dictionary<string, string> facts = new()
-  {
-    { "Name"  , "Indominus Rex" },
-    { "Diet"  , "Carnivore"     },
-    { "Period", "Cretaceous"    },
-  };
-
-  // Object initializers in a collection
-  Tyrannosaurus[] paddock =
-  [
-    new Tyrannosaurus("T-Rex")         { Height = 2, Diet = "Carnivore" },
-    new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
-  ];
-
-  // With expression
-  DinosaurRecord indominus = trex with
-  {
-    Name          = "Indominus Rex",
-    Diet          = "Carnivore",
-    PaddockNumber = 11,
-  };
-// @formatter:csharp_alignator_align_with_expression_assignments restore
-// @formatter:csharp_alignator_align_object_initializer_opening_braces_declared restore
-// @formatter:csharp_alignator_align_object_initializer_opening_braces restore
-// @formatter:csharp_alignator_align_object_initializer_closing_braces restore
-// @formatter:csharp_alignator_align_object_initializer_assignments restore
-// @formatter:csharp_alignator_align_collection_initializer_closing_braces restore
-// @formatter:csharp_alignator_align_attribute_arguments_closing_paren restore
-// @formatter:csharp_alignator_align_function_arguments_closing_paren restore
-// @formatter:csharp_alignator_align_arguments_named restore
-// @formatter:csharp_alignator_align_collection_initializer_key_values restore
-// @formatter:csharp_alignator_align_attribute_arguments_first restore
-// @formatter:csharp_alignator_align_attribute_arguments restore
-// @formatter:csharp_alignator_align_function_arguments_first restore
-// @formatter:csharp_alignator_align_function_arguments restore
-// @formatter:csharp_alignator_align_constructor_arguments_first restore
-// @formatter:csharp_alignator_align_constructor_arguments restore
-// @formatter:int_align_invocations restore
-
-// @formatter:int_align_invocations restore
+    // With expression
+    DinosaurRecord indominus = trex with
+    {
+        Name = "Indominus Rex",
+        Diet = "Carnivore",
+        PaddockNumber = 11,
+    };
+}
 ```
