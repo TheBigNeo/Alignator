@@ -105,7 +105,7 @@ public static class DocsGenerator
             });
         }
 
-        return RenderTable(new[] { "Editorconfig key", "Type", "Default", "Settings UI text" }, rows);
+        return RenderTable(new[] { ".editorconfig", "Type", "Default", "Settings UI text" }, rows);
     }
 
     // The .editorconfig profiles rendered into the editorconfig-* sections of docs/Settings.md.
@@ -177,6 +177,7 @@ public static class DocsGenerator
         }
 
         Line(sb, "```");
+        TrimTrailingNewLine(sb);
         return sb.ToString();
     }
 
@@ -309,7 +310,12 @@ public static class DocsGenerator
         for (var i = sections.Count - 1; i >= 0; i--)
         {
             var section = sections[i];
-            var block   = section.OpenTag + NewLine + RenderSection(section.Name) + NewLine + section.CloseTag;
+            var content = section.Content;
+            // Keep the file's own padding: a blank line between tag and content stays,
+            // a section without padding stays unpadded.
+            var leading  = content.StartsWith(NewLine, StringComparison.Ordinal) ? NewLine : "";
+            var trailing = content.EndsWith(NewLine, StringComparison.Ordinal) ? NewLine : "";
+            var block    = section.OpenTag + NewLine + leading + RenderSection(section.Name) + trailing + NewLine + section.CloseTag;
             sb.Remove(section.Start, section.End - section.Start);
             sb.Insert(section.Start, block);
         }

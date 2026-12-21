@@ -256,7 +256,7 @@ public static class ExamplesMdGenerator
     {
         if (key == ExampleSources.BuiltInSwitchKey)
         {
-            return "Align invocations (built-in ReSharper switch - required for every Alignator alignment)";
+            return "Align invocations";
         }
 
         return Field(key).GetCustomAttribute<SettingsEntryAttribute>()?.Description

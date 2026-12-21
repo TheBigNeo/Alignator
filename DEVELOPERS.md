@@ -30,7 +30,7 @@ For developers and AI agents working **on** Alignator. User-facing docs: [README
 - UI: [AlignatorSettingsSchema.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsSchema.cs) ("Alignator align arguments" page part, live previews).
 
 The full settings table — UI text, type, `.editorconfig` key, default — lives in
-[AGENTS.md](AGENTS.md#configuration) as a generated, test-verified section (`DocsFreshnessTest`),
+[docs/Settings.md](docs/Settings.md) as a generated, test-verified section (`DocsFreshnessTest`),
 and [docs/Examples.md](docs/Examples.md) lists every key with an example per value.
 
 ##### `AlignPosition` (arguments after the first)

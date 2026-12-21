@@ -7,7 +7,7 @@ The tagged sections of this file are generated from the code and verified byte-i
 
 <!-- alignator:settings-table -->
 
-| .ditorconfig                                                        | Type                    | Default       | Settings UI text                                     |
+| .editorconfig                                                        | Type                    | Default       | Settings UI text                                     |
 |---------------------------------------------------------------------|-------------------------|---------------|------------------------------------------------------|
 | `int_align_invocations`                                             | `bool`                  | `false`       | Align invocations                                    |
 | `csharp_alignator_align_arguments_named`                            | `bool`                  | `false`       | Align argument names                                 |
