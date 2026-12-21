@@ -11,23 +11,23 @@ monk can sleep more peacefully.
 
 ## What it looks like
 
-The same code, three ways:
+The same code with the recommended Alignator settings (the ready-to-paste `.editorconfig`
+block is the `recommended` profile in [docs/Settings.md](docs/Settings.md)):
 
-**Default Rider/ReSharper**
-
-<!-- alignator:readme-showcase-default -->
+<!-- alignator:readme-showcase-recommended -->
 ```csharp
 [TyrannosaurusTestCase("Tyrannosaurus", "Rex")]
 [RaptorTest("Velociraptor", "Raptor")]
 static void MixedShowcase()
 {
   // Function calls
-  Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
-  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
+  Caller.FeedDinosaurs("T-Rex",                      "Raptor", "Moros", "Triceratops");
+  Caller.FeedDinosaurs("Indominus Rex",              "Raptor", "Moros", "Triceratops");
+  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor",  "Carno", "Spino");
 
   // Constructor calls
-  Tyrannosaurus tRex = new("T-Rex", "Carnivore", 8000, true);
-  Velociraptor raptor = new("Raptor", "Carnivore", 150, true);
+  Tyrannosaurus tRex = new("T-Rex",   "Carnivore", 8000, true);
+  Velociraptor raptor = new("Raptor", "Carnivore", 150,  true);
 
   // Named arguments
   Caller.FeedDinosaurs(rex: "T-Rex",
@@ -37,55 +37,9 @@ static void MixedShowcase()
   // Dictionary-style entries
   Dictionary<string, string> facts = new()
   {
-    { "Name", "Indominus Rex" },
-    { "Diet", "Carnivore" },
-    { "Period", "Cretaceous" },
-  };
-
-  // Object initializers in a collection
-  Tyrannosaurus[] paddock =
-  [
-    new Tyrannosaurus("T-Rex") { Height = 2, Diet = "Carnivore" },
-    new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
-  ];
-
-  // With expression
-  DinosaurRecord indominus = trex with
-  {
-    Name = "Indominus Rex",
-    Diet = "Carnivore",
-    PaddockNumber = 11,
-  };
-```
-<!-- /alignator:readme-showcase-default -->
-
-**Alignator with `space_after_comma` (all Alignator settings on)**
-
-<!-- alignator:readme-showcase-after-comma -->
-```csharp
-[TyrannosaurusTestCase("Tyrannosaurus", "Rex"   )]
-[RaptorTest(           "Velociraptor",  "Raptor")]
-static void MixedShowcase()
-{
-  // Function calls
-  Caller.FeedDinosaurs(                "T-Rex",      "Raptor", "Moros", "Triceratops");
-  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor",  "Carno", "Spino"      );
-
-  // Constructor calls
-  Tyrannosaurus tRex = new( "T-Rex",  "Carnivore", 8000, true);
-  Velociraptor raptor = new("Raptor", "Carnivore", 150,  true);
-
-  // Named arguments
-  Caller.FeedDinosaurs(rex: "T-Rex",
-    raptor:                 "Blue",
-    spino:                  "Spino");
-
-  // Dictionary-style entries
-  Dictionary<string, string> facts = new()
-  {
     { "Name",   "Indominus Rex" },
-    { "Diet",   "Carnivore"     },
-    { "Period", "Cretaceous"    },
+    { "Diet",   "Carnivore" },
+    { "Period", "Cretaceous" },
   };
 
   // Object initializers in a collection
@@ -103,60 +57,11 @@ static void MixedShowcase()
     PaddockNumber = 11,
   };
 ```
-<!-- /alignator:readme-showcase-after-comma -->
+<!-- /alignator:readme-showcase-recommended -->
 
-**Alignator with `space_before_comma` (all Alignator settings on)**
-
-<!-- alignator:readme-showcase-before-comma -->
-```csharp
-[TyrannosaurusTestCase("Tyrannosaurus", "Rex"   )]
-[RaptorTest(           "Velociraptor" , "Raptor")]
-static void MixedShowcase()
-{
-  // Function calls
-  Caller.FeedDinosaurs(                "T-Rex"     , "Raptor", "Moros", "Triceratops");
-  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor" , "Carno", "Spino"      );
-
-  // Constructor calls
-  Tyrannosaurus tRex = new( "T-Rex" , "Carnivore", 8000, true);
-  Velociraptor raptor = new("Raptor", "Carnivore", 150 , true);
-
-  // Named arguments
-  Caller.FeedDinosaurs(rex: "T-Rex",
-    raptor:                 "Blue",
-    spino:                  "Spino");
-
-  // Dictionary-style entries
-  Dictionary<string, string> facts = new()
-  {
-    { "Name"  , "Indominus Rex" },
-    { "Diet"  , "Carnivore"     },
-    { "Period", "Cretaceous"    },
-  };
-
-  // Object initializers in a collection
-  Tyrannosaurus[] paddock =
-  [
-    new Tyrannosaurus("T-Rex")         { Height = 2, Diet = "Carnivore" },
-    new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
-  ];
-
-  // With expression
-  DinosaurRecord indominus = trex with
-  {
-    Name          = "Indominus Rex",
-    Diet          = "Carnivore",
-    PaddockNumber = 11,
-  };
-```
-<!-- /alignator:readme-showcase-before-comma -->
-
-> **Note on `space_before_comma`:** this is rarely a style you want to commit as-is.
-> Its purpose is as a temporary working style — switch it on, do your bulk edits with the
-> visible comma columns, then switch back to your usual style.
-
-The three blocks above are generated from the embedded example resources and verified
-byte-identical by a unit test (`DocsFreshnessTest`) — regenerate with `ALIGNATOR_REGENERATE_DOCS=1`.
+The block above is generated from the embedded example resources (the same pair that renders
+the showcase section of [docs/Examples.md](docs/Examples.md)) and verified byte-identical by a
+unit test (`DocsFreshnessTest`) - regenerate with `ALIGNATOR_REGENERATE_DOCS=1`.
 
 ## What can be aligned
 

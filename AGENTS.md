@@ -52,6 +52,18 @@ Apply brevity limits to responses, not requested deliverables.
 | 12 | **Visible failures**        | Fail visibly, not silently. Surface partial failure, skipped rows, truncated output, retry exhaustion.                                                                                                                       |
 | 13 | **Jurassic Park rule**      | All Example Data Values use Jurassic Park dinosaur names (e.g., `Tyrannosaurus`, `Velociraptor`, `Triceratops`, `T-Rex`, `Blue`, `Echo`). Applies to test data, settings previews, doc comments, and documentation examples. |
 
+## Documentation rules (no drift)
+
+- Generated files (`docs/Examples.md`, the `alignator:`-tagged sections in README.md / AGENTS.md / docs/Settings.md)
+  are **never edited by hand** — change the generator and run it (`ALIGNATOR_REGENERATE_EXAMPLES_MD=1` /
+  `ALIGNATOR_REGENERATE_DOCS=1`); the freshness tests (`ExamplesMdTest` / `DocsFreshnessTest`) must stay green
+  (byte-identical) afterwards.
+- **One source of truth per fact.** If two files show the same content (e.g. the README showcase block and the
+  showcase section of `docs/Examples.md`), BOTH must render from the same key / resource / renderer call.
+  Never maintain the same block in two independent places — that is drift.
+- Before splitting or extending docs: check whether a shared source already exists. If in doubt: one source,
+  two renderers.
+
 ## Verification Checklist
 
 Before returning a task as done:
