@@ -4,8 +4,8 @@ This page lists every Alignator setting.
 For each value of a setting (`true` / `false`,`do_not_change`, `space_before_comma`, ...)
 there is one example showing the formatted result you can expect from it.
 
-The settings table (settings-store key, .editorconfig key, type, default, UI text) and
-ready-to-paste .editorconfig blocks live in [Settings.md](Settings.md).
+A compact overview of all settings is here: [Settings.md](Settings.md)
+(settings table and ready-to-paste .editorconfig blocks).
 
 > [!IMPORTANT]
 > Every Alignator setting requires that the built-in ReSharper switch `int_align_invocations` is set to `true`.
@@ -460,9 +460,6 @@ static void TargetType()
 
 > [!NOTE]
 > Unlike the built-in ReSharper `int_align_invocations` option, Alignator also aligns across *different* methods.
-
-> [!NOTE]
-> To also align the first argument (the gap around the opening parenthesis), see [Align first argument in function](#align-first-argument-in-function).
 
 #### Examples:
 

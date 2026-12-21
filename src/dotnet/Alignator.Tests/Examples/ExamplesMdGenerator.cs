@@ -87,12 +87,10 @@ public static class ExamplesMdGenerator
         ["ALIGN_CONSTRUCTOR_ARGUMENTS"] = new[]
         {
             "Unlike the built-in ReSharper `int_align_invocations` option, Alignator also aligns arguments across *different* classes.",
-            "To also align the first argument (the gap around the opening parenthesis), see [Align first argument in constructor](#align-first-argument-in-constructor).",
         },
         ["ALIGN_FUNCTION_ARGUMENTS"] = new[]
         {
             "Unlike the built-in ReSharper `int_align_invocations` option, Alignator also aligns across *different* methods.",
-            "To also align the first argument (the gap around the opening parenthesis), see [Align first argument in function](#align-first-argument-in-function).",
         },
     };
 
@@ -145,8 +143,8 @@ public static class ExamplesMdGenerator
         Line(sb, "For each value of a setting (`true` / `false`,`do_not_change`, `space_before_comma`, ...)");
         Line(sb, "there is one example showing the formatted result you can expect from it.");
         Line(sb, "");
-        Line(sb, "The settings table (settings-store key, .editorconfig key, type, default, UI text) and");
-        Line(sb, "ready-to-paste .editorconfig blocks live in [Settings.md](Settings.md).");
+        Line(sb, "A compact overview of all settings is here: [Settings.md](Settings.md)");
+        Line(sb, "(settings table and ready-to-paste .editorconfig blocks).");
         Line(sb, "");
         Line(sb, "> [!IMPORTANT]");
         Line(sb, "> Every Alignator setting requires that the built-in ReSharper switch `int_align_invocations` is set to `true`.");

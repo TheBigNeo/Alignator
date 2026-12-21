@@ -135,4 +135,4 @@ csharp_alignator_align_with_expression_assignments                = true
 - `space_before_brace`
 - `space_after_brace`
 
-A before/after example for every setting and every value: [Examples.md](Examples.md).
+Examples for every setting and every value: [Examples.md](Examples.md).
