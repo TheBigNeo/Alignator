@@ -3,7 +3,8 @@
 static void MixedShowcase()
 {
   // Function calls
-  Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
+  Caller.FeedDinosaurs("T-Rex",         "Raptor", "Moros", "Triceratops");
+  Caller.FeedDinosaurs("Indominus Rex", "Raptor", "Moros", "Triceratops");
   Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
 
   // Constructor calls

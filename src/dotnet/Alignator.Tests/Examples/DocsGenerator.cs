@@ -40,8 +40,7 @@ public static class DocsGenerator
         new Dictionary<string, string>
         {
             ["readme-showcase-default"]      = "README_SHOWCASE_DEFAULT",
-            ["readme-showcase-after-comma"]  = "README_SHOWCASE_SPACE_AFTER_COMMA",
-            ["readme-showcase-before-comma"] = "README_SHOWCASE_SPACE_BEFORE_COMMA",
+            ["readme-showcase-recommended"]  = "README_SHOWCASE_RECOMMENDED",
         };
 
     public static IEnumerable<string> SupportedTags()

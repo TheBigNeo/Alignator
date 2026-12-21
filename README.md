@@ -11,8 +11,57 @@ monk can sleep more peacefully.
 
 ## What it looks like
 
-The same code with the recommended Alignator settings (the ready-to-paste `.editorconfig`
-block is the `recommended` profile in [docs/Settings.md](docs/Settings.md)):
+The same code, two ways:
+
+**Default Rider/ReSharper**
+
+<!-- alignator:readme-showcase-default -->
+```csharp
+[TyrannosaurusTestCase("Tyrannosaurus", "Rex")]
+[RaptorTest("Velociraptor", "Raptor")]
+static void MixedShowcase()
+{
+  // Function calls
+  Caller.FeedDinosaurs("T-Rex",         "Raptor", "Moros", "Triceratops");
+  Caller.FeedDinosaurs("Indominus Rex", "Raptor", "Moros", "Triceratops");
+  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
+
+  // Constructor calls
+  Tyrannosaurus tRex = new("T-Rex", "Carnivore", 8000, true);
+  Velociraptor raptor = new("Raptor", "Carnivore", 150, true);
+
+  // Named arguments
+  Caller.FeedDinosaurs(rex: "T-Rex",
+    raptor: "Blue",
+    spino: "Spino");
+
+  // Dictionary-style entries
+  Dictionary<string, string> facts = new()
+  {
+    { "Name", "Indominus Rex" },
+    { "Diet", "Carnivore" },
+    { "Period", "Cretaceous" },
+  };
+
+  // Object initializers in a collection
+  Tyrannosaurus[] paddock =
+  [
+    new Tyrannosaurus("T-Rex") { Height = 2, Diet = "Carnivore" },
+    new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
+  ];
+
+  // With expression
+  DinosaurRecord indominus = trex with
+  {
+    Name = "Indominus Rex",
+    Diet = "Carnivore",
+    PaddockNumber = 11,
+  };
+```
+<!-- /alignator:readme-showcase-default -->
+
+**Alignator with the recommended settings** (the ready-to-paste `.editorconfig` block is
+the `recommended` profile in [docs/Settings.md](docs/Settings.md)):
 
 <!-- alignator:readme-showcase-recommended -->
 ```csharp
@@ -59,7 +108,7 @@ static void MixedShowcase()
 ```
 <!-- /alignator:readme-showcase-recommended -->
 
-The block above is generated from the embedded example resources (the same pair that renders
+Both blocks are generated from the embedded example resources (the same pairs that render
 the showcase section of [docs/Examples.md](docs/Examples.md)) and verified byte-identical by a
 unit test (`DocsFreshnessTest`) - regenerate with `ALIGNATOR_REGENERATE_DOCS=1`.
 

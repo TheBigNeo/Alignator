@@ -20,16 +20,15 @@ public static class ExampleSources
 {
     public const string BuiltInSwitchKey = "INT_ALIGN_INVOCATIONS";
 
-    // The README showcase scenarios in display order - one gold per scenario.
-    // All scenarios share the single 'before' of SharedShowcaseBeforeKey, so the three
-    // README blocks can never drift apart (guarded by ExampleResourcesTest).
+    // The README/docs showcase scenarios in display order - one gold per scenario.
+    // All scenarios share the single 'before' of SharedShowcaseBeforeKey, so the README
+    // blocks and the Examples.md showcase can never drift apart (guarded by ExampleResourcesTest).
     public const string SharedShowcaseBeforeKey = "README_SHOWCASE_DEFAULT";
 
     private static readonly string[] ShowcaseKeyNames =
     {
         "README_SHOWCASE_DEFAULT",
-        "README_SHOWCASE_SPACE_AFTER_COMMA",
-        "README_SHOWCASE_SPACE_BEFORE_COMMA",
+        "README_SHOWCASE_RECOMMENDED",
     };
 
     // Combined examples: plain KEY.cs / KEY.cs.gold pairs (like the showcase pairs) that show one

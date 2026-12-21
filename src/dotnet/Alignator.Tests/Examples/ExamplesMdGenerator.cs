@@ -22,64 +22,6 @@ namespace TBN.Alignator.Tests.Examples;
 /// </summary>
 public static class ExamplesMdGenerator
 {
-    // The settings each README showcase scenario demonstrates, as (key, value) pairs.
-    // The @formatter lines are rendered from the real .editorconfig keys and values
-    // (see DirectiveLine), so they can never drift from AlignatorSettingsKey.
-    // The two Alignator scenarios enable every alignment at once - only the comma/brace
-    // position differs - so one showcase block covers the full settings surface.
-    private static readonly Dictionary<string, (string Key, object Value)[]> ShowcaseScenarioSettings = new()
-    {
-        ["README_SHOWCASE_DEFAULT"]             = new[] { (ExampleSources.BuiltInSwitchKey, (object)true) },
-        ["README_SHOWCASE_SPACE_AFTER_COMMA"]   = new[]
-        {
-            (ExampleSources.BuiltInSwitchKey,                          (object)true),
-            ("ALIGN_CONSTRUCTOR_ARGUMENTS",                            (object)AlignPosition.SpaceAfterComma),
-            ("ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST",                        (object)FirstArgumentPosition.SpaceAfterParenthese),
-            ("ALIGN_FUNCTION_ARGUMENTS",                               (object)AlignPosition.SpaceAfterComma),
-            ("ALIGN_FUNCTION_ARGUMENTS_FIRST",                           (object)FirstArgumentPosition.SpaceAfterParenthese),
-            ("ALIGN_ATTRIBUTE_ARGUMENTS",                              (object)AlignPosition.SpaceAfterComma),
-            ("ALIGN_ATTRIBUTE_ARGUMENTS_FIRST",                         (object)FirstArgumentPosition.SpaceAfterParenthese),
-            ("ALIGN_COLLECTION_INITIALIZER_KEY_VALUES",                (object)AlignPosition.SpaceAfterComma),
-            ("ALIGN_ARGUMENTS_NAMED",                                  (object)true),
-            ("ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN",                 (object)true),
-            ("ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN",                (object)true),
-            ("ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES",            (object)true),
-            ("ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS",                   (object)true),
-            ("ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES",                (object)true),
-            ("ALIGN_OBJECT_INITIALIZER_OPENING_BRACES",                 (object)OpeningBracePosition.SpaceAfterBrace),
-            ("ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED",       (object)true),
-            ("ALIGN_WITH_EXPRESSION_ASSIGNMENTS",                      (object)true),
-        },
-        ["README_SHOWCASE_SPACE_BEFORE_COMMA"]  = new[]
-        {
-            (ExampleSources.BuiltInSwitchKey,                          (object)true),
-            ("ALIGN_CONSTRUCTOR_ARGUMENTS",                            (object)AlignPosition.SpaceBeforeComma),
-            ("ALIGN_CONSTRUCTOR_ARGUMENTS_FIRST",                        (object)FirstArgumentPosition.SpaceAfterParenthese),
-            ("ALIGN_FUNCTION_ARGUMENTS",                               (object)AlignPosition.SpaceBeforeComma),
-            ("ALIGN_FUNCTION_ARGUMENTS_FIRST",                           (object)FirstArgumentPosition.SpaceAfterParenthese),
-            ("ALIGN_ATTRIBUTE_ARGUMENTS",                              (object)AlignPosition.SpaceBeforeComma),
-            ("ALIGN_ATTRIBUTE_ARGUMENTS_FIRST",                         (object)FirstArgumentPosition.SpaceAfterParenthese),
-            ("ALIGN_COLLECTION_INITIALIZER_KEY_VALUES",                (object)AlignPosition.SpaceBeforeComma),
-            ("ALIGN_ARGUMENTS_NAMED",                                  (object)true),
-            ("ALIGN_FUNCTION_ARGUMENTS_CLOSING_PAREN",                 (object)true),
-            ("ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN",                (object)true),
-            ("ALIGN_COLLECTION_INITIALIZER_CLOSING_BRACES",            (object)true),
-            ("ALIGN_OBJECT_INITIALIZER_ASSIGNMENTS",                   (object)true),
-            ("ALIGN_OBJECT_INITIALIZER_CLOSING_BRACES",                (object)true),
-            ("ALIGN_OBJECT_INITIALIZER_OPENING_BRACES",                 (object)OpeningBracePosition.SpaceBeforeBrace),
-            ("ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED",       (object)true),
-            ("ALIGN_WITH_EXPRESSION_ASSIGNMENTS",                      (object)true),
-        },
-    };
-
-    // The comment label of each showcase scenario in docs/Examples.md.
-    private static readonly Dictionary<string, string> ShowcaseScenarioLabels = new()
-    {
-        ["README_SHOWCASE_DEFAULT"]            = "Default Rider/ReSharper",
-        ["README_SHOWCASE_SPACE_AFTER_COMMA"]  = "Alignator: space_after_comma, all settings on",
-        ["README_SHOWCASE_SPACE_BEFORE_COMMA"] = "Alignator: space_before_comma, all settings on",
-    };
-
     // Optional per-setting info callouts rendered as '[!NOTE]' blocks after '#### Possible values:'.
     // Any settings key can get one - add an entry here; keys without an entry render none.
     private static readonly Dictionary<string, string[]> InfoCallouts = new()
@@ -93,11 +35,6 @@ public static class ExamplesMdGenerator
             "Unlike the built-in ReSharper `int_align_invocations` option, Alignator also aligns across *different* methods.",
         },
     };
-
-    private static string DirectiveLine(string key, object value)
-    {
-        return "// @formatter:" + EditorConfigKeyOf(key) + " " + ValueText(value);
-    }
 
     // Logical groups of the settings in documentation order - every settings key appears exactly once.
     private static readonly (string Heading, string[] Keys)[] Groups =
@@ -183,68 +120,38 @@ public static class ExamplesMdGenerator
         return sb.ToString();
     }
 
-    // The restore lines of a scenario: each open directive reversed, value replaced by 'restore'.
-    // The DEFAULT scenario restores nothing itself - the single int_align_invocations restore
-    // is rendered once after the last block.
-    private static IEnumerable<string> CloseDirectives(string key)
-    {
-        if (key == "README_SHOWCASE_DEFAULT") return Array.Empty<string>();
-
-        return OpenDirectives(key).Reverse().Select(open => open.Substring(0, open.LastIndexOf(' ')) + " restore");
-    }
-
-    private static IEnumerable<string> OpenDirectives(string key)
-    {
-        return ShowcaseScenarioSettings[key].Select(setting => DirectiveLine(setting.Key, setting.Value));
-    }
-
     /// <summary>
-    ///     The README showcase as one code block with the settings written as @formatter directive
-    ///     lines per scenario. The code itself is the gold (after) content of the README_SHOWCASE_*
-    ///     pairs, so this section always mirrors what the formatter really produces.
+    // The label of each showcase scenario in docs/Examples.md (same wording as the README labels).
+    private static readonly Dictionary<string, string> ShowcaseScenarioLabels = new()
+    {
+        ["README_SHOWCASE_DEFAULT"]     = "Default Rider/ReSharper",
+        ["README_SHOWCASE_RECOMMENDED"] = "Alignator with the recommended settings",
+    };
+
+    ///     The showcase section of docs/Examples.md: the recommended .editorconfig block first
+    ///     (rendered from the same source as docs/Settings.md), then one code block per showcase
+    ///     scenario rendered exactly like the README showcase blocks (same keys, same ShowcaseBody)
+    ///     - so the two documents can never drift.
     /// </summary>
     private static void Showcase(StringBuilder sb)
     {
-        Line(sb, "## Showcase (with @formatter directives)");
+        Line(sb, "## Showcase");
         Line(sb, "");
-        Line(sb, "The README showcase as one block, each scenario labeled with its settings as `// @formatter:`");
-        Line(sb, "comment lines. Only the built-in `int_align_invocations` switch is a real `@formatter:` tag -");
-        Line(sb, "the `csharp_alignator_*` keys are set via the settings or .editorconfig. The code shown is the");
-        Line(sb, "gold (after) content of the `README_SHOWCASE_*` pairs, verified by the ShowcaseFormattingTest");
-        Line(sb, "gold comparisons.");
+        Line(sb, "One mixed example - default Rider/ReSharper vs. the recommended Alignator settings.");
+        Line(sb, "The `.editorconfig` block is the `recommended` profile (same as in [Settings.md](Settings.md));");
+        Line(sb, "both code blocks are the same as the README showcase blocks (gold-verified by `ShowcaseFormattingTest`).");
         Line(sb, "");
-        Line(sb, "```csharp");
-
-        var first = true;
+        Line(sb, DocsGenerator.RenderSection(DocsGenerator.EditorConfigRecommendedTag));
 
         foreach (var key in ExampleSources.ShowcaseKeys())
         {
-            if (!first)
-            {
-                Line(sb, "");
-            }
-
-            first = false;
-
-            // Label comment first, then the scenario's directive lines, then the code.
-            Line(sb, "// " + ShowcaseScenarioLabels[key]);
-
-            foreach (var open in OpenDirectives(key))
-            {
-                Line(sb, open);
-            }
-
+            Line(sb, "");
+            Line(sb, "**" + ShowcaseScenarioLabels[key] + "**");
+            Line(sb, "");
+            Line(sb, "```csharp");
             sb.Append(DocsGenerator.ShowcaseBody(key)).Append(NewLine);
-
-            foreach (var close in CloseDirectives(key))
-            {
-                Line(sb, close);
-            }
+            Line(sb, "```");
         }
-
-        Line(sb, "");
-        Line(sb, "// @formatter:int_align_invocations restore");
-        Line(sb, "```");
     }
 
     /// <summary>

@@ -1022,8 +1022,9 @@ static void IndominusRex()
 
 ## Showcase
 
-One mixed example with all recommended settings on - first the recommended
-`.editorconfig` block, then the resulting code (gold-verified by `ShowcaseFormattingTest`).
+One mixed example - default Rider/ReSharper vs. the recommended Alignator settings.
+The `.editorconfig` block is the `recommended` profile (same as in [Settings.md](Settings.md));
+both code blocks are the same as the README showcase blocks (gold-verified by `ShowcaseFormattingTest`).
 
 ```ini
 [*.cs]
@@ -1040,46 +1041,92 @@ csharp_alignator_align_properties_with_attributes        = true
 csharp_alignator_align_with_expression_assignments       = true
 ```
 
+**Default Rider/ReSharper**
+
 ```csharp
 [TyrannosaurusTestCase("Tyrannosaurus", "Rex")]
 [RaptorTest("Velociraptor", "Raptor")]
 static void MixedShowcase()
 {
-    // Function calls
-    Caller.FeedDinosaurs("T-Rex", "Raptor", "Moros", "Triceratops");
-    Caller.FeedDinosaurs("Indominus Rex", "Raptor", "Moros", "Triceratops");
-    Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
+  // Function calls
+  Caller.FeedDinosaurs("T-Rex",         "Raptor", "Moros", "Triceratops");
+  Caller.FeedDinosaurs("Indominus Rex", "Raptor", "Moros", "Triceratops");
+  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor", "Carno", "Spino");
 
-    // Constructor calls
-    Tyrannosaurus tRex = new("T-Rex", "Carnivore", 8000, true);
-    Velociraptor raptor = new("Raptor", "Carnivore", 150, true);
+  // Constructor calls
+  Tyrannosaurus tRex = new("T-Rex", "Carnivore", 8000, true);
+  Velociraptor raptor = new("Raptor", "Carnivore", 150, true);
 
-    // Named arguments
-    Caller.FeedDinosaurs(rex: "T-Rex",
-        raptor: "Blue",
-        spino: "Spino");
+  // Named arguments
+  Caller.FeedDinosaurs(rex: "T-Rex",
+    raptor: "Blue",
+    spino: "Spino");
 
-    // Dictionary-style entries
-    Dictionary<string, string> facts = new()
-    {
-        { "Name", "Indominus Rex" },
-        { "Diet", "Carnivore" },
-        { "Period", "Cretaceous" },
-    };
+  // Dictionary-style entries
+  Dictionary<string, string> facts = new()
+  {
+    { "Name", "Indominus Rex" },
+    { "Diet", "Carnivore" },
+    { "Period", "Cretaceous" },
+  };
 
-    // Object initializers in a collection
-    Tyrannosaurus[] paddock =
-    [
-        new Tyrannosaurus("T-Rex") { Height = 2, Diet = "Carnivore" },
-        new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
-    ];
+  // Object initializers in a collection
+  Tyrannosaurus[] paddock =
+  [
+    new Tyrannosaurus("T-Rex") { Height = 2, Diet = "Carnivore" },
+    new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
+  ];
 
-    // With expression
-    DinosaurRecord indominus = trex with
-    {
-        Name = "Indominus Rex",
-        Diet = "Carnivore",
-        PaddockNumber = 11,
-    };
-}
+  // With expression
+  DinosaurRecord indominus = trex with
+  {
+    Name = "Indominus Rex",
+    Diet = "Carnivore",
+    PaddockNumber = 11,
+  };
+```
+
+**Alignator with the recommended settings**
+
+```csharp
+[TyrannosaurusTestCase("Tyrannosaurus", "Rex")]
+[RaptorTest("Velociraptor", "Raptor")]
+static void MixedShowcase()
+{
+  // Function calls
+  Caller.FeedDinosaurs("T-Rex",                      "Raptor", "Moros", "Triceratops");
+  Caller.FeedDinosaurs("Indominus Rex",              "Raptor", "Moros", "Triceratops");
+  Caller.TransportDinosaursToIslaSorna("Gallimimus", "Indor",  "Carno", "Spino");
+
+  // Constructor calls
+  Tyrannosaurus tRex = new("T-Rex",   "Carnivore", 8000, true);
+  Velociraptor raptor = new("Raptor", "Carnivore", 150,  true);
+
+  // Named arguments
+  Caller.FeedDinosaurs(rex: "T-Rex",
+    raptor: "Blue",
+    spino: "Spino");
+
+  // Dictionary-style entries
+  Dictionary<string, string> facts = new()
+  {
+    { "Name",   "Indominus Rex" },
+    { "Diet",   "Carnivore" },
+    { "Period", "Cretaceous" },
+  };
+
+  // Object initializers in a collection
+  Tyrannosaurus[] paddock =
+  [
+    new Tyrannosaurus("T-Rex") {         Height = 2, Diet = "Carnivore" },
+    new Tyrannosaurus("Indominus Rex") { Height = 4, Diet = "Carnivore" },
+  ];
+
+  // With expression
+  DinosaurRecord indominus = trex with
+  {
+    Name          = "Indominus Rex",
+    Diet          = "Carnivore",
+    PaddockNumber = 11,
+  };
 ```

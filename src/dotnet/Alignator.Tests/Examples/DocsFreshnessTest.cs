@@ -54,7 +54,7 @@ public class DocsFreshnessTest
         Assert.That(File.Exists(readme), Is.True, $"Missing '{readme}'");
         Assert.That(DocsGenerator.ParseSections(MdTestUtil.ReadTextNoBom(readme)).Count, Is.GreaterThan(0),
             $"no alignator sections found in README.md - mark the generated sections with hidden tags on their own lines " +
-            $"('{DocsGenerator.TagPrefix}readme-showcase-default{DocsGenerator.TagSuffix}' ... '{DocsGenerator.CloseTagPrefix}readme-showcase-default{DocsGenerator.TagSuffix}')");
+            $"('{DocsGenerator.TagPrefix}readme-showcase-recommended{DocsGenerator.TagSuffix}' ... '{DocsGenerator.CloseTagPrefix}readme-showcase-recommended{DocsGenerator.TagSuffix}')");
     }
 
     [Test]

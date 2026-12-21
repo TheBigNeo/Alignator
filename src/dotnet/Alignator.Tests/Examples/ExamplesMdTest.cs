@@ -66,7 +66,7 @@ public class ExamplesMdTest
     }
 
     [Test]
-    public void TestExamplesMdContainsShowcaseWithFormatterDirectives()
+    public void TestExamplesMdContainsShowcase()
     {
         var path = ExamplesMdPath();
 
@@ -75,11 +75,20 @@ public class ExamplesMdTest
 
         var markdown = File.ReadAllText(path);
 
-        Assert.That(markdown, Does.Contain("## Showcase (with @formatter directives)"), "Examples.md has no showcase section");
+        Assert.That(markdown, Does.Contain("## Showcase"), "Examples.md has no showcase section");
 
+        // The recommended .editorconfig block (rendered from the same source as docs/Settings.md).
+        var iniLines = DocsGenerator.RenderSection(DocsGenerator.EditorConfigRecommendedTag).Replace("\r\n", "\n").Split('\n');
+
+        foreach (var line in iniLines)
+        {
+            Assert.That(markdown, Does.Contain(line),
+                $"Examples.md showcase does not contain the .editorconfig line '{line}'");
+        }
+
+        // The code lines of every showcase scenario (the gold bodies, same as the README blocks) must be present.
         foreach (var key in ExampleSources.ShowcaseKeys())
         {
-            // The code lines of every showcase scenario (the gold content) must be present.
             var bodyLines = DocsGenerator.ShowcaseBody(key).Replace("\r\n", "\n").Split('\n');
 
             foreach (var line in bodyLines)
@@ -89,9 +98,8 @@ public class ExamplesMdTest
             }
         }
 
-        Assert.That(markdown, Does.Contain("// @formatter:int_align_invocations true"));
-        Assert.That(markdown, Does.Contain("// @formatter:csharp_alignator_align_function_arguments space_before_comma"));
-        Assert.That(markdown, Does.Contain("// @formatter:int_align_invocations restore"));
+        // The old per-scenario '// @formatter:' directive labels are gone.
+        Assert.That(markdown, Does.Not.Contain("@formatter:"), "Examples.md showcase still contains '@formatter:' directive labels");
     }
 
     [Test]
