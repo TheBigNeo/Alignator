@@ -31,7 +31,7 @@ For developers and AI agents working **on** Alignator. User-facing docs: [README
 
 The full settings table — UI text, type, `.editorconfig` key, settings-store key, default — lives in
 [AGENTS.md](AGENTS.md#configuration) as a generated, test-verified section (`DocsFreshnessTest`),
-and [docs/Examples.md](docs/Examples.md) lists every key next to its before/after example.
+and [docs/Examples.md](docs/Examples.md) lists every key with an example per value.
 
 ##### `AlignPosition` (arguments after the first)
 

@@ -207,6 +207,7 @@ The table below is generated from the code (hidden `alignator:` tags)
 and verified byte-identical by `DocsFreshnessTest` — regenerate with `ALIGNATOR_REGENERATE_DOCS=1`.
 
 <!-- alignator:settings-table -->
+
 | Setting                                            | .editorconfig key                                                   | Type                    | Default       | Settings UI text                                                                       |
 |----------------------------------------------------|---------------------------------------------------------------------|-------------------------|---------------|----------------------------------------------------------------------------------------|
 | `INT_ALIGN_INVOCATIONS`                            | `int_align_invocations`                                             | `bool`                  | `false`       | Align invocations (built-in ReSharper switch - required for every Alignator alignment) |
@@ -227,6 +228,7 @@ and verified byte-identical by `DocsFreshnessTest` — regenerate with `ALIGNATO
 | `ALIGN_OBJECT_INITIALIZER_OPENING_BRACES_DECLARED` | `csharp_alignator_align_object_initializer_opening_braces_declared` | `bool`                  | `false`       | Align opening braces in declared object initializers                                   |
 | `ALIGN_PROPERTIES_WITH_ATTRIBUTES`                 | `csharp_alignator_align_properties_with_attributes`                 | `bool`                  | `false`       | Align properties with attributes                                                       |
 | `ALIGN_WITH_EXPRESSION_ASSIGNMENTS`                | `csharp_alignator_align_with_expression_assignments`                | `bool`                  | `false`       | Align assignments in with expression                                                   |
+
 <!-- /alignator:settings-table -->
 
 **.editorconfig** configuration: see the generated blocks in
@@ -335,25 +337,25 @@ for test data and example files and disables various ReSharper highlighting rule
 
 ## Key Files
 
-| File                                                                                | Purpose                                                                                 |
-|-------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
-| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignArgumentsProviderBase.cs`       | Shared rule builders, tree helpers, variant record, priority                            |
-| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/*ArgumentsProvider.cs`               | One provider class per context — registers that context's alignment rules               |
-| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/PropertyAttributesProvider.cs`       | The properties-with-attributes context — registers its indent rule                      |
-| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsKey.cs`             | Settings definitions with .editorconfig aliases                                         |
-| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsSchema.cs`          | Settings UI page with live preview                                                      |
-| `src/dotnet/Alignator/Helpers/NodeHelpers.cs`                                       | `GetContainingBlockOffset` — scopes alignment to a block                                |
-| `src/dotnet/Alignator/Helpers/AlignatorExamples.cs`                                   | Loads the shared example resources embedded in the Alignator assembly                   |
-| `src/dotnet/Alignator/Examples/` + `Examples.props`                                     | The shared before/after example pairs (`<KEY>.cs` / `<KEY>.<value>.cs.gold`), embedded as resources |
-| `src/dotnet/Alignator.Tests/Examples/`                                               | Doc generators + freshness tests (`ExamplesMdGenerator`, `DocsGenerator`, `ExamplesMdTest`, `DocsFreshnessTest`, ...) |
-| `docs/Examples.md`                                                                   | Generated per-setting examples - regenerate with `ALIGNATOR_REGENERATE_EXAMPLES_MD=1`   |
-| `docs/Settings.md`                                                                   | Generated settings table + .editorconfig blocks - regenerate with `ALIGNATOR_REGENERATE_DOCS=1` |
-| `src/dotnet/Alignator/Alignator.csproj`, `Alignator.Rider.csproj`                   | Same sources, compiled with the `RESHARPER` and `RIDER` defines respectively            |
-| `protocol/`                                                                         | rd-gen protocol definitions (Kotlin/C# codegen), included as the `:protocol` subproject |
-| `src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/*FormattingTest.cs` | The formatter tests — one test class per context + `MixedContextsFormattingTest`        |
-| `build.gradle.kts`                                                                  | Gradle build: compiles .NET, runs tests, packages plugin                                |
-| `gradle.properties`                                                                 | Version numbers, SDK version, plugin IDs                                                |
-| `src/dotnet/Plugin.props`                                                           | `SdkVersion=2025.3.0.1` — keep in sync with `ProductVersion` in `gradle.properties`     |
+| File                                                                                | Purpose                                                                                                               |
+|-------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignArgumentsProviderBase.cs`       | Shared rule builders, tree helpers, variant record, priority                                                          |
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/*ArgumentsProvider.cs`               | One provider class per context — registers that context's alignment rules                                             |
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/PropertyAttributesProvider.cs`       | The properties-with-attributes context — registers its indent rule                                                    |
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsKey.cs`             | Settings definitions with .editorconfig aliases                                                                       |
+| `src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsSchema.cs`          | Settings UI page with live preview                                                                                    |
+| `src/dotnet/Alignator/Helpers/NodeHelpers.cs`                                       | `GetContainingBlockOffset` — scopes alignment to a block                                                              |
+| `src/dotnet/Alignator/Helpers/AlignatorExamples.cs`                                 | Loads the shared example resources embedded in the Alignator assembly                                                 |
+| `src/dotnet/Alignator/Examples/` + `Examples.props`                                 | The shared example pairs (`<KEY>.cs` / `<KEY>.<value>.cs.gold`), embedded as resources                                |
+| `src/dotnet/Alignator.Tests/Examples/`                                              | Doc generators + freshness tests (`ExamplesMdGenerator`, `DocsGenerator`, `ExamplesMdTest`, `DocsFreshnessTest`, ...) |
+| `docs/Examples.md`                                                                  | Generated per-setting examples - regenerate with `ALIGNATOR_REGENERATE_EXAMPLES_MD=1`                                 |
+| `docs/Settings.md`                                                                  | Generated settings table + .editorconfig blocks - regenerate with `ALIGNATOR_REGENERATE_DOCS=1`                       |
+| `src/dotnet/Alignator/Alignator.csproj`, `Alignator.Rider.csproj`                   | Same sources, compiled with the `RESHARPER` and `RIDER` defines respectively                                          |
+| `protocol/`                                                                         | rd-gen protocol definitions (Kotlin/C# codegen), included as the `:protocol` subproject                               |
+| `src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/*FormattingTest.cs` | The formatter tests — one test class per context + `MixedContextsFormattingTest`                                      |
+| `build.gradle.kts`                                                                  | Gradle build: compiles .NET, runs tests, packages plugin                                                              |
+| `gradle.properties`                                                                 | Version numbers, SDK version, plugin IDs                                                                              |
+| `src/dotnet/Plugin.props`                                                           | `SdkVersion=2025.3.0.1` — keep in sync with `ProductVersion` in `gradle.properties`                                   |
 
 ## Extending the Plugin
 
@@ -364,6 +366,5 @@ To add a new alignment mode:
 2. Add a new method in the matching context provider's `Initialize()` following the existing pattern
 3. Add a new test in the matching context formatting test class with corresponding `.cs`/`.cs.gold` test data files in that context folder
 4. Add the shared example pair(s) `src/dotnet/Alignator/Examples/<KEY>.cs` + one `<KEY>.<value>.cs.gold` per value,
-   and list `<KEY>` in a group of `ExamplesMdGenerator.Groups`; then regenerate the docs
-   (`ALIGNATOR_REGENERATE_EXAMPLES_MD=1` / `ALIGNATOR_REGENERATE_DOCS=1`, see DEVELOPERS.md)
+   and list `<KEY>` in a group of `ExamplesMdGenerator.Groups`; then regenerate the docs (`ALIGNATOR_REGENERATE_EXAMPLES_MD=1` / `ALIGNATOR_REGENERATE_DOCS=1`, see DEVELOPERS.md)
 5. Add the `ItemFor` entry in `AlignatorSettingsSchema.cs` - the preview code loads via `AlignatorExamples.GetBefore`, never inline
