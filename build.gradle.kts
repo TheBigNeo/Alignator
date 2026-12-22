@@ -205,6 +205,9 @@ tasks.runIde {
 }
 
 tasks.patchPluginXml {
+    // Don't cap compatibility at the current IDE version — otherwise every new Rider
+    // release flags the plugin as incompatible and forces an update + restart.
+    untilBuild.set(null)
     // TODO: See also org.jetbrains.changelog: https://github.com/JetBrains/gradle-changelog-plugin
     val changelogText = file("${rootDir}/CHANGELOG.md").readText()
     val changelogMatches = Regex("(?s)(-.+?)(?=##|\$)").findAll(changelogText)
