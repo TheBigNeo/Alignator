@@ -153,11 +153,3 @@ Placeholder checklist for the first release:
 1. Rider (local build): **File | Settings | Plugins** → ⚙ → *Install Plugin from Disk…* → `output/Alignator-<version>.zip`.
 2. ReSharper (local build): add the `output` folder as a package source in **ReSharper | Options | Environment | Extension Manager**, then install via Extension Manager.
 3. Dev sandbox: `./gradlew runIde`.
-
-## Requiring the plugin in a repository
-
-Rider/ReSharper have no hard "this repo requires plugin X" enforcement. The repository can enforce the formatting configuration:
-
-1. Commit the Alignator keys to the repository's `.editorconfig` (see [README.md](README.md#configuration-via-editorconfig)). Machines without the plugin simply ignore them.
-2. Optionally host the nupkg on a private NuGet feed and add that feed in **ReSharper | Options | Environment | Extension Manager**.
-3. Optionally verify alignment in CI (e.g. compare formatted output).
