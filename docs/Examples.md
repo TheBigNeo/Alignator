@@ -1,7 +1,7 @@
 # Alignator Examples
 
 This page lists every Alignator setting.  
-For each value of a setting (`true` / `false`,`do_not_change`, `space_before_comma`, ...)
+For each value of a setting (`true` / `false`, `do_not_change`, `space_before_comma`, ...)
 there is one example showing the formatted result you can expect from it.
 
 A compact overview of all settings is here: [Settings.md](Settings.md)
@@ -1084,6 +1084,7 @@ static void MixedShowcase()
     Diet = "Carnivore",
     PaddockNumber = 11,
   };
+}
 ```
 
 **Alignator with the recommended settings**
@@ -1129,4 +1130,5 @@ static void MixedShowcase()
     Diet          = "Carnivore",
     PaddockNumber = 11,
   };
+}
 ```
