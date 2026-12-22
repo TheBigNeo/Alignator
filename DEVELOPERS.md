@@ -72,9 +72,7 @@ and [docs/Examples.md](docs/Examples.md) lists every key with an example per val
 
 1. Add the setting or enum value and register the rule in the matching provider.
 2. Add the formatter test and its `.cs`/`.cs.gold` pair in the matching context folder.
-3. Add shared examples under `src/dotnet/Alignator/Examples/Examples/`
-   (`<KEY>.cs` plus one `<KEY>.<value>.cs.gold` per value); add showcase pairs under
-   `src/dotnet/Alignator/Examples/Readme/` when needed.
+3. Add the required shared examples and showcase pairs as described above.
 4. List new setting keys in `ExamplesMdGenerator.Groups` and add the `ItemFor` entry
    in `AlignatorSettingsSchema.cs`; previews load through `AlignatorExamples`.
 5. Regenerate the docs and run the relevant formatter and freshness tests.
@@ -100,8 +98,7 @@ and [docs/Examples.md](docs/Examples.md) lists every key with an example per val
 | Rider plugin descriptor                       | [src/rider/main/resources/META-INF/plugin.xml](src/rider/main/resources/META-INF/plugin.xml)                                                                                       |
 | Release notes source                          | [CHANGELOG.md](CHANGELOG.md)                                                                                                                                                       |
 | .NET-only pack/publish via MSBuild            | [publishPlugin.ps1](publishPlugin.ps1), [buildPlugin.ps1](buildPlugin.ps1)                                                                                                         |
-| Workflow rules for implementation tasks       | [docs/PlanRules.md](docs/PlanRules.md)                                                                                                                                             |
-| AI agent rules                                | [AGENTS.md](AGENTS.md)                                                                                                                                                             |
+| AI agent rules and implementation workflow    | [AGENTS.md](AGENTS.md)                                                                                                                                                             |
 | Formatter tests                               | [Formatting tests](src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/) — one test class per context + `MixedContextsFormattingTest` + `AllSettingsAtOnceCoverageTest` |
 | Test data (`.cs` / `.cs.gold` pairs)          | [test/data](src/dotnet/Alignator.Tests/test/data/CodeFormatter/CSharp/AlignArguments/)                                                                                             |
 
