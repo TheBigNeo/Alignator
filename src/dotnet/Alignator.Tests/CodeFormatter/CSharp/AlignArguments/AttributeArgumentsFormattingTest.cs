@@ -7,7 +7,8 @@ using NUnit.Framework;
 namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 
 [TestAlignator]
-[Category("Formatting"), Category("CSharp")]
+[Category("Formatting")]
+[Category("CSharp")]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.WRAP_LINES),            false)]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), true)]
 public class AttributeArgumentsFormattingTest : CodeFormatterWithExplicitSettingsTestBase<CSharpLanguage>
@@ -24,7 +25,7 @@ public class AttributeArgumentsFormattingTest : CodeFormatterWithExplicitSetting
 
     /// <seealso cref="TBN.Alignator.Tests.test.data.CodeFormatter.CSharp.AlignArguments.Attributes.AlignArgumentsInAttribute_SpaceBeforeParenthese"/>
     [Test]
-    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS),         AlignPosition.SpaceAfterComma)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS),       AlignPosition.SpaceAfterComma)]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceBeforeParenthese)]
     public void TestAlignArgumentsInAttribute_SpaceBeforeParenthese()
     {
@@ -33,7 +34,7 @@ public class AttributeArgumentsFormattingTest : CodeFormatterWithExplicitSetting
 
     /// <seealso cref="TBN.Alignator.Tests.test.data.CodeFormatter.CSharp.AlignArguments.Attributes.AlignArgumentsInAttribute_SpaceAfterParenthese"/>
     [Test]
-    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS),         AlignPosition.SpaceAfterComma)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS),       AlignPosition.SpaceAfterComma)]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS_FIRST), FirstArgumentPosition.SpaceAfterParenthese)]
     public void TestAlignArgumentsInAttribute_SpaceAfterParenthese()
     {
@@ -58,7 +59,7 @@ public class AttributeArgumentsFormattingTest : CodeFormatterWithExplicitSetting
 
     /// <seealso cref="TBN.Alignator.Tests.test.data.CodeFormatter.CSharp.AlignArguments.Attributes.AlignArgumentsInAttribute_SpaceBeforeCommaAndClosingParen"/>
     [Test]
-    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS),                 AlignPosition.SpaceBeforeComma)]
+    [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS),               AlignPosition.SpaceBeforeComma)]
     [TestSetting(typeof(AlignatorSettingsKey), nameof(AlignatorSettingsKey.ALIGN_ATTRIBUTE_ARGUMENTS_CLOSING_PAREN), true)]
     public void TestAlignArgumentsInAttribute_SpaceBeforeCommaAndClosingParen()
     {

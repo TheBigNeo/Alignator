@@ -7,7 +7,8 @@ using NUnit.Framework;
 namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 
 [TestAlignator]
-[Category("Formatting"), Category("CSharp")]
+[Category("Formatting")]
+[Category("CSharp")]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.WRAP_LINES),            false)]
 [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_INVOCATIONS), true)]
 public class PropertyAttributesFormattingTest : CodeFormatterWithExplicitSettingsTestBase<CSharpLanguage>
@@ -56,7 +57,7 @@ public class PropertyAttributesFormattingTest : CodeFormatterWithExplicitSetting
 
     /// <seealso cref="TBN.Alignator.Tests.test.data.CodeFormatter.CSharp.AlignArguments.Properties.AlignPropertiesWithAttributes_FullExample"/>
     [Test]
-    [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_PROPERTIES),         true)]
+    [TestSetting(typeof(CSharpFormatSettingsKey), nameof(CSharpFormatSettingsKey.INT_ALIGN_PROPERTIES),          true)]
     [TestSetting(typeof(AlignatorSettingsKey),    nameof(AlignatorSettingsKey.ALIGN_PROPERTIES_WITH_ATTRIBUTES), true)]
     public void TestAlignPropertiesWithAttributes_FullExample()
     {
