@@ -73,11 +73,17 @@ jvmWrapper {
     macAarch64JvmSha256.set("241a6ad1ddea0480e7fc6cb2813011b796aa91033d5787857dd16177fa175ea9")
 }
 
-version = extra["PluginVersion"] as String
+// Use a distinctive version for local runIde builds so they are easily distinguishable
+// from installed/released versions in the plugin list.
+val isRunIde = gradle.startParameter.taskNames.any { it.contains("runIde", ignoreCase = true) }
+version = if (isRunIde) "2099.9.9" else extra["PluginVersion"] as String
 
 intellijPlatform {
     // All settings live in the .NET backend,
     // so the frontend searchable-options scan always produces an empty jar; skip it to speed up the build.
+    // Verified: enabling this changes nothing — the task only scans the frontend
+    // JAR for SearchableConfigurables, and plugin.xml declares none. Backend settings are not
+    // indexed by this task (known platform limitation for Rider backend settings search).
     buildSearchableOptions = false
 }
 
