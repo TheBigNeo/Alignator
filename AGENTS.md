@@ -20,6 +20,8 @@ User-facing documentation: [README.md](README.md).
 - C# with `LangVersion=Latest`; file-scoped namespaces.
 - Indent source with 4 spaces; test data and examples with 2 spaces.
 - Wrap comments at sentence or clause boundaries, not at a hard column.
+- Do not wrap invocation arguments while they fit within `max_line_length = 400`; format multiline
+  invocations with column-aligned arguments.
 - Example data conventions: see [DEVELOPERS.md](DEVELOPERS.md), “Alignator examples” section.
 
 ## Implementation workflow
