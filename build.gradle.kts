@@ -160,6 +160,11 @@ val testDotNet = tasks.register("testDotNet") {
 }
 
 tasks.buildPlugin {
+    // The doLast block copies the ZIP to output/ and packs the NuGet package.
+    // Without this, Gradle marks the task UP-TO-DATE on repeated builds and
+    // skips doLast entirely — leaving output/ empty.
+    outputs.upToDateWhen { false }
+
     doLast {
         copy {
             from("${layout.buildDirectory.get()}/distributions/${rootProject.name}-${version}.zip")
