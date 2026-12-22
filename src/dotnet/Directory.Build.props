@@ -2,6 +2,9 @@
 
   <PropertyGroup>
     <LangVersion>Latest</LangVersion>
+    <!-- The plugin ships English resources only - do not copy satellite assemblies of referenced packages (de, fr, zh-Hans, ...) into bin, keeps the plugin zip small. -->
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <NoWarn>MSB3277</NoWarn>
     <NoPackageAnalysis>true</NoPackageAnalysis>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
