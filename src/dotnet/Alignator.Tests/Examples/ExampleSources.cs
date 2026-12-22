@@ -14,7 +14,8 @@ namespace TBN.Alignator.Tests.Examples;
 ///     the <c>Examples/&lt;KEY&gt;.cs</c> (before) and <c>.cs.gold</c> (after) pairs are embedded as
 ///     resources in the main Alignator assembly (loaded via <see cref="AlignatorExamples"/>) -
 ///     one pair per public field of <see cref="AlignatorSettingsKey"/>, plus one for the built-in
-///     <c>INT_ALIGN_INVOCATIONS</c> switch, plus the <see cref="ShowcaseKeys"/> README showcase pairs.
+///     <c>INT_ALIGN_INVOCATIONS</c> switch, plus the <see cref="ShowcaseKeys"/> README showcase
+///     scenarios - one shared 'before' and one gold per scenario.
 /// </summary>
 public static class ExampleSources
 {

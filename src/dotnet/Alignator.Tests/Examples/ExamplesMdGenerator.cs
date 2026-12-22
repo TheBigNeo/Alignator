@@ -77,7 +77,7 @@ public static class ExamplesMdGenerator
         Line(sb, "# Alignator Examples");
         Line(sb, "");
         Line(sb, "This page lists every Alignator setting.  ");
-        Line(sb, "For each value of a setting (`true` / `false`,`do_not_change`, `space_before_comma`, ...)");
+        Line(sb, "For each value of a setting (`true` / `false`, `do_not_change`, `space_before_comma`, ...)");
         Line(sb, "there is one example showing the formatted result you can expect from it.");
         Line(sb, "");
         Line(sb, "A compact overview of all settings is here: [Settings.md](Settings.md)");
@@ -121,16 +121,19 @@ public static class ExamplesMdGenerator
     }
 
     /// <summary>
-    // The label of each showcase scenario in docs/Examples.md (same wording as the README labels).
+    ///     The label of each showcase scenario in docs/Examples.md (same wording as the README labels).
+    /// </summary>
     private static readonly Dictionary<string, string> ShowcaseScenarioLabels = new()
     {
         ["README_SHOWCASE_DEFAULT"]     = "Default Rider/ReSharper",
         ["README_SHOWCASE_RECOMMENDED"] = "Alignator with the recommended settings",
     };
 
+    /// <summary>
     ///     The showcase section of docs/Examples.md: the recommended .editorconfig block first
     ///     (rendered from the same source as docs/Settings.md), then one code block per showcase
-    ///     scenario rendered exactly like the README showcase blocks (same keys, same ShowcaseBody)
+    ///     scenario rendered exactly like the README showcase blocks (same keys, same
+    ///     <see cref="DocsGenerator.ShowcaseCode"/>)
     ///     - so the two documents can never drift.
     /// </summary>
     private static void Showcase(StringBuilder sb)
@@ -149,7 +152,7 @@ public static class ExamplesMdGenerator
             Line(sb, "**" + ShowcaseScenarioLabels[key] + "**");
             Line(sb, "");
             Line(sb, "```csharp");
-            sb.Append(DocsGenerator.ShowcaseBody(key)).Append(NewLine);
+            sb.Append(DocsGenerator.ShowcaseCode(key)).Append(NewLine);
             Line(sb, "```");
         }
     }

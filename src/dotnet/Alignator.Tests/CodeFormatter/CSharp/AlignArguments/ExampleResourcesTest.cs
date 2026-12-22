@@ -1,5 +1,4 @@
 using NUnit.Framework;
-
 using TBN.Alignator.Helpers;
 using TBN.Alignator.Tests.Examples;
 
@@ -9,9 +8,10 @@ namespace TBN.Alignator.Tests.CodeFormatter.CSharp.AlignArguments;
 ///     Guards the shared example sources embedded in the main Alignator assembly
 ///     (loaded via <see cref="AlignatorExamples"/>), so the settings page, the tests and the
 ///     Examples.md generator all read the same files:
-///     every README showcase key must have a <c>&lt;KEY&gt;.cs</c> / <c>&lt;KEY&gt;.cs.gold</c> pair,
-///     and every (settings key, value) pair of <see cref="ExampleSources.SettingKeyValues"/>
-///     must have the shared <c>&lt;KEY&gt;.cs</c> before plus a <c>&lt;KEY&gt;.&lt;value&gt;.cs.gold</c> after.
+///     every README showcase scenario has its own <c>&lt;KEY&gt;.cs.gold</c> after while all scenarios
+///     share the single 'before' of <see cref="ExampleSources.SharedShowcaseBeforeKey"/>, and every
+///     (settings key, value) pair of <see cref="ExampleSources.SettingKeyValues"/> must have the
+///     shared <c>&lt;KEY&gt;.cs</c> before plus a <c>&lt;KEY&gt;.&lt;value&gt;.cs.gold</c> after.
 /// </summary>
 [TestFixture]
 public class ExampleResourcesTest
@@ -19,20 +19,14 @@ public class ExampleResourcesTest
     [TestCaseSource(typeof(ExampleSources), nameof(ExampleSources.ShowcaseKeys))]
     public void TestShowcaseResourcesExist(string key)
     {
-        // GetBefore/GetAfter throw a FileNotFoundException naming the missing resource.
-        Assert.DoesNotThrow(() => AlignatorExamples.GetBefore(key), $"Missing 'before' example for '{key}'");
-        Assert.DoesNotThrow(() => AlignatorExamples.GetAfter(key),  $"Missing 'after' example for '{key}'");
-        Assert.That(AlignatorExamples.GetBefore(key), Is.Not.Empty, $"'before' example of '{key}' is empty");
-        Assert.That(AlignatorExamples.GetAfter(key),  Is.Not.Empty, $"'after' example of '{key}' is empty");
+        // All showcase scenarios format the one shared 'before'; only the gold differs per scenario.
+        AssertExampleResourcesExist(ExampleSources.SharedShowcaseBeforeKey, key, null);
     }
 
     [TestCaseSource(typeof(ExampleSources), nameof(ExampleSources.CombinedKeys))]
     public void TestCombinedResourcesExist(string key)
     {
-        Assert.DoesNotThrow(() => AlignatorExamples.GetBefore(key), $"Missing 'before' example for '{key}'");
-        Assert.DoesNotThrow(() => AlignatorExamples.GetAfter(key),  $"Missing 'after' example for '{key}'");
-        Assert.That(AlignatorExamples.GetBefore(key), Is.Not.Empty, $"'before' example of '{key}' is empty");
-        Assert.That(AlignatorExamples.GetAfter(key),  Is.Not.Empty, $"'after' example of '{key}' is empty");
+        AssertExampleResourcesExist(key, key, null);
     }
 
     [Test]
@@ -48,28 +42,30 @@ public class ExampleResourcesTest
         }
     }
 
-    [Test]
-    public void TestShowcaseBeforeFilesAreIdentical()
-    {
-        // All README showcase scenarios format the same 'before' - the per-key .cs resources
-        // must be identical copies of the shared one, so the documented blocks never drift apart.
-        var shared = AlignatorExamples.GetBefore(ExampleSources.SharedShowcaseBeforeKey);
-        foreach (var key in ExampleSources.ShowcaseKeys())
-        {
-            Assert.That(AlignatorExamples.GetBefore(key), Is.EqualTo(shared),
-                $"The 'before' example of '{key}' differs from '{ExampleSources.SharedShowcaseBeforeKey}.cs' - " +
-                "all showcase scenarios must share one 'before' file.");
-        }
-    }
-
     [TestCaseSource(typeof(ExampleSources), nameof(ExampleSources.SettingKeyValues))]
     public void TestSettingValueResourcesExist((string Key, string Value) pair)
     {
         var (key, value) = pair;
+        AssertExampleResourcesExist(key, key, value);
+    }
 
-        Assert.DoesNotThrow(() => AlignatorExamples.GetBefore(key), $"Missing 'before' example for '{key}'");
-        Assert.DoesNotThrow(() => AlignatorExamples.GetAfter(key, value), $"Missing '{value}' example for '{key}'");
-        Assert.That(AlignatorExamples.GetBefore(key), Is.Not.Empty, $"'before' example of '{key}' is empty");
-        Assert.That(AlignatorExamples.GetAfter(key, value), Is.Not.Empty, $"'{value}' example of '{key}' is empty");
+    // The 'before'/'after' resources of one example must exist and be non-empty -
+    // GetBefore/GetAfter throw a FileNotFoundException naming the missing resource.
+    // A null afterValue selects the plain <KEY>.cs.gold overload instead of <KEY>.<value>.cs.gold.
+    private static void AssertExampleResourcesExist(string beforeKey, string afterKey, string afterValue)
+    {
+        Assert.DoesNotThrow(() => AlignatorExamples.GetBefore(beforeKey), $"Missing 'before' example for '{beforeKey}'");
+        Assert.That(AlignatorExamples.GetBefore(beforeKey),               Is.Not.Empty, $"'before' example of '{beforeKey}' is empty");
+
+        if (afterValue == null)
+        {
+            Assert.DoesNotThrow(() => AlignatorExamples.GetAfter(afterKey), $"Missing 'after' example for '{afterKey}'");
+            Assert.That(AlignatorExamples.GetAfter(afterKey),               Is.Not.Empty, $"'after' example of '{afterKey}' is empty");
+        }
+        else
+        {
+            Assert.DoesNotThrow(() => AlignatorExamples.GetAfter(afterKey, afterValue), $"Missing '{afterValue}' example for '{afterKey}'");
+            Assert.That(AlignatorExamples.GetAfter(afterKey,               afterValue), Is.Not.Empty, $"'{afterValue}' example of '{afterKey}' is empty");
+        }
     }
 }

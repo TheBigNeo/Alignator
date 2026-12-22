@@ -50,7 +50,7 @@ public class ExamplesMdTest
         {
             // The built-in switch sits in its own '##' group - every Alignator setting is '###'.
             var headingLevel = key == ExampleSources.BuiltInSwitchKey ? "##" : "###";
-            var heading = headingLevel + " " + ExamplesMdGenerator.UiNameOf(key);
+            var heading      = headingLevel + " " + ExamplesMdGenerator.UiNameOf(key);
             Assert.That(markdown, Does.Contain(heading),
                 $"Examples.md has no section for '{key}' (heading '{heading}')");
 
@@ -86,16 +86,18 @@ public class ExamplesMdTest
                 $"Examples.md showcase does not contain the .editorconfig line '{line}'");
         }
 
-        // The code lines of every showcase scenario (the gold bodies, same as the README blocks) must be present.
+        // The complete gold code of every showcase scenario (same as the README blocks) must be
+        // present in a csharp fence - including the final closing brace of the wrapping method.
+        // The gold resource is compared as a whole (normalized for line endings only), not line by
+        // line: asserting individual lines of the generator output would let a dropped brace pass
+        // (the previous bug), because the generator and the test would share the same mistake.
+        var normalizedMarkdown = markdown.Replace("\r\n", "\n");
         foreach (var key in ExampleSources.ShowcaseKeys())
         {
-            var bodyLines = DocsGenerator.ShowcaseBody(key).Replace("\r\n", "\n").Split('\n');
+            var gold = AlignatorExamples.GetAfter(key).Replace("\r\n", "\n").TrimEnd('\n');
 
-            foreach (var line in bodyLines)
-            {
-                Assert.That(markdown, Does.Contain(line),
-                    $"Examples.md showcase does not contain the line '{line}' of '{key}'");
-            }
+            Assert.That(normalizedMarkdown, Does.Contain("```csharp\n" + gold + "\n```"),
+                $"Examples.md showcase does not contain the complete gold code of '{key}' (including its closing brace)");
         }
 
         // The old per-scenario '// @formatter:' directive labels are gone.

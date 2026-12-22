@@ -202,18 +202,19 @@ public static class DocsGenerator
     {
         var sb = new StringBuilder();
         Line(sb, "```csharp");
-        sb.Append(ShowcaseBody(showcaseKey)).Append(NewLine);
+        sb.Append(ShowcaseCode(showcaseKey)).Append(NewLine);
         Line(sb, "```");
         TrimTrailingNewLine(sb);
         return sb.ToString();
     }
 
     /// <summary>
-    ///     The body of a showcase example - the gold file without the closing brace of the wrapping
-    ///     <c>static void ...() { ... }</c> method (attributes above the method stay in) - as rendered
-    ///     into the Markdown code blocks.
+    ///     The complete code of a showcase example - the whole gold file of the matching
+    ///     <c>README_SHOWCASE_*</c> pair, attribute lines and the wrapping
+    ///     <c>static void ...() { ... }</c> method included, final closing brace included - as
+    ///     rendered into the Markdown code blocks.
     /// </summary>
-    public static string ShowcaseBody(string key)
+    public static string ShowcaseCode(string key)
     {
         var gold  = AlignatorExamples.GetAfter(key);
         var lines = gold.Replace("\r\n", "\n").Split('\n');
@@ -226,23 +227,15 @@ public static class DocsGenerator
 
         Array.Resize(ref lines, last + 1);
         // The resources wrap the example in 'static void ...() { ... }' (optionally with attribute
-        // lines above the method); the docs show everything but the closing brace.
-        // Guard the wrapper shape explicitly - a gold file that breaks it must fail loudly here,
-        // not render silently wrong into the Markdown.
+        // lines above the method). Guard the wrapper shape explicitly - a gold file that breaks it
+        // must fail loudly here, not render silently wrong into the Markdown.
         if (lines.Length < 4 || lines[lines.Length - 1] != "}" || !lines.Any(line => line.StartsWith("static void ")))
         {
             throw new InvalidOperationException(
                 $"Showcase example '{key}' does not have the expected 'static void ...() {{ ... }}' wrapper.");
         }
 
-        var sb = new StringBuilder();
-        for (var i = 0; i < lines.Length - 1; i++)
-        {
-            sb.Append(lines[i]).Append(NewLine);
-        }
-
-        TrimTrailingNewLine(sb);
-        return sb.ToString();
+        return string.Join(NewLine, lines);
     }
 
     /// <summary>
