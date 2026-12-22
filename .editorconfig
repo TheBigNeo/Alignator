@@ -37,6 +37,9 @@ resharper_instance_members_qualify_declared_in           = base_class
 resharper_int_align_fields                               = true
 resharper_int_align_properties                           = true
 resharper_place_expr_property_on_single_line             = true
+resharper_csharp_wrap_arguments                          = wrap_never
+resharper_int_align_invocations                          = true
+resharper_allow_far_alignment                            = true
 
 resharper_xmldoc_indent_text                             = one_indent
 resharper_xmldoc_space_before_self_closing               = false
@@ -68,9 +71,9 @@ resharper_enforce_while_statement_braces_highlighting    = suggestion
 # Treat them as generated: Rider must not reformat or inspect them,
 # a code cleanup would change the pairs and break the tests.
 [{src/dotnet/Alignator.Tests/test/data/CodeFormatter/CSharp/**.{cs,cs.gold},src/dotnet/Alignator/Examples/**.{cs,cs.gold}}]
-indent_size                                            = 2
-int_align_variables                                    = false
-generated_code                                         = true
+indent_size                                                       = 2
+int_align_variables                                               = false
+generated_code                                                    = true
 
 # Turn all Alignator settings off
 csharp_alignator_align_arguments_named                            = false
@@ -91,16 +94,16 @@ csharp_alignator_align_object_initializer_opening_braces_declared = false
 csharp_alignator_align_properties_with_attributes                 = false
 csharp_alignator_align_with_expression_assignments                = false
 
-resharper_inconsistent_naming_highlighting             = none
-resharper_arrange_type_member_modifiers_highlighting   = none
-resharper_unused_type_global_highlighting              = none
-resharper_unused_member_local_highlighting             = none
-resharper_unused_variable_highlighting                 = none
-resharper_class_can_be_sealed_global_highlighting      = none
+resharper_inconsistent_naming_highlighting                        = none
+resharper_arrange_type_member_modifiers_highlighting              = none
+resharper_unused_type_global_highlighting                         = none
+resharper_unused_member_local_highlighting                        = none
+resharper_unused_variable_highlighting                            = none
+resharper_class_can_be_sealed_global_highlighting                 = none
 
 # ReSharper properties
-resharper_align_multiline_array_and_object_initializer = false
-resharper_allow_far_alignment                          = false
-resharper_csharp_align_multiline_argument              = false
+resharper_align_multiline_array_and_object_initializer            = false
+resharper_allow_far_alignment                                     = false
+resharper_csharp_align_multiline_argument                         = false
 
 

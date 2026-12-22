@@ -57,6 +57,7 @@ static void MixedShowcase()
     Diet = "Carnivore",
     PaddockNumber = 11,
   };
+}
 ```
 <!-- /alignator:readme-showcase-default -->
 
@@ -105,6 +106,7 @@ static void MixedShowcase()
     Diet          = "Carnivore",
     PaddockNumber = 11,
   };
+}
 ```
 <!-- /alignator:readme-showcase-recommended -->
 

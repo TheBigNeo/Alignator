@@ -38,7 +38,8 @@ and [docs/Examples.md](docs/Examples.md) lists every key with an example per val
 - Single source of truth: shared settings examples live under `src/dotnet/Alignator/Examples/Examples/`.
   Each setting has one `<KEY>.cs` (before) file and one `<KEY>.<value>.cs.gold` (after) file per value;
   `<KEY>` is the `AlignatorSettingsKey` field name. `INT_ALIGN_INVOCATIONS` provides the built-in switch example.
-  Combined examples use `<KEY>.cs` / `<KEY>.cs.gold`; showcase pairs live under `src/dotnet/Alignator/Examples/Readme/`.
+  Combined examples use `<KEY>.cs` / `<KEY>.cs.gold`; the README showcase scenarios live under
+  `src/dotnet/Alignator/Examples/Readme/` as one shared `<KEY>.cs` input plus one `<KEY>.cs.gold` per scenario.
   The files are embedded as resources `TBN.Alignator.Examples.<KEY>.cs[.gold]` in the Alignator assembly
   (see the `EmbeddedResource` ItemGroup in [Examples.props](src/dotnet/Alignator/Examples.props), imported by both
   `Alignator.csproj` and `Alignator.Rider.csproj`; the same folder is excluded from compilation, so no code may live there).
@@ -72,7 +73,7 @@ and [docs/Examples.md](docs/Examples.md) lists every key with an example per val
 
 1. Add the setting or enum value and register the rule in the matching provider.
 2. Add the formatter test and its `.cs`/`.cs.gold` pair in the matching context folder.
-3. Add the required shared examples and showcase pairs as described above.
+3. Add the required shared examples and showcase gold files as described above.
 4. List new setting keys in `ExamplesMdGenerator.Groups` and add the `ItemFor` entry
    in `AlignatorSettingsSchema.cs`; previews load through `AlignatorExamples`.
 5. Regenerate the docs and run the relevant formatter and freshness tests.
