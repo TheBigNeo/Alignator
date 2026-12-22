@@ -26,59 +26,68 @@ For developers and AI agents working **on** Alignator. User-facing docs: [README
 
 #### Settings
 
-- [AlignatorSettingsKey.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsKey.cs) — 16 entries with `[EditorConfigEntryAlias]` → `csharp_alignator_*` keys.
+- [AlignatorSettingsKey.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsKey.cs) — Alignator settings entries with `[EditorConfigEntryAlias]` → `csharp_alignator_*` keys.
 - UI: [AlignatorSettingsSchema.cs](src/dotnet/Alignator/Psi/CodeStyle/Formatting/AlignatorSettingsSchema.cs) ("Alignator align arguments" page part, live previews).
 
 The full settings table — UI text, type, `.editorconfig` key, default — lives in
 [docs/Settings.md](docs/Settings.md) as a generated, test-verified section (`DocsFreshnessTest`),
 and [docs/Examples.md](docs/Examples.md) lists every key with an example per value.
 
-##### `AlignPosition` (arguments after the first)
-
-| .DotSettings       | `.editorconfig`      |
-|--------------------|----------------------|
-| `DoNotChange`      | `do_not_change`      |
-| `SpaceBeforeComma` | `space_before_comma` |
-| `SpaceAfterComma`  | `space_after_comma`  |
-
-##### `FirstArgumentPosition` (the first argument)
-
-| .DotSettings            | `.editorconfig`           |
-|-------------------------|---------------------------|
-| `DoNotChange`           | `do_not_change`           |
-| `SpaceBeforeParenthese` | `space_before_parenthese` |
-| `SpaceAfterParenthese`  | `space_after_parenthese`  |
-
-The first-argument settings are independent of the comma settings: both can be enabled at the same time —
-the first-argument setting pads the parenthesis gap, the comma setting pads the comma gaps.
-The `csharp_alignator_align_collection_initializer_key_values` setting uses `AlignPosition` only (dictionary-style entries have no parentheses).
-
-##### `bool`
-
-| .DotSettings | `.editorconfig` |
-|--------------|-----------------|
-| `True`       | `true`          |
-| `False`      | `false`         |
-
 ## Alignator examples (docs/Examples.md)
 
-- Single source of truth: one pair `src/dotnet/Alignator/Examples/<KEY>.cs` (before) / `<KEY>.cs.gold` (after) per setting — `<KEY>` is the `AlignatorSettingsKey` field name, plus `INT_ALIGN_INVOCATIONS` for the built-in switch. The pairs are embedded as resources `TBN.Alignator.Examples.<KEY>.cs[.gold]` in the Alignator assembly (see the `EmbeddedResource` ItemGroup in [Examples.props](src/dotnet/Alignator/Examples.props), imported by both `Alignator.csproj` and `Alignator.Rider.csproj`; the same folder is excluded from compilation, so no code may live there).
-- The same files are shared by the settings-page previews (`AlignatorSettingsSchema` loads them via [AlignatorExamples.cs](src/dotnet/Alignator/Helpers/AlignatorExamples.cs) `GetBefore`), the tests (`ExampleResourcesTest`, `ExampleFormattingTest`, `ShowcaseFormattingTest`, `SettingsSchemaExamplesTest`) and the generated [docs/Examples.md](docs/Examples.md).
+- Single source of truth: shared settings examples live under `src/dotnet/Alignator/Examples/Examples/`.
+  Each setting has one `<KEY>.cs` (before) file and one `<KEY>.<value>.cs.gold` (after) file per value;
+  `<KEY>` is the `AlignatorSettingsKey` field name. `INT_ALIGN_INVOCATIONS` provides the built-in switch example.
+  Combined examples use `<KEY>.cs` / `<KEY>.cs.gold`; showcase pairs live under `src/dotnet/Alignator/Examples/Readme/`.
+  The files are embedded as resources `TBN.Alignator.Examples.<KEY>.cs[.gold]` in the Alignator assembly
+  (see the `EmbeddedResource` ItemGroup in [Examples.props](src/dotnet/Alignator/Examples.props), imported by both
+  `Alignator.csproj` and `Alignator.Rider.csproj`; the same folder is excluded from compilation, so no code may live there).
+- The same files are shared by the settings-page previews (`AlignatorSettingsSchema` loads them via
+  [AlignatorExamples.cs](src/dotnet/Alignator/Helpers/AlignatorExamples.cs) `GetBefore`), the tests
+  (`ExampleResourcesTest`, `ExampleFormattingTest`, `ShowcaseFormattingTest`, `SettingsSchemaExamplesTest`)
+  and the generated [docs/Examples.md](docs/Examples.md). Keep one source of truth per fact; never duplicate a block independently.
+- Never edit generated files by hand: `docs/Examples.md` and `alignator:`-tagged sections in Markdown files.
+  Change the generator, then regenerate.
 - Regenerate `docs/Examples.md` from the embedded resources:
 
   ```bash
   ALIGNATOR_REGENERATE_EXAMPLES_MD=1 dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter "FullyQualifiedName~ExamplesMdTest"
   ```
-- The generated sections in the other Markdown files (the README.md `examples` section, the AGENTS.md
-  `settings-table` and `editorconfig-block`) are marked with hidden `<!-- alignator:... -->` tags and
-  verified byte-identical by `DocsFreshnessTest` (`DocsGenerator` renders them from the same sources).
+- Tagged sections in other Markdown files are marked with hidden `<!-- alignator:... -->` tags and verified
+  byte-identical by `DocsFreshnessTest` (`DocsGenerator` renders them from the same sources). Currently these are
+  the showcase sections in [README.md](README.md) and the settings/editorconfig sections in [docs/Settings.md](docs/Settings.md).
   Regenerate them with:
 
   ```bash
   ALIGNATOR_REGENERATE_DOCS=1 dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter "FullyQualifiedName~DocsFreshnessTest"
   ```
 
-- Keep Jurassic Park dinosaur names in the examples (see [AGENTS.md](AGENTS.md)).
+  Keep freshness tests green and byte-identical after regeneration.
+- Doc generators and freshness tests live in `src/dotnet/Alignator.Tests/Examples/`.
+- Jurassic Park rule: all example data values use Jurassic Park dinosaur names (for example `Tyrannosaurus`,
+  `Velociraptor`, `Triceratops`, `T-Rex`, `Blue`, `Echo`). Applies to test data, settings previews, doc comments,
+  and documentation examples.
+
+## Extending the plugin
+
+1. Add the setting or enum value and register the rule in the matching provider.
+2. Add the formatter test and its `.cs`/`.cs.gold` pair in the matching context folder.
+3. Add shared examples under `src/dotnet/Alignator/Examples/Examples/`
+   (`<KEY>.cs` plus one `<KEY>.<value>.cs.gold` per value); add showcase pairs under
+   `src/dotnet/Alignator/Examples/Readme/` when needed.
+4. List new setting keys in `ExamplesMdGenerator.Groups` and add the `ItemFor` entry
+   in `AlignatorSettingsSchema.cs`; previews load through `AlignatorExamples`.
+5. Regenerate the docs and run the relevant formatter and freshness tests.
+
+## Tests and test data
+
+- Formatter tests use `CodeFormatterWithExplicitSettingsTestBase<CSharpLanguage>` and `DoNamedTest2()`.
+- Input and `.cs.gold` pairs live under `src/dotnet/Alignator.Tests/test/data/CodeFormatter/CSharp/AlignArguments/<Context>/`.
+- Test `.cs` files are compiled intentionally so `<seealso>` crefs resolve. Keep the `TestData.cs` stubs
+  and the intentional CS0219 suppression.
+- `MaterializedExamplesTestBase` materializes embedded examples into a temp directory;
+  edit the shared resources, not the materialized output.
+- Use targeted tests while iterating; run the full test suite for final verification.
 
 ## Where to find what
 
@@ -86,13 +95,13 @@ The `csharp_alignator_align_collection_initializer_key_values` setting uses `Ali
 |-----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | .NET solution (plugin + tests)                | [Alignator.sln](Alignator.sln)                                                                                                                                                     |
 | Gradle build (`buildPlugin`, `publishPlugin`) | [build.gradle.kts](build.gradle.kts)                                                                                                                                               |
-| Plugin version, SDK version                   | [gradle.properties](gradle.properties)                                                                                                                                             |
-| `SdkVersion` (sync with `ProductVersion`)     | [src/dotnet/Plugin.props](src/dotnet/Plugin.props)                                                                                                                                 |
+| Plugin and Rider product versions             | [gradle.properties](gradle.properties)                                                                                                                                             |
+| `SdkVersion`                                  | [src/dotnet/Plugin.props](src/dotnet/Plugin.props)                                                                                                                                 |
 | Rider plugin descriptor                       | [src/rider/main/resources/META-INF/plugin.xml](src/rider/main/resources/META-INF/plugin.xml)                                                                                       |
 | Release notes source                          | [CHANGELOG.md](CHANGELOG.md)                                                                                                                                                       |
 | .NET-only pack/publish via MSBuild            | [publishPlugin.ps1](publishPlugin.ps1), [buildPlugin.ps1](buildPlugin.ps1)                                                                                                         |
 | Workflow rules for implementation tasks       | [docs/PlanRules.md](docs/PlanRules.md)                                                                                                                                             |
-| AI agent rules (incl. dinosaur names)         | [AGENTS.md](AGENTS.md)                                                                                                                                                             |
+| AI agent rules                                | [AGENTS.md](AGENTS.md)                                                                                                                                                             |
 | Formatter tests                               | [Formatting tests](src/dotnet/Alignator.Tests/CodeFormatter/CSharp/AlignArguments/) — one test class per context + `MixedContextsFormattingTest` + `AllSettingsAtOnceCoverageTest` |
 | Test data (`.cs` / `.cs.gold` pairs)          | [test/data](src/dotnet/Alignator.Tests/test/data/CodeFormatter/CSharp/AlignArguments/)                                                                                             |
 
@@ -106,10 +115,10 @@ The `csharp_alignator_align_collection_initializer_key_values` setting uses `Ali
 ./gradlew testDotNet              # formatter tests
 ./gradlew runIde                  # Rider sandbox with the plugin
 dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj
+dotnet test src/dotnet/Alignator.Tests/Alignator.Tests.csproj --filter "FullyQualifiedName~ConstructorArgumentsFormattingTest"
 ```
 
-- Prerequisites: .NET SDK, net472 targeting pack, JDK 17+, Visual Studio MSBuild (found via `tools/vswhere.exe`).
-- New test = `.cs` input + `.cs.gold` expected output under `test/data/...` + a `DoNamedTest2()` method.
+- Prerequisites: .NET SDK, net472 targeting pack, JDK 17, and Visual Studio MSBuild on Windows (found via `tools/vswhere.exe`).
 
 ## Versioning
 
@@ -121,7 +130,8 @@ Steps to prepare a new version:
 Rules to know:
 
 - Marketplace checks SemVer (`MAJOR.MINOR.PATCH`, on by default for new plugins): <https://plugins.jetbrains.com/docs/marketplace/semver.html>
-- IDE compatibility comes from the `Wave` NuGet dependency (`253.0.0` ⇔ Rider/ReSharper 2025.3), derived from `SdkVersion` in [Plugin.props](src/dotnet/Plugin.props).
+- IDE compatibility comes from the `Wave` NuGet dependency, derived from `SdkVersion` in [Plugin.props](src/dotnet/Plugin.props).
+  The Rider frontend uses `ProductVersion` in [gradle.properties](gradle.properties); check both when changing the targeted IDE version.
 
 ## Publish
 
@@ -138,17 +148,16 @@ Placeholder checklist for the first release:
 - [Plugin.props](src/dotnet/Plugin.props): `Description`, `Authors`, `PackageProjectUrl` and the MIT license (`PackageLicenseExpression`, [LICENSE](LICENSE)) are in place.
 - Consider a `Company.Package` package ID (e.g. `ReSharperPlugin.Alignator`) — the ReSharper DevGuide requires a `.` in extension package IDs.
 
-## Install
+## Local installation
 
-1. Rider (released): **File | Settings | Plugins** → Marketplace → search "Alignator".
-2. ReSharper (released): **ReSharper | Extension Manager** → search "Alignator".
-3. Rider (local build): **File | Settings | Plugins** → ⚙ → *Install Plugin from Disk…* → `output/Alignator-<version>.zip`.
-4. ReSharper (local build): add the `output` folder as a package source in **ReSharper | Options | Environment | Extension Manager**, then install via Extension Manager.
-5. Dev sandbox: `./gradlew runIde`.
+1. Rider (local build): **File | Settings | Plugins** → ⚙ → *Install Plugin from Disk…* → `output/Alignator-<version>.zip`.
+2. ReSharper (local build): add the `output` folder as a package source in **ReSharper | Options | Environment | Extension Manager**, then install via Extension Manager.
+3. Dev sandbox: `./gradlew runIde`.
 
 ## Requiring the plugin in a repository
 
-- Rider/ReSharper have no hard "this repo requires plugin X" enforcement.
-- Commit the Alignator keys to the repo's `.editorconfig` (see [README.md](README.md#configuration-via-editorconfig)) — machines without the plugin simply ignore them.
-- Optionally host the nupkg on a private NuGet feed listed in **ReSharper | Options | Environment | Extension Manager**.
-- Optionally verify alignment in CI (e.g. compare formatted output).
+Rider/ReSharper have no hard "this repo requires plugin X" enforcement. The repository can enforce the formatting configuration:
+
+1. Commit the Alignator keys to the repository's `.editorconfig` (see [README.md](README.md#configuration-via-editorconfig)). Machines without the plugin simply ignore them.
+2. Optionally host the nupkg on a private NuGet feed and add that feed in **ReSharper | Options | Environment | Extension Manager**.
+3. Optionally verify alignment in CI (e.g. compare formatted output).

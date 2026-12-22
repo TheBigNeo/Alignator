@@ -129,10 +129,10 @@ Examples for every setting and value: [docs/Examples.md](docs/Examples.md).
 - **Visual Studio with ReSharper:** ReSharper | Options | Code Editing | C# | Code Style | **Others** → section **Alignator align arguments**
 
 > **Important:** All Alignator alignments are driven by ReSharper's built-in column-alignment engine.  
-> They only take effect when the built-in `int_align_invocations` switch is enabled (`true`) —  
+> They only take effect when the built-in `int_align_invocations` switch is enabled (`true`) — 
 > `int_align_variables` alone does not enable them.  
-> For convenience, the switch is also shown at the top of the Alignator settings group —  
-> it is the same value as in ReSharper's own formatting settings,  
+> For convenience, the switch is also shown at the top of the Alignator settings group — 
+> it is the same value as in ReSharper's own formatting settings,
 > so changing it in either place updates the single stored value.
 
 The full settings table (.editorconfig key, type, default, settings-UI text)
